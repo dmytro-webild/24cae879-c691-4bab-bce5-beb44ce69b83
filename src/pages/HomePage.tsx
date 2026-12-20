@@ -18,6 +18,7 @@ import OneTeamSection from "@/components/sections/OneTeamSection";
 import AiImplementationSection from "@/components/sections/AiImplementationSection";
 import SuitedFor2027Section from "@/components/sections/SuitedFor2027Section";
 import BuiltForBusinessesSection from "@/components/sections/BuiltForBusinessesSection";
+import HowItWorksSection from "@/components/sections/HowItWorksSection";
 
 export default function HomePage() {
   const audiencePages = [
@@ -122,60 +123,8 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 3-STEP HOW IT WORKS */}
-      <section id="how-it-works" data-webild-section="HowItWorks" className="py-20 bg-slate-50 border-t border-slate-200">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center max-w-3xl mx-auto mb-16 space-y-4">
-            <span className="text-xs font-extrabold text-[#DF4601] uppercase tracking-wider px-3.5 py-1.5 rounded-full bg-orange-100 border border-orange-200">
-              Simple 3-Step Process
-            </span>
-            <h2 className="text-3xl sm:text-4xl font-extrabold text-[#182848]">
-              How It Works
-            </h2>
-            <p className="text-base text-slate-600">
-              Zero hassle onboarding designed for busy business owners.
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 relative">
-            <div className="bg-white p-8 rounded-2xl border border-slate-200 shadow-sm relative space-y-4">
-              <div className="w-12 h-12 rounded-xl bg-[#DF4601] text-white font-extrabold text-xl flex items-center justify-center shadow-md">
-                1
-              </div>
-              <h3 className="text-xl font-bold text-[#182848]">
-                1. Message us or comment 2027.
-              </h3>
-              <p className="text-sm text-slate-600 leading-relaxed">
-                Reach out via our contact form or call direct at (865) 445-4065. Tell us about your business goals and current bottleneck.
-              </p>
-            </div>
-
-            <div className="bg-white p-8 rounded-2xl border border-slate-200 shadow-sm relative space-y-4">
-              <div className="w-12 h-12 rounded-xl bg-[#182848] text-white font-extrabold text-xl flex items-center justify-center shadow-md">
-                2
-              </div>
-              <h3 className="text-xl font-bold text-[#182848]">
-                2. We build your package.
-              </h3>
-              <p className="text-sm text-slate-600 leading-relaxed">
-                Our Baltimore team designs your website, sets up your ad accounts, configures your AI response systems, and verifies your profiles.
-              </p>
-            </div>
-
-            <div className="bg-white p-8 rounded-2xl border border-slate-200 shadow-sm relative space-y-4">
-              <div className="w-12 h-12 rounded-xl bg-[#DF4601] text-white font-extrabold text-xl flex items-center justify-center shadow-md">
-                3
-              </div>
-              <h3 className="text-xl font-bold text-[#182848]">
-                3. You watch leads &amp; appointments come in.
-              </h3>
-              <p className="text-sm text-slate-600 leading-relaxed">
-                Launch your system into live operation. Watch new qualified phone calls, form messages, and booked appointments land straight in your inbox.
-              </p>
-            </div>
-          </div>
-        </div>
-      </section>
+      {/* HOW IT WORKS SECTION */}
+      <HowItWorksSection />
 
       {/* FAQ SECTION */}
       <section id="faq" data-webild-section="FAQ" className="py-20 bg-white">
