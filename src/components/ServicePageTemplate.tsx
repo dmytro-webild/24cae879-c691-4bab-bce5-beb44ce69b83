@@ -18,6 +18,7 @@ export interface ServicePageProps {
   highlights: { title: string; desc: string }[];
   faqs: [FAQItem, FAQItem, FAQItem]; // Exactly 3 FAQs as requested
   ctaText?: string;
+  extraSection?: React.ReactNode;
 }
 
 export default function ServicePageTemplate(props: ServicePageProps) {
@@ -120,6 +121,9 @@ export default function ServicePageTemplate(props: ServicePageProps) {
           </div>
         </div>
       </section>
+
+      {/* Optional Extra Section */}
+      {props.extraSection}
 
       {/* Why It Matters / Key Highlights */}
       <section className="py-16 bg-slate-50 border-y border-slate-200">
