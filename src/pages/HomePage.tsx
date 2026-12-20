@@ -1,7 +1,6 @@
 import { Link } from "react-router-dom";
 import {
   ArrowRight,
-  HelpCircle,
   Building2,
   Home,
   Car,
@@ -20,6 +19,7 @@ import SuitedFor2027Section from "@/components/sections/SuitedFor2027Section";
 import BuiltForBusinessesSection from "@/components/sections/BuiltForBusinessesSection";
 import HowItWorksSection from "@/components/sections/HowItWorksSection";
 import StackCareSection from "@/components/sections/StackCareSection";
+import FaqAccordionSection from "@/components/sections/FaqAccordionSection";
 
 export default function HomePage() {
   const audiencePages = [
@@ -28,25 +28,6 @@ export default function HomePage() {
     { title: "Car Dealers", href: "/for-car-dealers", icon: Car, desc: "Test drive booking & inventory display funnels." },
     { title: "Cleaning Companies", href: "/for-cleaning-companies", icon: Sparkle, desc: "Residential & commercial recurring contract pipelines." },
     { title: "Realtors", href: "/for-realtors", icon: Home, desc: "Exclusive seller lead funnels & listing showpieces." },
-  ];
-
-  const faqs = [
-    {
-      q: "Where is DigiSuite 2027 based?",
-      a: "We are headquartered in Baltimore, Maryland, and we serve small businesses nationwide.",
-    },
-    {
-      q: "How does DigiSuite 2027 help my business save money and time?",
-      a: "By deploying modern 2027 technology—automated booking systems, AI response tools, optimized ads, and dedicated virtual professionals—we eliminate manual overhead and generate direct sales leads.",
-    },
-    {
-      q: "How fast can we launch our new tech stack?",
-      a: "Our Black Friday Stack and core campaigns can be built and launched together rapidly within days, giving you immediate local visibility.",
-    },
-    {
-      q: "Do I retain full ownership of my website and ad accounts?",
-      a: "Yes! You own your domain, website files, Google profile, and ad accounts 100%. No hidden lock-in, ever.",
-    },
   ];
 
   return (
@@ -130,36 +111,8 @@ export default function HomePage() {
       {/* AFTER LAUNCH: STACK CARE BAND */}
       <StackCareSection />
 
-      {/* FAQ SECTION */}
-      <section id="faq" data-webild-section="FAQ" className="py-20 bg-white">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center space-y-4 mb-16">
-            <div className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-slate-100 text-slate-700 text-xs font-bold uppercase tracking-wider">
-              <HelpCircle className="w-3.5 h-3.5 text-[#DF4601]" /> Frequently Asked Questions
-            </div>
-            <h2 className="text-3xl sm:text-4xl font-extrabold text-[#182848]">
-              Everything You Need to Know
-            </h2>
-            <p className="text-slate-500 text-sm">
-              Clear information for small business owners.
-            </p>
-          </div>
-
-          <div className="space-y-6">
-            {faqs.map((faq, idx) => (
-              <div key={idx} className="p-6 rounded-2xl bg-slate-50 border border-slate-200 space-y-2">
-                <h3 className="text-lg font-bold text-[#182848] flex items-start gap-3">
-                  <span className="text-[#DF4601] font-extrabold">Q:</span>
-                  <span>{faq.q}</span>
-                </h3>
-                <p className="text-sm text-slate-600 leading-relaxed pl-7">
-                  {faq.a}
-                </p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
+      {/* FAQ ACCORDION SECTION */}
+      <FaqAccordionSection />
 
       {/* CONTACT FORM SECTION */}
       <ContactSection
