@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
 import { Link, Outlet, useLocation } from "react-router-dom";
-import { Phone, Menu, X, ChevronDown, ArrowRight, Zap, MapPin, Mail, Sparkles } from "lucide-react";
+import { Phone, Menu, X, ChevronDown, ArrowRight, Zap, MapPin, Sparkles } from "lucide-react";
 
 export default function Layout() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -310,10 +310,6 @@ export default function Layout() {
                 <div className="flex items-center gap-2 text-sm text-white font-bold">
                   <Phone className="w-4 h-4 text-[#DF4601] shrink-0" />
                   <a href={phoneHref} className="hover:text-[#DF4601] transition-colors">{phone}</a>
-                </div>
-                <div className="flex items-center gap-2 text-sm text-slate-300">
-                  <Mail className="w-4 h-4 text-[#DF4601] shrink-0" />
-                  <a href="" className="hover:underline"></a>
                 </div>
               </div>
 
