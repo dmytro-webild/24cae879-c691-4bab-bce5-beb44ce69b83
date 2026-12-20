@@ -32,9 +32,8 @@ type PricingFlipTicketsProps = {
 const EASE: [number, number, number, number] = [0.16, 1, 0.3, 1];
 
 const DEFAULT_ITEMS: Ticket[] = [
-  { title: "Starter", description: "A clear first step, *done properly*.", features: ["One focused deliverable", "Two rounds of changes"], price: "£900", note: "Made by hand" },
-  { title: "Complete", description: "Everything you need, *start to finish*.", features: ["Full scope", "Priority support"], price: "£2,400", featured: true, cta: { text: "Book a call", href: "#contact" }, note: "Most chosen" },
-  { title: "Ongoing", description: "We stay on and *keep it growing*.", features: ["Monthly care", "Seasonal reviews"], price: "£300", note: "Cancel any time" },
+  { title: "The Black Friday Stack", description: "Website + Google Business Profile + Google Ads launched together.", features: ["Custom 2027 Website", "Google Business Profile Optimization", "Google Ads Campaign Launch", "100% Client Ownership"], price: "$748 Total", note: "$374 to start / $374 at launch", featured: true, cta: { text: "Message Us to Start", href: "/contact" } },
+  { title: "Stack Care", description: "Upkeep only for your digital tech stack.", features: ["Website care & small updates", "4 Google Business Profile posts/mo", "Review replies", "Monthly ads check-in", "1-page monthly report"], price: "$300/mo", note: "Cancel anytime" },
 ];
 
 const hash = (value: string) => {

@@ -28,7 +28,7 @@ export default function ForCarDealersPage() {
         },
         {
           title: "Hyper-Local Radius Ads",
-          desc: "Target local car buyers within a 25-mile radius actively searching for pre-owned or new vehicles.",
+          desc: "Target local car buyers in your local area actively searching for pre-owned or new vehicles.",
         },
       ]}
       faqs={[

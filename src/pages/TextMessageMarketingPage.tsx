@@ -6,7 +6,7 @@ export default function TextMessageMarketingPage() {
       badge="Supporting Service"
       title="Text Message Marketing"
       subtitle="Instant SMS customer alerts, appointment reminders & promos."
-      description="Connect directly with customers on the device they check every 5 minutes. High-open SMS marketing, automated booking confirmations, and 2-way conversational texting."
+      description="Connect directly with customers on the device they check constantly. High-open SMS marketing, automated booking confirmations, and 2-way conversational texting."
       includedItems={[
         "10-DLC business SMS registration & compliance",
         "Automated appointment booking text confirmations",
@@ -15,16 +15,16 @@ export default function TextMessageMarketingPage() {
         "2-way customer conversation dashboard",
         "Opt-in lead capture form integration",
       ]}
-      whyItMattersTitle="Why SMS Marketing Has a 98% Open Rate"
+      whyItMattersTitle="Why SMS Marketing Delivers Unmatched Engagement"
       whyItMattersBody="Text messaging reaches buyers instantly. Whether confirming an appointment or launching a flash promotion, SMS delivers immediate visibility."
       highlights={[
         {
-          title: "98% Open Rate",
-          desc: "Nearly every text message sent is read within 3 minutes, making SMS the fastest direct communication channel.",
+          title: "High Open Rates",
+          desc: "Nearly every text message sent is read almost immediately, making SMS the fastest direct communication channel.",
         },
         {
           title: "Zero Missed Appointments",
-          desc: "Automated SMS reminders reduce appointment no-shows by up to 80% for local service businesses.",
+          desc: "Automated SMS reminders significantly reduce appointment no-shows for local service businesses.",
         },
         {
           title: "Instant Speed to Lead",

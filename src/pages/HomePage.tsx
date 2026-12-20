@@ -90,7 +90,7 @@ export default function HomePage() {
   const faqs = [
     {
       q: "Where is DigiSuite 2027 based?",
-      a: "We are headquartered in Baltimore, Maryland, and we serve small businesses nationwide across all 50 states.",
+      a: "We are headquartered in Baltimore, Maryland, and we serve small businesses nationwide.",
     },
     {
       q: "How does DigiSuite 2027 help my business save money and time?",
@@ -220,14 +220,14 @@ export default function HomePage() {
                 Launch Deal Highlights
               </span>
               <div className="text-3xl font-extrabold text-[#182848]">
-                $748 <span className="text-sm font-medium text-slate-500">due at launch</span>
+                $748 <span className="text-sm font-medium text-slate-500">total</span>
               </div>
               <p className="text-xs text-slate-600">
-                Split payment model with unlimited revisions before launch. You own everything outright.
+                Split payment model: $374 to start and $374 at launch. Unlimited revisions before launch. You own everything outright.
               </p>
               <div className="border-t border-slate-200 pt-3 space-y-2 text-xs font-semibold text-slate-700">
-                <p>• Optional management: $300/month</p>
-                <p>• Assistant hours: $15/hour</p>
+                <p>• Optional Stack Care: $300/month (upkeep only: website care, small updates, 4 Google Profile posts/mo, review replies, monthly ads check-in, 1-page report)</p>
+                <p>• Assistant hours: $15/hour (sold in 20-hour blocks)</p>
               </div>
               <Link
                 to="/black-friday-stack"

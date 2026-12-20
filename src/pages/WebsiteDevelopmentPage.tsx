@@ -16,7 +16,7 @@ export default function WebsiteDevelopmentPage() {
         "SSL security certificate & analytics setup",
       ]}
       whyItMattersTitle="Why Your Website Needs 2027 Architecture"
-      whyItMattersBody="Over 80% of small business buyers view your site on a mobile device. A slow or hard-to-read site costs you qualified customers every single day."
+      whyItMattersBody="Most small business buyers view your site on a mobile device. A slow or hard-to-read site costs you qualified customers every single day."
       highlights={[
         {
           title: "Mobile-First UX",
@@ -34,7 +34,7 @@ export default function WebsiteDevelopmentPage() {
       faqs={[
         {
           question: "How long does a custom website build take?",
-          answer: "Most custom websites are designed, approved, and ready to launch within 7 to 14 business days.",
+          answer: "Most custom websites are designed, approved, and ready to launch rapidly within a short timeframe.",
         },
         {
           question: "Will my website work on all mobile phones and tablets?",

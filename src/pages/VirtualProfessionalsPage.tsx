@@ -12,8 +12,8 @@ export default function VirtualProfessionalsPage() {
         "Phone answering & customer dispatch support",
         "CRM data entry & appointment scheduling",
         "Email inbox management & quote follow-ups",
+        "Assistant hours at $15/hour, sold in 20-hour blocks",
         "Strict quality assurance & daily activity logs",
-        "Flexible scaling as your business expands",
       ]}
       whyItMattersTitle="Why Virtual Assistants Transform Business Efficiency"
       whyItMattersBody="Owners waste hundreds of hours every month on administrative tasks. Delegating routine execution frees you to focus on high-value business growth."
