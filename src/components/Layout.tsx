@@ -6,7 +6,47 @@ export default function Layout() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [servicesOpen, setServicesOpen] = useState(false);
   const [industriesOpen, setIndustriesOpen] = useState(false);
+  const [isCoryLineOpen, setIsCoryLineOpen] = useState(false);
   const location = useLocation();
+
+  // Eastern business hours status badge state (Mon-Sat 8am - 7pm ET)
+  useEffect(() => {
+    const checkHours = () => {
+      try {
+        const now = new Date();
+        const formatter = new Intl.DateTimeFormat("en-US", {
+          timeZone: "America/New_York",
+          weekday: "short",
+          hour: "numeric",
+          minute: "numeric",
+          hour12: false,
+        });
+        const parts = formatter.formatToParts(now);
+        let weekday = "";
+        let hour = 0;
+        let minute = 0;
+        for (const p of parts) {
+          if (p.type === "weekday") weekday = p.value;
+          if (p.type === "hour") hour = parseInt(p.value, 10);
+          if (p.type === "minute") minute = parseInt(p.value, 10);
+        }
+        const isMonToSat = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat"].includes(weekday);
+        const isOpenWindow =
+          (hour > 8 || (hour === 8 && minute >= 0)) &&
+          (hour < 19 || (hour === 19 && minute === 0));
+        setIsCoryLineOpen(isMonToSat && isOpenWindow);
+      } catch {
+        const d = new Date();
+        const day = d.getDay();
+        const h = d.getHours();
+        setIsCoryLineOpen(day >= 1 && day <= 6 && h >= 8 && h < 19);
+      }
+    };
+
+    checkHours();
+    const interval = setInterval(checkHours, 60000);
+    return () => clearInterval(interval);
+  }, []);
 
   // Scroll to top on route change
   useEffect(() => {
@@ -282,14 +322,14 @@ export default function Layout() {
       </main>
 
       {/* Main Footer */}
-      <footer data-webild-section="Footer" className="bg-[#182848] text-white pt-16 pb-12 border-t border-slate-800">
+      <footer data-webild-section="Footer" className="bg-[#0a1220] text-white pt-16 pb-12 border-t border-slate-800">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-10 pb-12 border-b border-slate-700">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-10 pb-12 border-b border-slate-800/80">
 
             {/* Brand Column */}
             <div className="lg:col-span-2 space-y-4">
               <div className="flex items-center gap-3">
-                <div className="w-10 h-10 rounded-xl bg-[#DF4601] flex items-center justify-center text-white">
+                <div className="w-10 h-10 rounded-xl bg-[#DF4601] flex items-center justify-center text-white shadow-md">
                   <Sparkles className="w-5 h-5 text-white" />
                 </div>
                 <span className="text-2xl font-bold text-white tracking-tight">
@@ -302,18 +342,39 @@ export default function Layout() {
               <p className="text-slate-300 text-sm leading-relaxed max-w-md">
                 We empower small businesses nationwide with modern 2027 tech stacks, high-converting digital marketing, and automated customer acquisition systems.
               </p>
+              
+              {/* Location, Phone, Hours */}
               <div className="space-y-2 pt-2">
                 <div className="flex items-center gap-2 text-sm text-slate-300">
                   <MapPin className="w-4 h-4 text-[#DF4601] shrink-0" />
-                  <span>Based in Baltimore, Maryland — Serving Small Businesses Nationwide</span>
+                  <span>Baltimore, MD — Serving small businesses nationwide</span>
                 </div>
                 <div className="flex items-center gap-2 text-sm text-white font-bold">
                   <Phone className="w-4 h-4 text-[#DF4601] shrink-0" />
                   <a href={phoneHref} className="hover:text-[#DF4601] transition-colors">{phone}</a>
+                  <span className="text-slate-400 font-normal text-xs ml-1">(Mon–Sat, 8am–7pm ET)</span>
                 </div>
               </div>
 
+              {/* Live Hours Badge (Same as Hero) */}
               <div className="pt-2">
+                <div className="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-white/10 border border-white/15 text-xs text-slate-200 font-medium shadow-sm">
+                  <span
+                    className={`w-2.5 h-2.5 rounded-full shrink-0 ${
+                      isCoryLineOpen
+                        ? "bg-[#DF4601] shadow-[0_0_8px_#DF4601] animate-pulse"
+                        : "bg-slate-400"
+                    }`}
+                  />
+                  <span>
+                    {isCoryLineOpen
+                      ? "Cory's line is open now"
+                      : "Lines open Mon–Sat, 8am–7pm ET"}
+                  </span>
+                </div>
+              </div>
+
+              <div className="pt-3">
                 <Link
                   to="/contact"
                   className="inline-flex items-center gap-2 bg-[#DF4601] hover:bg-[#c33d01] text-white px-6 py-3 rounded-xl font-bold text-sm shadow-lg transition-colors"
@@ -376,21 +437,22 @@ export default function Layout() {
                 <li><Link to="/for-cleaning-companies" className="hover:text-white transition-colors">For Cleaning Companies</Link></li>
                 <li><Link to="/for-realtors" className="hover:text-white transition-colors">For Realtors</Link></li>
               </ul>
-              <div className="mt-6 p-4 rounded-xl bg-slate-800/80 border border-slate-700">
-                <p className="text-xs text-slate-300 font-medium mb-2">Need immediate assistance?</p>
+              <div className="mt-6 p-4 rounded-xl bg-slate-900/90 border border-slate-800">
+                <p className="text-xs text-slate-300 font-medium mb-1">Need immediate assistance?</p>
                 <a href={phoneHref} className="text-base font-bold text-[#DF4601] flex items-center gap-1.5 hover:underline">
                   <Phone className="w-4 h-4" /> {phone}
                 </a>
+                <p className="text-[11px] text-slate-400 mt-1 font-medium">Mon–Sat, 8am–7pm ET</p>
               </div>
             </div>
 
           </div>
 
           <div className="pt-8 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-400 gap-4">
-            <p>© 2027 DigiSuite 2027. All rights reserved. Based in Baltimore, Maryland.</p>
+            <p>© 2027 DigiSuite 2027. All rights reserved. Baltimore, MD · Serving small businesses nationwide.</p>
             <div className="flex items-center gap-6">
               <Link to="/contact" className="hover:text-white">Contact Us</Link>
-              <a href={phoneHref} className="hover:text-white font-bold text-[#DF4601]">Phone: {phone}</a>
+              <a href={phoneHref} className="hover:text-white font-bold text-[#DF4601]">Call: {phone}</a>
             </div>
           </div>
         </div>
