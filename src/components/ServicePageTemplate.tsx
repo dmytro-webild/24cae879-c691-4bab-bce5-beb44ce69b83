@@ -188,7 +188,7 @@ export default function ServicePageTemplate(props: ServicePageProps) {
       {/* Final 'Message Us to Start' Close Section */}
       <ContactSection
         title="Message Us to Start"
-        subtitle={`Ready to launch ${props.title.toLowerCase()} for your business? Send us a quick note or call (865) 445-4065.`}
+        subtitle={`Ready to launch ${props.title.toLowerCase().replace(/digisuite 2027/gi, "DigiSuite 2027")} for your business? Send us a quick note or call (865) 445-4065.`}
       />
     </div>
   );

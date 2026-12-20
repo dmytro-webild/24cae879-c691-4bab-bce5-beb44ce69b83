@@ -1,5 +1,5 @@
 import { useSiteForm } from "@/components/kit/submitForm";
-import { Phone, Mail, MapPin, Send, CheckCircle2, Sparkles, AlertCircle } from "lucide-react";
+import { Phone, MapPin, Send, CheckCircle2, Sparkles, AlertCircle } from "lucide-react";
 
 export default function ContactSection({ title, subtitle }: { title?: string; subtitle?: string }) {
   const form = useSiteForm();
@@ -35,7 +35,7 @@ export default function ContactSection({ title, subtitle }: { title?: string; su
                   <a href={phoneHref} className="text-lg font-bold text-[#182848] hover:text-[#DF4601] transition-colors">
                     {phone}
                   </a>
-                  <p className="text-xs text-slate-500">Available Monday - Saturday, 8am - 7pm EST</p>
+                  <p className="text-xs text-slate-500">Available Monday - Saturday, 8am - 7pm Eastern</p>
                 </div>
               </div>
 
@@ -47,19 +47,6 @@ export default function ContactSection({ title, subtitle }: { title?: string; su
                   <h3 className="text-xs font-bold uppercase tracking-wider text-slate-400">Headquarters</h3>
                   <p className="text-base font-bold text-[#182848]">Baltimore, Maryland</p>
                   <p className="text-xs text-slate-500">Serving small businesses nationwide</p>
-                </div>
-              </div>
-
-              <div className="flex items-start gap-4 p-4 rounded-xl bg-white border border-slate-200 shadow-sm">
-                <div className="w-10 h-10 rounded-lg bg-orange-50 text-[#DF4601] flex items-center justify-center shrink-0">
-                  <Mail className="w-5 h-5" />
-                </div>
-                <div>
-                  <h3 className="text-xs font-bold uppercase tracking-wider text-slate-400">Email Us</h3>
-                  <a href="" className="text-base font-bold text-[#182848] hover:text-[#DF4601]">
-                    
-                  </a>
-                  <p className="text-xs text-slate-500">Fast response within 2 hours</p>
                 </div>
               </div>
             </div>

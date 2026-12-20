@@ -12,7 +12,7 @@ export default function SocialMediaMarketingPage() {
         "Weekly brand posts across primary platforms",
         "Direct message & comment management",
         "Targeted local audience engagement",
-        "Monthly performance performance report",
+        "Monthly performance report",
         "Dedicated social media strategist",
       ]}
       whyItMattersTitle="Why Modern Social Media Matters for Your Business"
