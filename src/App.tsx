@@ -115,8 +115,8 @@ function useRenderProbe() {
 }
 
 // Selection bridge: Alt+click on a `[data-webild-section]` block posts the
-// section name to the parent (Webild editor) so the next /edit request can
-// be scoped surgically. Sandbox-only — the Webild editor is the parent;
+// section name to the parent (DigiSuite 2027 editor) so the next /edit request can
+// be scoped surgically. Sandbox-only — the DigiSuite 2027 editor is the parent;
 // public visitors hitting the deployed site never trigger this.
 function useWebildSelectionBridge() {
   useEffect(() => {
