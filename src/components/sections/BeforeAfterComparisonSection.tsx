@@ -162,14 +162,11 @@ export default function BeforeAfterComparisonSection() {
                 <div className="relative z-10 grid grid-cols-1 md:grid-cols-12 gap-4 items-center my-auto py-2">
                   {/* Left Hero Text */}
                   <div className="md:col-span-7 space-y-3 sm:space-y-4">
-                    <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-orange-500/20 text-[#DF4601] text-[10px] sm:text-xs font-bold border border-orange-500/30">
-                      <Star className="w-3 h-3 fill-current" /> Premier Baltimore Painters
-                    </div>
                     <h3 className="text-xl sm:text-2xl md:text-3xl font-extrabold text-white leading-tight tracking-tight">
                       Flawless Residential &amp; Commercial Painting Services
                     </h3>
                     <p className="text-xs sm:text-sm text-slate-300 line-clamp-2 sm:line-clamp-3">
-                      Transforming homes and offices across Baltimore with premium paints, 5-star craft, and transparent pricing.
+                      Transforming homes and offices across Baltimore with premium paints and transparent pricing.
                     </p>
 
                     <div className="pt-1 flex flex-wrap items-center gap-3">
@@ -190,21 +187,16 @@ export default function BeforeAfterComparisonSection() {
                         <MapPin className="w-4 h-4 text-[#DF4601]" />
                         <span className="text-xs font-bold text-white">Google Profile Card</span>
                       </div>
-                      <span className="text-[10px] bg-emerald-500/20 text-emerald-300 px-2 py-0.5 rounded font-bold">
-                        Top Ranked
-                      </span>
                     </div>
 
                     <div>
                       <h4 className="text-xs sm:text-sm font-extrabold text-white">
                         Harbor Street Painting Co.
                       </h4>
-                      <div className="flex items-center gap-1 mt-0.5">
-                        <div className="flex text-amber-400">
-                          {"★".repeat(5)}
-                        </div>
-                        <span className="text-[11px] text-amber-300 font-bold">5.0</span>
-                        <span className="text-[10px] text-slate-400">(142 Google reviews)</span>
+                      <div className="flex items-center gap-0.5 mt-0.5 text-slate-500">
+                        {[...Array(5)].map((_, i) => (
+                          <Star key={i} className="w-3 h-3 text-slate-500" />
+                        ))}
                       </div>
                     </div>
 
@@ -311,10 +303,7 @@ export default function BeforeAfterComparisonSection() {
                 </div>
 
                 {/* Dated Footer */}
-                <div className="border-t border-slate-400 pt-1 text-center text-[9px] text-slate-600 font-sans flex items-center justify-between">
-                  <span>Best viewed in 1024x768 resolution</span>
-                  <span>Visitor count: 004821</span>
-                </div>
+                <div className="border-t border-slate-400 pt-1 text-center text-[9px] text-slate-600 font-sans flex items-center justify-between" />
               </div>
             </div>
 
