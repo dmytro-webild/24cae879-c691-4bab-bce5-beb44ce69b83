@@ -500,7 +500,7 @@ export default function HeroDigiSuite2027() {
 
                         {/* Ad Snippet Text */}
                         <p className="text-[11px] text-slate-300 leading-tight">
-                          Top-rated local experts. Modern website, Google profile &amp; search ads setup for your business.
+                          Modern website, Google profile &amp; search ads setup for your business.
                         </p>
                       </div>
 

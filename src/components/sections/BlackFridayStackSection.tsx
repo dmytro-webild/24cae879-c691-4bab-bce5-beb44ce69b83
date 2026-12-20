@@ -87,12 +87,12 @@ export default function BlackFridayStackSection() {
       return "$748 · $374 today · $374 at launch";
     }
     if (snapped.length === 2) {
-      return "$500 tally · 2 of 3 pieces snapped";
+      return "2 of 3 pieces snapped";
     }
     if (snapped.length === 1) {
-      return "$250 tally · 1 of 3 pieces snapped";
+      return "1 of 3 pieces snapped";
     }
-    return "$0 tally · Click cards to snap your stack";
+    return "0 of 3 pieces snapped";
   };
 
   return (
@@ -354,8 +354,7 @@ export default function BlackFridayStackSection() {
 
               <div className="bg-slate-900/70 rounded-lg p-3 border border-slate-800 text-slate-300 text-xs flex items-center justify-between">
                 <div>
-                  <span className="text-white font-bold block">Top-Rated {displayTrade} in {displayTown}</span>
-                  <span className="text-[11px] text-slate-400">Fast quotes • Guaranteed craftsmanship</span>
+                  <span className="text-white font-bold block">{displayTrade} in {displayTown}</span>
                 </div>
                 <span className="text-[10px] bg-[#182848] text-[#DF4601] px-2 py-1 rounded font-mono border border-slate-700">
                   2027 Stack
