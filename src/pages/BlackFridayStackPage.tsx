@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 import { ArrowRight, CheckCircle2, Zap, Phone, HelpCircle, Lock, Award } from "lucide-react";
 import ContactSection from "@/components/ContactSection";
+import BlackFridayStackSection from "@/components/sections/BlackFridayStackSection";
 
 export default function BlackFridayStackPage() {
   const phone = "(865) 445-4065";
@@ -134,6 +135,9 @@ export default function BlackFridayStackPage() {
           </div>
         </div>
       </section>
+
+      {/* INTERACTIVE STACK SECTION */}
+      <BlackFridayStackSection />
 
       {/* THE THREE STACKED COMPONENTS */}
       <section className="py-20 bg-white">

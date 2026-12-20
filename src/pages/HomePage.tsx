@@ -1,8 +1,6 @@
 import { Link } from "react-router-dom";
 import {
   ArrowRight,
-  Zap,
-  CheckCircle2,
   HelpCircle,
   Share2,
   PhoneCall,
@@ -20,6 +18,7 @@ import {
 import ContactSection from "@/components/ContactSection";
 import HeroDigiSuite2027 from "@/components/sections/hero/HeroDigiSuite2027";
 import BeforeAfterComparisonSection from "@/components/sections/BeforeAfterComparisonSection";
+import BlackFridayStackSection from "@/components/sections/BlackFridayStackSection";
 
 export default function HomePage() {
   const coreServices = [
@@ -111,82 +110,7 @@ export default function HomePage() {
       <BeforeAfterComparisonSection />
 
       {/* FEATURED PACKAGE: THE BLACK FRIDAY STACK */}
-      <section id="featured-package" data-webild-section="FeaturedPackage" className="py-16 bg-gradient-to-r from-[#182848] to-[#0f192e] text-white">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="p-8 sm:p-12 rounded-3xl bg-white/5 border border-slate-700 backdrop-blur-sm grid grid-cols-1 lg:grid-cols-12 gap-8 items-center shadow-2xl">
-            <div className="lg:col-span-7 space-y-6">
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#DF4601] text-white text-xs font-bold uppercase tracking-wider">
-                <Zap className="w-3.5 h-3.5 fill-current" /> Featured Growth Package
-              </div>
-
-              <h2 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-white">
-                The Black Friday Stack
-              </h2>
-
-              <p className="text-lg text-slate-300 leading-relaxed">
-                Website design + Google Business Profile + Google Ads launched together in one complete launch system.
-              </p>
-
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm text-slate-200">
-                <div className="flex items-center gap-2">
-                  <CheckCircle2 className="w-4 h-4 text-[#DF4601] shrink-0" />
-                  <span>Website Design &amp; Development</span>
-                </div>
-                <div className="flex items-center gap-2">
-                  <CheckCircle2 className="w-4 h-4 text-[#DF4601] shrink-0" />
-                  <span>Google Business Profile Optimization</span>
-                </div>
-                <div className="flex items-center gap-2">
-                  <CheckCircle2 className="w-4 h-4 text-[#DF4601] shrink-0" />
-                  <span>Google Ads Campaign Setup &amp; Launch</span>
-                </div>
-                <div className="flex items-center gap-2">
-                  <CheckCircle2 className="w-4 h-4 text-[#DF4601] shrink-0" />
-                  <span>100% You Own Domain &amp; Ad Account</span>
-                </div>
-              </div>
-
-              <div className="pt-2 flex flex-wrap items-center gap-4">
-                <Link
-                  to="/black-friday-stack"
-                  className="btn-primary bg-[#DF4601] hover:bg-[#c33d01] text-white px-6 py-3.5 rounded-xl font-bold text-sm shadow-lg flex items-center gap-2"
-                >
-                  View Package Details
-                  <ArrowRight className="w-4 h-4" />
-                </Link>
-                <Link
-                  to="/contact"
-                  className="px-6 py-3.5 rounded-xl bg-white/10 hover:bg-white/20 text-white font-bold text-sm border border-slate-600 transition-colors"
-                >
-                  Message Us to Start
-                </Link>
-              </div>
-            </div>
-
-            <div className="lg:col-span-5 bg-white text-slate-900 p-6 sm:p-8 rounded-2xl shadow-xl space-y-4">
-              <span className="text-xs font-bold text-slate-400 uppercase tracking-wider block">
-                Launch Deal Highlights
-              </span>
-              <div className="text-3xl font-extrabold text-[#182848]">
-                $748 <span className="text-sm font-medium text-slate-500">total</span>
-              </div>
-              <p className="text-xs text-slate-600">
-                Split payment model: $374 to start and $374 at launch. Unlimited revisions before launch. You own everything outright.
-              </p>
-              <div className="border-t border-slate-200 pt-3 space-y-2 text-xs font-semibold text-slate-700">
-                <p>• Optional Stack Care: $300/month (upkeep only: website care, small updates, 4 Google Profile posts/mo, review replies, monthly ads check-in, 1-page report)</p>
-                <p>• Assistant hours: $15/hour (sold in 20-hour blocks)</p>
-              </div>
-              <Link
-                to="/black-friday-stack"
-                className="w-full btn-primary bg-[#182848] hover:bg-[#DF4601] text-white py-3 rounded-xl font-bold text-center block transition-colors text-sm"
-              >
-                Learn More About The Stack
-              </Link>
-            </div>
-          </div>
-        </div>
-      </section>
+      <BlackFridayStackSection />
 
       {/* SIX CORE SERVICES BLOCKS */}
       <section id="core-services" data-webild-section="CoreServices" className="py-20 bg-white">
