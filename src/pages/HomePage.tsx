@@ -15,6 +15,7 @@ import BlackFridayStackSection from "@/components/sections/BlackFridayStackSecti
 import OwnershipSection from "@/components/sections/OwnershipSection";
 import BuiltForOurBusinessSection from "@/components/sections/BuiltForOurBusinessSection";
 import OneTeamSection from "@/components/sections/OneTeamSection";
+import AiImplementationSection from "@/components/sections/AiImplementationSection";
 
 export default function HomePage() {
   const audiencePages = [
@@ -63,6 +64,9 @@ export default function HomePage() {
 
       {/* ONE TEAM FOR EVERYTHING ONLINE SECTION */}
       <OneTeamSection />
+
+      {/* WE HELP PEOPLE GET AI INTO THEIR BUSINESS */}
+      <AiImplementationSection />
 
       {/* 'WHO THIS IS FOR' STRIP */}
       <section id="who-this-is-for" data-webild-section="AudienceStrip" className="py-20 bg-white">
