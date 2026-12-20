@@ -167,8 +167,8 @@ function ServiceCardItem({ card }: { card: ServiceCard }) {
                 <Sparkles className="w-5 h-5 text-[#DF4601]" />
               </div>
               <div className="flex justify-between items-center text-[10px] text-slate-400">
-                <span>❤️ 2.4k</span>
-                <span>💬 180</span>
+                <span>❤️</span>
+                <span>💬</span>
               </div>
             </motion.div>
 
@@ -194,7 +194,7 @@ function ServiceCardItem({ card }: { card: ServiceCard }) {
                 <div className="w-10 h-1 bg-slate-600 rounded" />
               </div>
               <div className="w-full h-12 bg-slate-800 rounded-lg flex items-center justify-center">
-                <span className="text-[10px] font-bold text-orange-400">2027 Stack</span>
+                <span className="text-[10px] font-bold text-orange-400">DigiSuite</span>
               </div>
               <div className="flex justify-between items-center text-[9px] text-slate-300">
                 <span>🔥 Trending</span>
@@ -226,7 +226,7 @@ function ServiceCardItem({ card }: { card: ServiceCard }) {
                 <Star className="w-5 h-5 text-amber-500 fill-amber-500" />
               </div>
               <div className="flex justify-between items-center text-[10px] text-slate-400">
-                <span>⭐ 5.0</span>
+                <span>⭐</span>
                 <span>🚀 Live</span>
               </div>
             </motion.div>
@@ -308,7 +308,7 @@ function ServiceCardItem({ card }: { card: ServiceCard }) {
                 }}
                 className="w-full py-1.5 px-2 rounded-lg text-[10px] font-bold flex items-center justify-between"
               >
-                <span>10:00 AM</span>
+                <span>Booked</span>
                 <Check className="w-3 h-3" />
               </motion.div>
             </div>
@@ -330,7 +330,6 @@ function ServiceCardItem({ card }: { card: ServiceCard }) {
               {/* Gray Pin 1 */}
               <div className="flex flex-col items-center opacity-60">
                 <MapPin className="w-6 h-6 text-slate-400" />
-                <span className="text-[9px] font-bold text-slate-400">#6 Rank</span>
               </div>
 
               {/* Rising Center Pin (Turns Orange) */}
@@ -348,7 +347,7 @@ function ServiceCardItem({ card }: { card: ServiceCard }) {
                 }}
                 className="flex flex-col items-center relative"
               >
-                {/* #1 Badge */}
+                {/* Local Badge */}
                 <motion.div
                   animate={
                     isActive
@@ -357,7 +356,7 @@ function ServiceCardItem({ card }: { card: ServiceCard }) {
                   }
                   className="bg-[#182848] text-white text-[9px] font-extrabold px-2 py-0.5 rounded-full shadow-md mb-1 border border-orange-400 flex items-center gap-0.5"
                 >
-                  <Star className="w-2.5 h-2.5 fill-amber-400 text-amber-400" /> #1 Local
+                  <Star className="w-2.5 h-2.5 fill-amber-400 text-amber-400" /> Local
                 </motion.div>
 
                 {/* Pin Icon */}
@@ -385,7 +384,6 @@ function ServiceCardItem({ card }: { card: ServiceCard }) {
               {/* Gray Pin 2 */}
               <div className="flex flex-col items-center opacity-60">
                 <MapPin className="w-6 h-6 text-slate-400" />
-                <span className="text-[9px] font-bold text-slate-400">#4 Rank</span>
               </div>
             </div>
           </div>
@@ -401,7 +399,7 @@ function ServiceCardItem({ card }: { card: ServiceCard }) {
                 <div className="w-2 h-2 rounded-full bg-slate-300" />
                 <div className="w-2 h-2 rounded-full bg-slate-300" />
                 <div className="w-2 h-2 rounded-full bg-slate-300" />
-                <span className="text-[9px] text-slate-400 font-mono ml-2">digisuite2027.com</span>
+                <span className="text-[9px] text-slate-400 font-mono ml-2">digisuite.com</span>
               </div>
 
               {/* Web Page Content Container */}
@@ -483,7 +481,7 @@ function ServiceCardItem({ card }: { card: ServiceCard }) {
                   </div>
                   <div>
                     <div className="text-[10px] font-bold text-rose-900">Missed Call</div>
-                    <div className="text-[9px] text-rose-600">Unanswered • 2m ago</div>
+                    <div className="text-[9px] text-rose-600">Unanswered • Just now</div>
                   </div>
                 </div>
                 <span className="text-[9px] font-bold bg-rose-200 text-rose-800 px-1.5 py-0.5 rounded">
