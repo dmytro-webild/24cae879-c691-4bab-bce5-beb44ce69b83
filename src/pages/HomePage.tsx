@@ -16,6 +16,7 @@ import OwnershipSection from "@/components/sections/OwnershipSection";
 import BuiltForOurBusinessSection from "@/components/sections/BuiltForOurBusinessSection";
 import OneTeamSection from "@/components/sections/OneTeamSection";
 import AiImplementationSection from "@/components/sections/AiImplementationSection";
+import SuitedFor2027Section from "@/components/sections/SuitedFor2027Section";
 
 export default function HomePage() {
   const audiencePages = [
@@ -67,6 +68,9 @@ export default function HomePage() {
 
       {/* WE HELP PEOPLE GET AI INTO THEIR BUSINESS */}
       <AiImplementationSection />
+
+      {/* IS YOUR BUSINESS SUITED FOR 2027? */}
+      <SuitedFor2027Section />
 
       {/* 'WHO THIS IS FOR' STRIP */}
       <section id="who-this-is-for" data-webild-section="AudienceStrip" className="py-20 bg-white">
