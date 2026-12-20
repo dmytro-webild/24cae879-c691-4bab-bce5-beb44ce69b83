@@ -19,6 +19,7 @@ import {
 } from "lucide-react";
 import ContactSection from "@/components/ContactSection";
 import HeroDigiSuite2027 from "@/components/sections/hero/HeroDigiSuite2027";
+import BeforeAfterComparisonSection from "@/components/sections/BeforeAfterComparisonSection";
 
 export default function HomePage() {
   const coreServices = [
@@ -105,6 +106,9 @@ export default function HomePage() {
     <div className="bg-white text-slate-900 font-sans">
       {/* HERO SECTION */}
       <HeroDigiSuite2027 />
+
+      {/* VISUAL TRANSFORMATION BEFORE-AND-AFTER SLIDER */}
+      <BeforeAfterComparisonSection />
 
       {/* FEATURED PACKAGE: THE BLACK FRIDAY STACK */}
       <section id="featured-package" data-webild-section="FeaturedPackage" className="py-16 bg-gradient-to-r from-[#182848] to-[#0f192e] text-white">
