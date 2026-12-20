@@ -2,9 +2,7 @@ import { Link } from "react-router-dom";
 import {
   ArrowRight,
   Zap,
-  Phone,
   CheckCircle2,
-  Sparkles,
   HelpCircle,
   Share2,
   PhoneCall,
@@ -17,15 +15,12 @@ import {
   Car,
   Sparkle,
   Key,
-  ShieldCheck,
   ChevronRight,
 } from "lucide-react";
 import ContactSection from "@/components/ContactSection";
+import HeroDigiSuite2027 from "@/components/sections/hero/HeroDigiSuite2027";
 
 export default function HomePage() {
-  const phone = "(865) 445-4065";
-  const phoneHref = "tel:8654454065";
-
   const coreServices = [
     {
       title: "Social Media Marketing",
@@ -109,58 +104,7 @@ export default function HomePage() {
   return (
     <div className="bg-white text-slate-900 font-sans">
       {/* HERO SECTION */}
-      <section
-        id="hero"
-        data-webild-section="Hero"
-        className="relative py-20 lg:py-32 bg-gradient-to-b from-slate-50 via-white to-slate-50 border-b border-slate-200 overflow-hidden"
-      >
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-          <div className="max-w-4xl mx-auto text-center space-y-8">
-            <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-orange-100 border border-orange-200 text-[#DF4601] text-xs sm:text-sm font-extrabold uppercase tracking-wider">
-              <Sparkles className="w-4 h-4" /> DigiSuite 2027 — Suited for business in 2027.
-            </div>
-
-            {/* EXACT REQUIRED H1 */}
-            <h1 className="text-3xl sm:text-5xl lg:text-6xl font-extrabold text-[#182848] tracking-tight leading-tight">
-              You're wasting money, and spending time if you aren't using 2027 technology in your business!
-            </h1>
-
-            <p className="text-lg sm:text-xl text-slate-600 max-w-2xl mx-auto leading-relaxed">
-              We provide modern marketing, automated AI tools, and dedicated support systems for small businesses nationwide. Based in Baltimore, Maryland.
-            </p>
-
-            <div className="flex flex-col sm:flex-row items-center justify-center gap-4 pt-2">
-              <Link
-                to="/contact"
-                className="w-full sm:w-auto btn-primary bg-[#DF4601] hover:bg-[#c33d01] text-white px-8 py-4 rounded-xl font-extrabold text-base shadow-xl transition-all flex items-center justify-center gap-2"
-              >
-                <span>Message Us to Start</span>
-                <ArrowRight className="w-5 h-5" />
-              </Link>
-
-              <a
-                href={phoneHref}
-                className="w-full sm:w-auto px-8 py-4 rounded-xl bg-white border border-slate-300 hover:border-[#182848] text-[#182848] font-bold text-base flex items-center justify-center gap-2 shadow-sm transition-colors"
-              >
-                <Phone className="w-5 h-5 text-[#DF4601]" />
-                <span>Call {phone}</span>
-              </a>
-            </div>
-
-            <div className="pt-6 flex flex-wrap items-center justify-center gap-6 text-xs sm:text-sm text-slate-500 font-semibold">
-              <span className="flex items-center gap-1.5">
-                <CheckCircle2 className="w-4 h-4 text-[#DF4601]" /> Phone-First Layouts
-              </span>
-              <span className="flex items-center gap-1.5">
-                <CheckCircle2 className="w-4 h-4 text-[#DF4601]" /> 100% Client Account Ownership
-              </span>
-              <span className="flex items-center gap-1.5">
-                <ShieldCheck className="w-4 h-4 text-[#DF4601]" /> Serving Small Businesses Nationwide
-              </span>
-            </div>
-          </div>
-        </div>
-      </section>
+      <HeroDigiSuite2027 />
 
       {/* FEATURED PACKAGE: THE BLACK FRIDAY STACK */}
       <section id="featured-package" data-webild-section="FeaturedPackage" className="py-16 bg-gradient-to-r from-[#182848] to-[#0f192e] text-white">
