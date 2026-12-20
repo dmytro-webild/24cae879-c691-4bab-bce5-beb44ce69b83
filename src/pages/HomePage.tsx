@@ -19,6 +19,7 @@ import AiImplementationSection from "@/components/sections/AiImplementationSecti
 import SuitedFor2027Section from "@/components/sections/SuitedFor2027Section";
 import BuiltForBusinessesSection from "@/components/sections/BuiltForBusinessesSection";
 import HowItWorksSection from "@/components/sections/HowItWorksSection";
+import StackCareSection from "@/components/sections/StackCareSection";
 
 export default function HomePage() {
   const audiencePages = [
@@ -125,6 +126,9 @@ export default function HomePage() {
 
       {/* HOW IT WORKS SECTION */}
       <HowItWorksSection />
+
+      {/* AFTER LAUNCH: STACK CARE BAND */}
+      <StackCareSection />
 
       {/* FAQ SECTION */}
       <section id="faq" data-webild-section="FAQ" className="py-20 bg-white">
