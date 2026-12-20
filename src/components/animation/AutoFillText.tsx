@@ -7,7 +7,7 @@ import { twMerge } from "tailwind-merge";
 const cn = (...inputs: ClassValue[]) => twMerge(clsx(inputs));
 
 const AutoFillText = ({
-  children = "Webild",
+  children = "DigiSuite 2027",
   className = "",
   paddingY = "py-10",
 }: {

@@ -39,7 +39,7 @@ export const Tag = () => {
     return (
         <button
             type="button"
-            aria-label="Webild tag"
+            aria-label="DigiSuite 2027 tag"
             className={`fixed z-[99999] bottom-6 right-6 w-[160px] h-[92px] cursor-pointer ${buttonClassName}`}
             onClick={(e) => handleClick(e, handleTagClick)}
             onMouseEnter={onMouseEnter}
