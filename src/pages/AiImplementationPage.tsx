@@ -25,7 +25,7 @@ export default function AiImplementationPage() {
                 We Help People Get AI Into Their Business
               </h2>
               <p className="text-base sm:text-lg text-slate-600 leading-relaxed">
-                DigiSuite now sets up Claude for Small Business inside a client's business and keeps it running. It chases unpaid invoices, gets payroll ready, and helps close the month, using ready-made workflows built for small shops. Most owners will never set this up alone — DigiSuite sets it up, keeps it running, and the client keeps their own Claude account in their own name.
+                Getting AI into your business means the repeat work stops eating your week. AI answers calls and messages after hours, texts new leads back in seconds, books appointments and sends reminders, follows up on estimates and old leads until someone answers, asks for reviews and drafts the replies, drafts your posts and emails, answers common questions on your website day and night, sorts documents and receipts, and turns your notes into clean documents. And with Claude for Small Business set up for you, it also chases unpaid invoices, gets payroll ready, and helps close the month. Most owners will never set any of this up alone, and they do not have to. We set it up, we keep it running, you run your business.
               </p>
               <div className="pt-4 flex flex-col sm:flex-row items-stretch sm:items-center gap-4">
                 <Link
