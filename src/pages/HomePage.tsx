@@ -8,6 +8,7 @@ import {
   Key,
 } from "lucide-react";
 import ContactSection from "@/components/ContactSection";
+import SuitedClosingSection from "@/components/sections/SuitedClosingSection";
 import HeroDigiSuite2027 from "@/components/sections/hero/HeroDigiSuite2027";
 import BeforeAfterComparisonSection from "@/components/sections/BeforeAfterComparisonSection";
 import BlackFridayStackSection from "@/components/sections/BlackFridayStackSection";
@@ -119,6 +120,9 @@ export default function HomePage() {
         title="Message Us to Start"
         subtitle="Fill out the contact form below or call us at (865) 445-4065 to get your 2027 tech stack built."
       />
+
+      {/* FULL-HEIGHT DEEP NAVY CLOSING SECTION */}
+      <SuitedClosingSection />
     </div>
   );
 }
