@@ -16,7 +16,7 @@ export default function AiImplementationPage() {
         "Human escalation protocols & phone call routing",
       ]}
       whyItMattersTitle="Why AI Automation Saves Time and Capital"
-      whyItMattersBody="Speed to lead wins deals. When a customer reaches out, responding in 30 seconds with an intelligent AI workflow secures the business before competitors even open the email."
+      whyItMattersBody="Speed to lead wins deals. When a customer reaches out, responding immediately with an intelligent AI workflow secures the business before competitors even open the email."
       highlights={[
         {
           title: "24/7 Lead Capture",

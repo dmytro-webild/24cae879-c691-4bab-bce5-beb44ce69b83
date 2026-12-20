@@ -28,13 +28,13 @@ export default function SeoPage() {
         },
         {
           title: "Local Map Dominance",
-          desc: "Ensure your business shows up in the Google 3-Pack map section with verified address details and positive reviews.",
+          desc: "Ensure your business shows up in the Google map section with verified address details and positive reviews.",
         },
       ]}
       faqs={[
         {
           question: "How long does it take to see SEO results?",
-          answer: "While initial technical improvements take effect within weeks, significant organic keyword movements and call increases typically scale over 60 to 90 days.",
+          answer: "While initial technical improvements take effect within weeks, significant organic keyword movements and call increases typically scale over time as search engines index your site.",
         },
         {
           question: "Do you focus on local SEO or national SEO?",

@@ -16,7 +16,7 @@ export default function GoogleBusinessProfilePage() {
         "Monthly map call & driving direction analytics",
       ]}
       whyItMattersTitle="Why Google Maps Drives Immediate Local Calls"
-      whyItMattersBody="When someone searches for a business near them, the Google Map 3-Pack receives over 60% of all clicks. Staying optimized keeps your phone ringing."
+      whyItMattersBody="When someone searches for a business near them, the Google Map Pack receives the vast majority of local clicks. Staying optimized keeps your phone ringing."
       highlights={[
         {
           title: "Top 3 Map Pack Positioning",

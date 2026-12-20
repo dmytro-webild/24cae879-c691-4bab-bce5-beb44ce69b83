@@ -33,15 +33,15 @@ export default function BlackFridayStackPage() {
   const faqs = [
     {
       q: "What is the payment structure for The Black Friday Stack?",
-      a: "The Black Friday Stack features a split payment model with $748 due at launch. You review your complete setup before paying the launch balance.",
+      a: "The Black Friday Stack is $748 total — split $374 to start and $374 at launch. You review your complete setup before paying the launch balance.",
     },
     {
       q: "How many revisions do I get before launch?",
       a: "You get unlimited revisions before launch! We work directly with you until your website and ad campaign meet your exact specifications.",
     },
     {
-      q: "Are the optional management or assistant hours mandatory?",
-      a: "No. Optional ongoing management is available for $300/month if you want us to manage your Google Ads and profile month-to-month, and additional assistant hours are available at $15/hour on demand. You can also manage it yourself with 100% full account ownership.",
+      q: "Are Stack Care or assistant hours mandatory?",
+      a: "No. Optional Stack Care is available for $300/month for upkeep only: website care and small updates, four Google Business Profile posts a month, review replies, a monthly ads check-in, and a one-page monthly report. Additional assistant hours are available at $15/hour, sold in 20-hour blocks. You can also handle upkeep yourself with 100% full account ownership.",
     },
   ];
 
@@ -94,15 +94,15 @@ export default function BlackFridayStackPage() {
               </div>
 
               <span className="text-xs font-extrabold text-slate-400 uppercase tracking-wider block">
-                Launch Total
+                Total Price
               </span>
 
               <div className="text-5xl font-black text-[#182848] my-2">
-                $748 <span className="text-base font-semibold text-[#DF4601]">due at launch</span>
+                $748 <span className="text-base font-semibold text-[#DF4601]">total</span>
               </div>
 
               <p className="text-xs text-slate-600 mb-6 pb-6 border-b border-slate-200">
-                Split payment structure. Work begins immediately; remaining balance due only when your stack is launched to the public.
+                Split payment model: $374 due to start and $374 due at launch. Work begins immediately; final balance is due only when your stack is launched to the public.
               </p>
 
               <div className="space-y-3 mb-6 text-sm font-semibold text-slate-700">
@@ -112,15 +112,15 @@ export default function BlackFridayStackPage() {
                 </div>
                 <div className="flex items-center gap-2">
                   <CheckCircle2 className="w-4 h-4 text-[#DF4601] shrink-0" />
-                  <span>100% Client Account &amp; Domain Ownership</span>
+                  <span>100% Client Ownership (domain, website, Google profile, ad account)</span>
+                </div>
+                <div className="flex items-start gap-2">
+                  <CheckCircle2 className="w-4 h-4 text-[#DF4601] shrink-0 mt-0.5" />
+                  <span>Optional Stack Care ($300/month upkeep only: website care &amp; small updates, 4 Google Business Profile posts/mo, review replies, monthly ads check-in, 1-page monthly report)</span>
                 </div>
                 <div className="flex items-center gap-2">
                   <CheckCircle2 className="w-4 h-4 text-[#DF4601] shrink-0" />
-                  <span>Optional ongoing management: $300/month</span>
-                </div>
-                <div className="flex items-center gap-2">
-                  <CheckCircle2 className="w-4 h-4 text-[#DF4601] shrink-0" />
-                  <span>Assistant hours: $15/hour</span>
+                  <span>Assistant hours: $15/hour (sold in 20-hour blocks)</span>
                 </div>
               </div>
 
@@ -128,7 +128,7 @@ export default function BlackFridayStackPage() {
                 to="/contact"
                 className="w-full btn-primary bg-[#DF4601] hover:bg-[#c33d01] text-white py-4 rounded-xl font-black text-center block text-base shadow-md"
               >
-                Message Us to Start ($748 Launch)
+                Message Us to Start
               </Link>
             </div>
           </div>
@@ -227,7 +227,7 @@ export default function BlackFridayStackPage() {
 
       {/* CLOSE CTA */}
       <ContactSection
-        title="Message Us to Start ($748 Launch)"
+        title="Message Us to Start"
         subtitle="Ready to launch website design + Google Business Profile + Google Ads together? Fill out the form or call (865) 445-4065."
       />
     </div>

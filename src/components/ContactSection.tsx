@@ -46,7 +46,7 @@ export default function ContactSection({ title, subtitle }: { title?: string; su
                 <div>
                   <h3 className="text-xs font-bold uppercase tracking-wider text-slate-400">Headquarters</h3>
                   <p className="text-base font-bold text-[#182848]">Baltimore, Maryland</p>
-                  <p className="text-xs text-slate-500">Serving small businesses in all 50 states</p>
+                  <p className="text-xs text-slate-500">Serving small businesses nationwide</p>
                 </div>
               </div>
 
@@ -162,7 +162,7 @@ export default function ContactSection({ title, subtitle }: { title?: string; su
                       className="w-full px-4 py-3 rounded-xl border border-slate-300 focus:ring-2 focus:ring-[#DF4601] focus:border-[#DF4601] text-sm text-slate-900 outline-none transition-all bg-white"
                     >
                       <option value="">Select primary need...</option>
-                      <option value="Black Friday Stack ($748 Launch)">The Black Friday Stack (Website + GBP + Google Ads)</option>
+                      <option value="The Black Friday Stack ($748 Total)">The Black Friday Stack ($748 Total — Website + GBP + Google Ads)</option>
                       <option value="Social Media Marketing">Social Media Marketing</option>
                       <option value="Cold Calling & Lead Gen">Cold Calling &amp; Lead Gen</option>
                       <option value="SEO & Local Search">SEO &amp; Local Search</option>

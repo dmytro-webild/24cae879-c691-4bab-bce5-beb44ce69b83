@@ -16,7 +16,7 @@ export default function ReviewManagementPage() {
         "Negative experience early intervention workflow",
       ]}
       whyItMattersTitle="Why Online Reviews Accelerate Conversion Rates"
-      whyItMattersBody="Over 90% of buyers read online reviews before contacting a service provider. A steady stream of fresh, positive reviews builds unmatched local trust."
+      whyItMattersBody="Most buyers read online reviews before contacting a service provider. A steady stream of fresh, positive reviews builds unmatched local trust."
       highlights={[
         {
           title: "Automated Feedback Flow",
@@ -38,7 +38,7 @@ export default function ReviewManagementPage() {
         },
         {
           question: "Can review request links be sent via text message?",
-          answer: "Yes! Text messages achieve over 90% open rates, resulting in significantly more submitted Google reviews.",
+          answer: "Yes! Text messages achieve exceptionally high open rates, resulting in significantly more submitted Google reviews.",
         },
         {
           question: "How do we get started with Review Management?",

@@ -223,7 +223,7 @@ export default function Layout() {
                 Home
               </Link>
               <Link to="/black-friday-stack" className="block py-2 text-base font-bold text-[#DF4601] border-b border-slate-100 flex items-center gap-2">
-                <Zap className="w-4 h-4 fill-current" /> Black Friday Stack ($748 Launch)
+                <Zap className="w-4 h-4 fill-current" /> Black Friday Stack ($748 Total)
               </Link>
             </div>
 

@@ -38,7 +38,7 @@ export default function LandingPagesFunnelsPage() {
         },
         {
           question: "How long does it take to design and launch a custom lead funnel?",
-          answer: "Most landing page funnels are built, tested, and ready to receive traffic within 3 to 5 business days.",
+          answer: "Most landing page funnels are built, tested, and ready to receive traffic within days.",
         },
         {
           question: "How do we get started?",
