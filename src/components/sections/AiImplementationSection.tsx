@@ -30,10 +30,8 @@ const scripts: DemoScript[] = [
     id: "quote",
     label: "Quote request",
     messages: [
-      { sender: "customer", text: "Hello, how much for a deep clean for a 2,000 sq ft office?" },
-      { sender: "ai", text: "Hello! Office deep cleans start around $350. Should I email you a custom breakdown?" },
-      { sender: "customer", text: "Yes please, my email is " },
-      { sender: "ai", text: "Perfect! I've logged your request and sent a detailed quote to ." },
+      { sender: "customer", text: "Hello, how much for a deep clean for an office?" },
+      { sender: "ai", text: "Hello! Deep clean pricing depends on the size and condition of the space. Should I email you a custom breakdown?" },
     ],
     confirmationText: "Details sent to the owner.",
   },
