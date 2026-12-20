@@ -1,3 +1,5 @@
+import { Link } from "react-router-dom";
+import { ArrowRight, Phone } from "lucide-react";
 import ServicePageTemplate from "@/components/ServicePageTemplate";
 
 export default function AiImplementationPage() {
@@ -15,6 +17,36 @@ export default function AiImplementationPage() {
         "Custom knowledge base training on your services",
         "Human escalation protocols & phone call routing",
       ]}
+      extraSection={
+        <section className="py-16 bg-slate-50 border-t border-slate-200">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div className="max-w-3xl space-y-6">
+              <h2 className="text-3xl sm:text-4xl font-extrabold text-[#182848] tracking-tight">
+                We Help People Get AI Into Their Business
+              </h2>
+              <p className="text-base sm:text-lg text-slate-600 leading-relaxed">
+                DigiSuite now sets up Claude for Small Business inside a client's business and keeps it running. It chases unpaid invoices, gets payroll ready, and helps close the month, using ready-made workflows built for small shops. Most owners will never set this up alone — DigiSuite sets it up, keeps it running, and the client keeps their own Claude account in their own name.
+              </p>
+              <div className="pt-4 flex flex-col sm:flex-row items-stretch sm:items-center gap-4">
+                <Link
+                  to="/contact"
+                  className="btn-primary bg-[#DF4601] hover:bg-[#c33d01] text-white px-8 py-4 rounded-xl font-extrabold text-base shadow-lg transition-all text-center flex items-center justify-center gap-2"
+                >
+                  <span>Message Us to Start</span>
+                  <ArrowRight className="w-5 h-5" />
+                </Link>
+                <a
+                  href="tel:8654454065"
+                  className="px-6 py-4 rounded-xl bg-white border border-slate-300 hover:border-[#182848] text-[#182848] font-bold text-base text-center flex items-center justify-center gap-2 shadow-sm transition-colors"
+                >
+                  <Phone className="w-5 h-5 text-[#DF4601]" />
+                  <span>(865) 445-4065</span>
+                </a>
+              </div>
+            </div>
+          </div>
+        </section>
+      }
       whyItMattersTitle="Why AI Automation Saves Time and Capital"
       whyItMattersBody="Speed to lead wins deals. When a customer reaches out, responding immediately with an intelligent AI workflow secures the business before competitors even open the email."
       highlights={[
