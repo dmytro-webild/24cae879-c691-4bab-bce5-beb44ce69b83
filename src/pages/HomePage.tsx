@@ -19,6 +19,7 @@ import ContactSection from "@/components/ContactSection";
 import HeroDigiSuite2027 from "@/components/sections/hero/HeroDigiSuite2027";
 import BeforeAfterComparisonSection from "@/components/sections/BeforeAfterComparisonSection";
 import BlackFridayStackSection from "@/components/sections/BlackFridayStackSection";
+import OwnershipSection from "@/components/sections/OwnershipSection";
 
 export default function HomePage() {
   const coreServices = [
@@ -111,6 +112,9 @@ export default function HomePage() {
 
       {/* FEATURED PACKAGE: THE BLACK FRIDAY STACK */}
       <BlackFridayStackSection />
+
+      {/* CLIENT OWNERSHIP GUARANTEE SECTION */}
+      <OwnershipSection />
 
       {/* SIX CORE SERVICES BLOCKS */}
       <section id="core-services" data-webild-section="CoreServices" className="py-20 bg-white">
