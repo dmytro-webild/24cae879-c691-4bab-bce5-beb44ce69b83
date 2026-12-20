@@ -2,18 +2,11 @@ import { Link } from "react-router-dom";
 import {
   ArrowRight,
   HelpCircle,
-  Share2,
-  PhoneCall,
-  Search,
-  Code,
-  Bot,
-  UserCheck,
   Building2,
   Home,
   Car,
   Sparkle,
   Key,
-  ChevronRight,
 } from "lucide-react";
 import ContactSection from "@/components/ContactSection";
 import HeroDigiSuite2027 from "@/components/sections/hero/HeroDigiSuite2027";
@@ -21,61 +14,9 @@ import BeforeAfterComparisonSection from "@/components/sections/BeforeAfterCompa
 import BlackFridayStackSection from "@/components/sections/BlackFridayStackSection";
 import OwnershipSection from "@/components/sections/OwnershipSection";
 import BuiltForOurBusinessSection from "@/components/sections/BuiltForOurBusinessSection";
+import OneTeamSection from "@/components/sections/OneTeamSection";
 
 export default function HomePage() {
-  const coreServices = [
-    {
-      title: "Social Media Marketing",
-      href: "/social-media-marketing",
-      icon: Share2,
-      desc: "Daily custom content, direct engagement, and modern campaign management that builds brand authority on platforms where your customers hang out.",
-    },
-    {
-      title: "Cold Calling",
-      href: "/cold-calling",
-      icon: PhoneCall,
-      desc: "Professional, scripted outbound calling representatives securing targeted B2B meetings and warm sales appointments for your pipeline.",
-    },
-    {
-      title: "SEO",
-      href: "/seo",
-      icon: Search,
-      desc: "Search engine optimization engineered for high commercial intent keywords, local map rankings, and organic web traffic.",
-    },
-    {
-      title: "Website Development",
-      href: "/website-development",
-      icon: Code,
-      desc: "High-speed 2027 custom websites built phone-first with high conversion architecture, zero fluff, and instant page loads.",
-    },
-    {
-      title: "AI Implementation",
-      href: "/ai-implementation",
-      icon: Bot,
-      desc: "Automated customer response workflows, intelligent lead triage, and smart 24/7 appointment schedulers built into your site.",
-    },
-    {
-      title: "Virtual Professionals",
-      href: "/virtual-professionals",
-      icon: UserCheck,
-      desc: "Dedicated administrative, sales, and operational virtual assistants trained to handle customer inquiries and streamline day-to-day work.",
-    },
-  ];
-
-  const supportingServices = [
-    { name: "Google Business Profile Management", href: "/google-business-profile-management" },
-    { name: "Google Ads Management", href: "/google-ads-management" },
-    { name: "Facebook & Instagram Ads", href: "/facebook-and-instagram-ads" },
-    { name: "Email Marketing", href: "/email-marketing" },
-    { name: "Text Message Marketing", href: "/text-message-marketing" },
-    { name: "Blog & Content Writing", href: "/blog-and-content-writing" },
-    { name: "Online Stores", href: "/online-stores" },
-    { name: "Landing Pages & Funnels", href: "/landing-pages-and-funnels" },
-    { name: "Logo & Branding", href: "/logo-and-branding" },
-    { name: "Review Management", href: "/review-management" },
-    { name: "Booking & CRM Setup", href: "/booking-and-crm-setup" },
-  ];
-
   const audiencePages = [
     { title: "Contractors", href: "/for-contractors", icon: Building2, desc: "Roofer, plumber, HVAC & remodel lead generation." },
     { title: "Property Managers", href: "/for-property-managers", icon: Key, desc: "Owner acquisition & tenant communication systems." },
@@ -120,90 +61,8 @@ export default function HomePage() {
       {/* WE BUILT IT FOR OUR OWN BUSINESS FIRST */}
       <BuiltForOurBusinessSection />
 
-      {/* SIX CORE SERVICES BLOCKS */}
-      <section id="core-services" data-webild-section="CoreServices" className="py-20 bg-white">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center max-w-3xl mx-auto mb-16 space-y-4">
-            <span className="text-xs font-extrabold text-[#DF4601] uppercase tracking-wider px-3.5 py-1.5 rounded-full bg-orange-50 border border-orange-200 inline-block">
-              Core Capabilities
-            </span>
-            <h2 className="text-3xl sm:text-4xl font-extrabold text-[#182848]">
-              Six Core Services Engineered for 2027 Business
-            </h2>
-            <p className="text-base text-slate-600">
-              Modern digital infrastructure built to acquire customers, save labor time, and generate revenue.
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {coreServices.map((svc, idx) => {
-              const IconComp = svc.icon;
-              return (
-                <div
-                  key={idx}
-                  className="bg-slate-50 border border-slate-200 rounded-2xl p-8 hover:shadow-xl hover:border-[#DF4601] transition-all flex flex-col justify-between group"
-                >
-                  <div className="space-y-4">
-                    <div className="w-12 h-12 rounded-xl bg-[#182848] text-white flex items-center justify-center group-hover:bg-[#DF4601] transition-colors shadow-md">
-                      <IconComp className="w-6 h-6 text-white" />
-                    </div>
-                    <h3 className="text-xl font-bold text-[#182848]">
-                      {svc.title}
-                    </h3>
-                    <p className="text-sm text-slate-600 leading-relaxed">
-                      {svc.desc}
-                    </p>
-                  </div>
-
-                  <div className="pt-6 border-t border-slate-200/80 mt-6">
-                    <Link
-                      to={svc.href}
-                      className="text-sm font-bold text-[#DF4601] group-hover:text-[#182848] flex items-center justify-between"
-                    >
-                      <span>Explore {svc.title}</span>
-                      <ChevronRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
-                    </Link>
-                  </div>
-                </div>
-              );
-            })}
-          </div>
-        </div>
-      </section>
-
-      {/* STRIP OF ELEVEN SUPPORTING SERVICES */}
-      <section id="supporting-services" data-webild-section="SupportingServices" className="py-16 bg-slate-50 border-y border-slate-200">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-4">
-            <div>
-              <span className="text-xs font-bold text-slate-500 uppercase tracking-wider block mb-1">
-                Full-Suite Marketing &amp; Operations
-              </span>
-              <h2 className="text-2xl sm:text-3xl font-extrabold text-[#182848]">
-                Eleven Supporting Services
-              </h2>
-            </div>
-            <p className="text-xs sm:text-sm text-slate-500 max-w-md">
-              Targeted add-ons and specialized campaigns to support your primary growth engine.
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
-            {supportingServices.map((item, idx) => (
-              <Link
-                key={idx}
-                to={item.href}
-                className="p-4 rounded-xl bg-white border border-slate-200 hover:border-[#DF4601] hover:shadow-md transition-all flex items-center justify-between group"
-              >
-                <span className="text-sm font-bold text-[#182848] group-hover:text-[#DF4601] transition-colors">
-                  {item.name}
-                </span>
-                <ChevronRight className="w-4 h-4 text-slate-400 group-hover:text-[#DF4601] group-hover:translate-x-1 transition-all shrink-0 ml-2" />
-              </Link>
-            ))}
-          </div>
-        </div>
-      </section>
+      {/* ONE TEAM FOR EVERYTHING ONLINE SECTION */}
+      <OneTeamSection />
 
       {/* 'WHO THIS IS FOR' STRIP */}
       <section id="who-this-is-for" data-webild-section="AudienceStrip" className="py-20 bg-white">
