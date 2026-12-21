@@ -99,7 +99,7 @@ export default function BlackFridayStackSection() {
     <section
       id="black-friday-stack"
       data-webild-section="BlackFridayStack"
-      className="py-16 sm:py-24 bg-[#182848] text-white relative overflow-hidden"
+      className="scroll-mt-24 sm:scroll-mt-28 py-16 sm:py-24 bg-[#182848] text-white relative overflow-hidden"
     >
       {/* Background glow effects */}
       <div className="absolute top-0 left-1/4 w-96 h-96 bg-[#DF4601]/10 rounded-full blur-3xl pointer-events-none" />

@@ -7,7 +7,7 @@ export default function ContactSection({ title, subtitle }: { title?: string; su
   const phoneHref = "tel:8654454065";
 
   return (
-    <section id="contact-form" data-webild-section="ContactSection" className="py-20 bg-slate-50 border-t border-slate-200">
+    <section id="contact-form" data-webild-section="ContactSection" className="scroll-mt-24 sm:scroll-mt-28 py-20 bg-slate-50 border-t border-slate-200">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
 
@@ -133,8 +133,8 @@ export default function ContactSection({ title, subtitle }: { title?: string; su
                         type="email"
                         name="email"
                         required
-                        placeholder="e.g. "
-                        className="w-full px-4 py-3 rounded-xl border border-slate-300 focus:ring-2 focus:ring-[#DF4601] focus:border-[#DF4601] text-sm text-slate-900 placeholder-slate-400 outline-none transition-all"
+                        placeholder="e.g. sarah@example.com"
+                        className="w-full min-w-0 px-3.5 sm:px-4 py-3 rounded-xl border border-slate-300 focus:ring-2 focus:ring-[#DF4601] focus:border-[#DF4601] text-xs sm:text-sm text-slate-900 placeholder-slate-400 outline-none transition-all"
                       />
                     </div>
                   </div>

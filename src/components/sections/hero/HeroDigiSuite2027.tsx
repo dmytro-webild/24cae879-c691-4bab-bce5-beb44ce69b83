@@ -21,16 +21,16 @@ export default function HeroDigiSuite2027() {
 
   const containerRef = useRef<HTMLDivElement>(null);
 
-  // Pre-defined city street grid map pin coordinates (percent values)
+  // Pre-defined city street grid map pin coordinates (percent values - right side & background edges to avoid text overlap)
   const gridPins = [
-    { x: 18, y: 25 },
-    { x: 72, y: 20 },
-    { x: 35, y: 68 },
-    { x: 82, y: 62 },
-    { x: 22, y: 78 },
-    { x: 58, y: 38 },
-    { x: 88, y: 82 },
-    { x: 42, y: 15 },
+    { x: 68, y: 18 },
+    { x: 84, y: 22 },
+    { x: 76, y: 68 },
+    { x: 92, y: 62 },
+    { x: 64, y: 82 },
+    { x: 88, y: 38 },
+    { x: 94, y: 85 },
+    { x: 72, y: 45 },
   ];
 
   // 1. Check Eastern Business Hours (Mon-Sat 8am - 7pm ET)

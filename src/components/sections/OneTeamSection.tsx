@@ -641,7 +641,7 @@ export default function OneTeamSection() {
     <section
       id="one-team"
       data-webild-section="OneTeamSection"
-      className="py-20 sm:py-24 bg-[#F8FAFC] border-y border-slate-200/90 relative"
+      className="scroll-mt-24 sm:scroll-mt-28 py-20 sm:py-24 bg-[#F8FAFC] border-y border-slate-200/90 relative"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
@@ -710,8 +710,8 @@ export default function OneTeamSection() {
                   isMatch
                     ? activeFilter !== null
                       ? "bg-[#DF4601] text-white border-[#DF4601] shadow-md shadow-orange-500/20 scale-105"
-                      : "bg-white text-[#182848] border-slate-200 hover:border-[#DF4601] hover:text-[#DF4601] shadow-xs"
-                    : "bg-slate-100 text-slate-400 border-slate-200 opacity-35 filter grayscale"
+                      : "bg-white text-[#182848] border-slate-300 hover:border-[#DF4601] hover:text-[#DF4601] shadow-xs"
+                    : "bg-white text-[#182848] border-slate-300 hover:border-[#DF4601] hover:text-[#DF4601] shadow-xs opacity-80"
                 }`}
               >
                 <span>{item.name}</span>

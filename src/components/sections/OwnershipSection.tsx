@@ -85,7 +85,7 @@ export default function OwnershipSection() {
     <section
       id="ownership"
       data-webild-section="OwnershipSection"
-      className="relative w-full py-16 sm:py-24 bg-[#F8F9FA] text-[#182848] border-y border-slate-200 overflow-hidden"
+      className="scroll-mt-24 sm:scroll-mt-28 relative w-full py-16 sm:py-24 bg-[#F8F9FA] text-[#182848] border-y border-slate-200 overflow-hidden"
     >
       {/* Background radial accent */}
       <div className="absolute inset-0 pointer-events-none bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-orange-50/60 via-transparent to-transparent opacity-80" />

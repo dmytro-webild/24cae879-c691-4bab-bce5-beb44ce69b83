@@ -60,7 +60,7 @@ export default function FaqAccordionSection() {
     <section
       id="faq"
       data-webild-section="FAQAccordionSection"
-      className="py-16 sm:py-24 lg:py-28 bg-[#f8fafc] border-t border-b border-slate-200 text-slate-900 overflow-hidden relative"
+      className="scroll-mt-24 sm:scroll-mt-28 py-16 sm:py-24 lg:py-28 bg-[#f8fafc] border-t border-b border-slate-200 text-slate-900 overflow-hidden relative"
     >
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         {/* Section Header */}
