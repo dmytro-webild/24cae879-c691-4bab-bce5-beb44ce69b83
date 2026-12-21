@@ -1,79 +1,98 @@
-import React, { useRef } from "react";
-import { motion, useInView, useReducedMotion } from "motion/react";
-import { Globe, Layout, MapPin, Megaphone, ShieldCheck, Key as KeyIcon } from "lucide-react";
+import React, { useState } from "react";
+import { motion, AnimatePresence } from "motion/react";
+import {
+  Globe,
+  Layout,
+  MapPin,
+  Megaphone,
+  ShieldCheck,
+  CheckCircle2,
+  Check,
+} from "lucide-react";
 
-interface KeyData {
+interface TabData {
   id: string;
   label: string;
   sublabel: string;
   icon: React.ElementType;
-  finalAngle: number;
-  offsetX: number;
-  offsetY: number;
-  initialOffset: { x: number; y: number; rotate: number };
+  title: string;
+  body: string;
+  keyPoints: string[];
 }
 
-const KEYS_DATA: KeyData[] = [
+const TABS_DATA: TabData[] = [
   {
     id: "domain",
     label: "Domain",
     sublabel: "DNS & Registrar",
     icon: Globe,
-    finalAngle: -28,
-    offsetX: -65,
-    offsetY: 18,
-    initialOffset: { x: -160, y: -140, rotate: -65 },
+    title: "Domain Ownership & Full DNS Control",
+    body: "Your domain name is registered directly in your business name with full administrative access. You own your URL, DNS records, and domain settings outright from day one.",
+    keyPoints: [
+      "Registered in your name with 100% client ownership",
+      "Full administrative access & DNS record control",
+      "No lock-in — move or transfer your domain anywhere, anytime",
+    ],
   },
   {
     id: "website",
     label: "Website",
     sublabel: "Code & Assets",
     icon: Layout,
-    finalAngle: -9,
-    offsetX: -22,
-    offsetY: 42,
-    initialOffset: { x: -80, y: -160, rotate: -45 },
+    title: "Complete Website Code & Asset Ownership",
+    body: "All custom code, page designs, imagery, and written content built for your site are entirely your property. If you ever decide to host elsewhere, your site files go with you.",
+    keyPoints: [
+      "100% rights to custom code, design, and media assets",
+      "No proprietary hosting locks or hidden platform fees",
+      "Full site export available whenever you request it",
+    ],
   },
   {
     id: "google-profile",
     label: "Google Profile",
     sublabel: "Map Pack & Reviews",
     icon: MapPin,
-    finalAngle: 12,
-    offsetX: 24,
-    offsetY: 40,
-    initialOffset: { x: 80, y: -160, rotate: 45 },
+    title: "Google Business Profile & Review Ownership",
+    body: "Your Google Business Profile is created or verified directly under your Google account. All customer reviews, photo uploads, map rankings, and local search trust belong to you forever.",
+    keyPoints: [
+      "Primary owner authority under your own Google account",
+      "All customer reviews and local SEO ranking history stay yours",
+      "Full control over business hours, photos, and listing updates",
+    ],
   },
   {
     id: "ad-account",
     label: "Ad Account",
     sublabel: "Campaigns & Billing",
     icon: Megaphone,
-    finalAngle: 31,
-    offsetX: 68,
-    offsetY: 16,
-    initialOffset: { x: 160, y: -140, rotate: 65 },
+    title: "Dedicated Google Ad Account & Campaign Rights",
+    body: "Your Google Ads account is set up under your name with direct billing to Google. You keep full control over your ad campaigns, conversion tracking, keyword strategy, and historical data.",
+    keyPoints: [
+      "Direct Google billing with zero ad spend markup",
+      "Full ownership of ad copy, negative keyword lists, and tracking",
+      "Complete admin access to your advertising metrics and budget",
+    ],
   },
 ];
 
 export default function OwnershipSection() {
-  const sectionRef = useRef<HTMLElement>(null);
-  const isInView = useInView(sectionRef, { amount: 0.3, once: false });
-  const shouldReduceMotion = useReducedMotion();
+  const [activeTab, setActiveTab] = useState<string>("domain");
+
+  const currentTab = TABS_DATA.find((tab) => tab.id === activeTab) || TABS_DATA[0];
+  const CurrentIcon = currentTab.icon;
 
   return (
     <section
-      ref={sectionRef}
       id="ownership"
       data-webild-section="OwnershipSection"
-      className="relative w-full min-h-[90vh] md:min-h-screen py-12 md:py-16 bg-[#F8F9FA] text-[#182848] border-y border-slate-200 flex flex-col justify-center items-center overflow-hidden select-none"
+      className="relative w-full py-16 sm:py-24 bg-[#F8F9FA] text-[#182848] border-y border-slate-200 overflow-hidden"
     >
       {/* Background radial accent */}
       <div className="absolute inset-0 pointer-events-none bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-orange-50/60 via-transparent to-transparent opacity-80" />
 
-      <div className="relative max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center flex flex-col items-center justify-between h-full space-y-8 md:space-y-10 z-10">
+      <div className="relative max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center flex flex-col items-center z-10">
         {/* Header Block */}
-        <div className="space-y-4 max-w-3xl mx-auto">
+        <div className="space-y-4 max-w-3xl mx-auto mb-10 text-center">
           <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-orange-100/80 border border-orange-200/80 text-[#DF4601] text-xs font-extrabold uppercase tracking-wider shadow-sm">
             <ShieldCheck className="w-4 h-4 text-[#DF4601]" />
             <span>100% Client Ownership Guarantee</span>
@@ -88,164 +107,96 @@ export default function OwnershipSection() {
           </p>
         </div>
 
-        {/* Animation Container: Key Ring & Sliding Navy Keys */}
-        <div className="relative w-full max-w-2xl h-[280px] sm:h-[320px] md:h-[350px] flex items-center justify-center">
-          {/* Central Orange Key Ring */}
-          <div className="relative flex items-center justify-center">
-            {/* Outer Glow Ring */}
-            <motion.div
-              animate={{
-                boxShadow: isInView
-                  ? [
-                      "0 0 15px rgba(223,70,1,0.2)",
-                      "0 0 35px rgba(223,70,1,0.45)",
-                      "0 0 15px rgba(223,70,1,0.2)",
-                    ]
-                  : "0 0 10px rgba(223,70,1,0.1)",
-              }}
-              transition={{ duration: 3, repeat: Infinity, ease: "easeInOut" }}
-              className="w-28 h-28 sm:w-36 sm:h-36 md:w-40 md:h-40 rounded-full border-[6px] sm:border-[8px] border-[#DF4601] bg-gradient-to-br from-[#FF5722] via-[#DF4601] to-[#B33200] relative flex items-center justify-center shadow-xl"
-            >
-              {/* Inner ring hole cut-out */}
-              <div className="w-16 h-16 sm:w-22 sm:h-22 md:w-24 md:h-24 rounded-full bg-[#F8F9FA] border-[4px] border-[#B33200]/30 shadow-inner flex items-center justify-center">
-                <div className="w-8 h-8 sm:w-10 sm:h-10 rounded-full border border-orange-200/60 bg-orange-50/50 flex items-center justify-center">
-                  <KeyIcon className="w-4 h-4 sm:w-5 sm:h-5 text-[#DF4601] opacity-40" />
-                </div>
-              </div>
-
-              {/* Ring Split / Key Gap Notch Accent */}
-              <div className="absolute top-1 right-3 sm:top-2 sm:right-4 w-3 h-2 bg-[#F8F9FA] transform rotate-45 rounded-sm shadow-sm" />
-              {/* Metallic shine reflection overlay on ring */}
-              <div className="absolute inset-0 rounded-full pointer-events-none bg-gradient-to-t from-transparent via-white/25 to-transparent" />
-            </motion.div>
-
-            {/* Keys fanned out on ring */}
-            <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
-              {KEYS_DATA.map((keyItem, index) => {
-                const IconComponent = keyItem.icon;
-                const delaySeconds = 0.15 + index * 0.22;
-
-                return (
-                  <motion.div
-                    key={keyItem.id}
-                    initial={
-                      shouldReduceMotion
-                        ? {
-                            x: keyItem.offsetX,
-                            y: keyItem.offsetY,
-                            rotate: keyItem.finalAngle,
-                            opacity: 1,
-                            scale: 1,
-                          }
-                        : {
-                            x: keyItem.initialOffset.x,
-                            y: keyItem.initialOffset.y,
-                            rotate: keyItem.initialOffset.rotate,
-                            opacity: 0,
-                            scale: 0.85,
-                          }
-                    }
-                    animate={
-                      isInView || shouldReduceMotion
-                        ? {
-                            x: keyItem.offsetX,
-                            y: keyItem.offsetY,
-                            rotate: keyItem.finalAngle,
-                            opacity: 1,
-                            scale: 1,
-                          }
-                        : {
-                            x: keyItem.initialOffset.x,
-                            y: keyItem.initialOffset.y,
-                            rotate: keyItem.initialOffset.rotate,
-                            opacity: 0,
-                            scale: 0.85,
-                          }
-                    }
-                    transition={{
-                      type: "spring",
-                      stiffness: 140,
-                      damping: 16,
-                      delay: shouldReduceMotion ? 0 : delaySeconds,
-                    }}
-                    whileHover={{
-                      scale: 1.1,
-                      zIndex: 50,
-                      transition: { duration: 0.2 },
-                    }}
-                    className="absolute pointer-events-auto cursor-pointer origin-top group"
-                    style={{
-                      zIndex: 10 + index,
-                    }}
-                  >
-                    {/* Glossy Navy Key Visual Structure */}
-                    <div className="relative flex flex-col items-center drop-shadow-2xl">
-                      {/* Key Head / Loop (Hangs on Ring) */}
-                      <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-gradient-to-br from-[#273d69] via-[#182848] to-[#0e1930] border-2 border-[#3b5488]/80 shadow-[inset_0_1px_2px_rgba(255,255,255,0.3),0_8px_16px_rgba(15,25,48,0.4)] flex items-center justify-center relative group-hover:border-[#DF4601] transition-colors">
-                        {/* Ring Hole in Key Head */}
-                        <div className="w-4 h-4 sm:w-5 sm:h-5 rounded-full bg-[#182848] border border-slate-700/80 shadow-inner flex items-center justify-center">
-                          <div className="w-1.5 h-1.5 rounded-full bg-[#F8F9FA]/60" />
-                        </div>
-                        {/* Metallic gloss sheen arc */}
-                        <div className="absolute inset-0 rounded-full pointer-events-none bg-gradient-to-tr from-transparent via-white/15 to-transparent" />
-                      </div>
-
-                      {/* Key Blade Base / Connector */}
-                      <div className="w-3.5 sm:w-4 h-3 bg-gradient-to-b from-[#182848] to-[#121f38] border-x border-[#3b5488]/60" />
-
-                      {/* Key Blade Container with Label */}
-                      <div className="relative bg-gradient-to-b from-[#1d3056] via-[#182848] to-[#0f1b32] border border-[#3b5488]/80 rounded-xl p-2.5 sm:p-3 shadow-xl flex items-center gap-2.5 sm:gap-3 min-w-[130px] sm:min-w-[155px] group-hover:border-[#DF4601] transition-all">
-                        {/* Key Teeth Notch Accents on edge */}
-                        <div className="absolute -left-1.5 top-2 bottom-2 w-1.5 flex flex-col justify-between py-1">
-                          <div className="w-1.5 h-1 bg-[#182848] rounded-l-sm border-l border-y border-[#3b5488]/60" />
-                          <div className="w-1 h-1 bg-[#182848] rounded-l-sm border-l border-y border-[#3b5488]/60" />
-                          <div className="w-1.5 h-1 bg-[#182848] rounded-l-sm border-l border-y border-[#3b5488]/60" />
-                        </div>
-
-                        {/* Icon Circle */}
-                        <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-lg bg-[#DF4601] text-white flex items-center justify-center shrink-0 shadow-md group-hover:scale-110 transition-transform">
-                          <IconComponent className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-white" />
-                        </div>
-
-                        {/* Text Label */}
-                        <div className="text-left">
-                          <div className="text-xs sm:text-sm font-extrabold text-white tracking-wide leading-tight group-hover:text-orange-200 transition-colors">
-                            {keyItem.label}
-                          </div>
-                          <div className="text-[10px] sm:text-[11px] font-semibold text-slate-300/80 leading-tight">
-                            {keyItem.sublabel}
-                          </div>
-                        </div>
-
-                        {/* Gloss Reflection Overlay */}
-                        <div className="absolute inset-0 rounded-xl pointer-events-none bg-gradient-to-tr from-transparent via-white/10 to-transparent" />
-                      </div>
-                    </div>
-                  </motion.div>
-                );
-              })}
-            </div>
-          </div>
+        {/* Tab Buttons (48px tall min, 4 in a row wrapping to 2 rows on mobile) */}
+        <div
+          role="tablist"
+          aria-label="Ownership categories"
+          className="grid grid-cols-2 sm:grid-cols-4 gap-3 max-w-3xl mx-auto w-full mb-8"
+        >
+          {TABS_DATA.map((tab) => {
+            const isSelected = activeTab === tab.id;
+            const IconComponent = tab.icon;
+            return (
+              <button
+                key={tab.id}
+                role="tab"
+                id={`tab-${tab.id}`}
+                aria-selected={isSelected}
+                aria-controls={`panel-${tab.id}`}
+                onClick={() => setActiveTab(tab.id)}
+                className={`min-h-[48px] px-3 sm:px-4 py-3 rounded-xl transition-all duration-200 flex items-center justify-center gap-2 text-xs sm:text-sm md:text-base font-extrabold select-none cursor-pointer focus:outline-none focus:ring-2 focus:ring-[#DF4601] ${
+                  isSelected
+                    ? "bg-[#DF4601] text-white border-2 border-[#DF4601] shadow-lg shadow-orange-950/20"
+                    : "bg-white text-[#182848] border-2 border-[#182848] hover:bg-slate-100"
+                }`}
+              >
+                <IconComponent className={`w-4 h-4 shrink-0 ${isSelected ? "text-white" : "text-[#182848]"}`} />
+                <span className="whitespace-nowrap">{tab.label}</span>
+              </button>
+            );
+          })}
         </div>
 
-        {/* Key List Pill Bar / Bottom Summary */}
-        <div className="inline-flex flex-wrap items-center justify-center gap-3 sm:gap-6 pt-2 text-xs sm:text-sm font-bold text-slate-700">
-          <div className="flex items-center gap-1.5 bg-white px-3 py-1.5 rounded-full border border-slate-200 shadow-sm">
-            <span className="w-2 h-2 rounded-full bg-[#DF4601]" />
-            <span>Domain</span>
-          </div>
-          <div className="flex items-center gap-1.5 bg-white px-3 py-1.5 rounded-full border border-slate-200 shadow-sm">
-            <span className="w-2 h-2 rounded-full bg-[#DF4601]" />
-            <span>Website</span>
-          </div>
-          <div className="flex items-center gap-1.5 bg-white px-3 py-1.5 rounded-full border border-slate-200 shadow-sm">
-            <span className="w-2 h-2 rounded-full bg-[#DF4601]" />
-            <span>Google Profile</span>
-          </div>
-          <div className="flex items-center gap-1.5 bg-white px-3 py-1.5 rounded-full border border-slate-200 shadow-sm">
-            <span className="w-2 h-2 rounded-full bg-[#DF4601]" />
-            <span>Ad Account</span>
-          </div>
+        {/* Selected Card View (Only one card shown at a time) */}
+        <div className="w-full max-w-3xl mx-auto text-left">
+          <AnimatePresence mode="wait">
+            <motion.div
+              key={currentTab.id}
+              id={`panel-${currentTab.id}`}
+              role="tabpanel"
+              aria-labelledby={`tab-${currentTab.id}`}
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -10 }}
+              transition={{ duration: 0.18, ease: "easeOut" }}
+              className="w-full bg-[#182848] text-white rounded-2xl border border-slate-700/60 p-6 sm:p-8 md:p-10 shadow-xl relative overflow-hidden"
+            >
+              {/* Subtle orange accent top bar */}
+              <div className="absolute top-0 left-0 right-0 h-1.5 bg-[#DF4601]" />
+
+              {/* Card Header */}
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-slate-700/60">
+                <div className="flex items-center gap-3.5">
+                  <div className="w-12 h-12 rounded-xl bg-[#DF4601] text-white flex items-center justify-center shrink-0 shadow-md">
+                    <CurrentIcon className="w-6 h-6 text-white" />
+                  </div>
+                  <div>
+                    <span className="text-xs font-mono font-bold tracking-wider text-orange-400 uppercase">
+                      {currentTab.sublabel}
+                    </span>
+                    <h3 className="text-xl sm:text-2xl font-extrabold text-white tracking-tight leading-snug">
+                      {currentTab.title}
+                    </h3>
+                  </div>
+                </div>
+                <span className="self-start sm:self-center inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-slate-800 border border-slate-700 text-xs font-semibold text-slate-300 shrink-0">
+                  <CheckCircle2 className="w-3.5 h-3.5 text-[#DF4601]" />
+                  100% In Your Name
+                </span>
+              </div>
+
+              {/* Card Body Copy */}
+              <div className="mt-6 space-y-6">
+                <p className="text-sm sm:text-base text-slate-200 leading-relaxed font-medium">
+                  {currentTab.body}
+                </p>
+
+                {/* Key Checklist Points */}
+                <div className="space-y-3 pt-2">
+                  {currentTab.keyPoints.map((point, index) => (
+                    <div key={index} className="flex items-start gap-3">
+                      <div className="w-5 h-5 rounded-full bg-[#DF4601]/20 border border-[#DF4601]/40 flex items-center justify-center shrink-0 mt-0.5">
+                        <Check className="w-3 h-3 text-[#DF4601]" />
+                      </div>
+                      <span className="text-xs sm:text-sm text-slate-200 font-medium leading-normal">
+                        {point}
+                      </span>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </motion.div>
+          </AnimatePresence>
         </div>
       </div>
     </section>
