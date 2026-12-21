@@ -74,7 +74,7 @@ export default function BeforeAfterComparisonSection() {
     <section
       id="before-after-comparison"
       data-webild-section="BeforeAfterComparison"
-      className="py-16 sm:py-24 bg-slate-50 border-y border-slate-200 text-slate-900"
+      className="scroll-mt-24 sm:scroll-mt-28 py-16 sm:py-24 bg-slate-50 border-y border-slate-200 text-slate-900"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Header */}
@@ -317,8 +317,8 @@ export default function BeforeAfterComparisonSection() {
               </span>
             </div>
 
-            <div className="absolute top-3 right-3 z-20 pointer-events-none">
-              <span className="px-3 py-1 rounded-full bg-[#DF4601] backdrop-blur-md text-white font-mono text-xs font-bold shadow-lg border border-orange-400/40 flex items-center gap-1.5">
+            <div className="absolute top-3 right-3 sm:right-4 z-20 pointer-events-none">
+              <span className="px-3 py-1 rounded-full bg-[#DF4601] backdrop-blur-md text-white font-mono text-xs font-bold shadow-lg border border-orange-400/40 inline-flex items-center gap-1.5 whitespace-nowrap shrink-0">
                 <span className="w-2 h-2 rounded-full bg-white animate-pulse" />
                 2027
               </span>

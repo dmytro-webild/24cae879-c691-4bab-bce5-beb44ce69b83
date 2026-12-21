@@ -138,7 +138,7 @@ export default function AiImplementationSection() {
       ref={sectionRef}
       id="ai-implementation"
       data-webild-section="AiImplementationSection"
-      className="relative w-full py-16 sm:py-24 lg:py-28 bg-[#182848] text-white overflow-hidden border-t border-slate-800"
+      className="scroll-mt-24 sm:scroll-mt-28 relative w-full py-16 sm:py-24 lg:py-28 bg-[#182848] text-white overflow-hidden border-t border-slate-800"
     >
       {/* Background glow effects */}
       <div className="absolute top-1/3 left-1/4 w-[600px] h-[500px] bg-blue-600/10 rounded-full blur-3xl pointer-events-none" />
@@ -267,7 +267,7 @@ export default function AiImplementationSection() {
               {/* Chat Messages Body */}
               <div
                 ref={chatContainerRef}
-                className="p-4 sm:p-5 h-[340px] overflow-y-auto space-y-3 font-sans text-xs sm:text-sm scroll-smooth bg-gradient-to-b from-slate-950 via-slate-900 to-slate-950"
+                className="pt-7 sm:pt-8 pb-4 px-4 sm:px-5 h-[350px] overflow-y-auto space-y-3 font-sans text-xs sm:text-sm scroll-smooth bg-gradient-to-b from-slate-950 via-slate-900 to-slate-950"
               >
                 {/* Render Completed Messages */}
                 {completedMessages.map((msg, i) => (

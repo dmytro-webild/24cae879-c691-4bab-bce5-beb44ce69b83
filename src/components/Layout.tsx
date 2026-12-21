@@ -62,14 +62,14 @@ export default function Layout() {
   return (
     <div className="relative isolate min-h-svh flex flex-col bg-background text-foreground font-sans">
       {/* Top Banner / Announcement */}
-      <div className="bg-[#182848] text-white text-xs sm:text-sm py-2 px-4 text-center font-medium flex items-center justify-center gap-2">
-        <span className="bg-[#DF4601] text-white px-2 py-0.5 rounded text-xs uppercase tracking-wider font-bold">
+      <div className="bg-[#182848] text-white text-xs sm:text-sm py-2 px-4 text-center font-medium flex flex-col sm:flex-row items-center justify-center gap-1.5 sm:gap-2">
+        <span className="bg-[#DF4601] text-white px-2 py-0.5 rounded text-xs uppercase tracking-wider font-bold whitespace-nowrap shrink-0">
           2027 Tech Stack
         </span>
-        <span>Based in Baltimore, MD — Serving Small Businesses Nationwide</span>
+        <span className="text-center">Based in Baltimore, MD — Serving Small Businesses Nationwide</span>
         <a
           href={phoneHref}
-          className="hidden md:inline-flex items-center gap-1 text-[#DF4601] hover:underline font-semibold ml-2"
+          className="hidden md:inline-flex items-center gap-1 text-[#DF4601] hover:underline font-semibold ml-2 whitespace-nowrap"
         >
           <Phone className="w-3.5 h-3.5" /> {phone}
         </a>
