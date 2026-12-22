@@ -11,26 +11,36 @@ const HERO_IMAGES: HeroImage[] = [
   {
     desktop:
       "https://storage.googleapis.com/webild/users/user_3NcMk3x4cDBM5qR3tZsgDoSC8mG/uploaded-1797908256915-qrqwjm3r.webp",
+    mobile:
+      "https://storage.googleapis.com/webild/users/user_3NcMk3x4cDBM5qR3tZsgDoSC8mG/uploaded-1797908845353-s5s223ju.webp",
     alt: "DigiSuite 2027 - Your Business, Everywhere",
   },
   {
     desktop:
       "https://storage.googleapis.com/webild/users/user_3NcMk3x4cDBM5qR3tZsgDoSC8mG/uploaded-1797908256917-wt70i7ct.webp",
+    mobile:
+      "https://storage.googleapis.com/webild/users/user_3NcMk3x4cDBM5qR3tZsgDoSC8mG/uploaded-1797908845355-mwkee4nj.webp",
     alt: "DigiSuite 2027 - Websites, Social Media, SEO",
   },
   {
     desktop:
       "https://storage.googleapis.com/webild/users/user_3NcMk3x4cDBM5qR3tZsgDoSC8mG/uploaded-1797908256917-h6c2o94k.webp",
+    mobile:
+      "https://storage.googleapis.com/webild/users/user_3NcMk3x4cDBM5qR3tZsgDoSC8mG/uploaded-1797908845356-wgpy9fvl.webp",
     alt: "DigiSuite 2027 - Cold Calling, AI, Virtual Pros",
   },
   {
     desktop:
       "https://storage.googleapis.com/webild/users/user_3NcMk3x4cDBM5qR3tZsgDoSC8mG/uploaded-1797908256918-np6mkj1c.webp",
+    mobile:
+      "https://storage.googleapis.com/webild/users/user_3NcMk3x4cDBM5qR3tZsgDoSC8mG/uploaded-1797908845356-u1rjk6eb.webp",
     alt: "DigiSuite 2027 - You Own It",
   },
   {
     desktop:
       "https://storage.googleapis.com/webild/users/user_3NcMk3x4cDBM5qR3tZsgDoSC8mG/uploaded-1797908256919-2cqyozds.webp",
+    mobile:
+      "https://storage.googleapis.com/webild/users/user_3NcMk3x4cDBM5qR3tZsgDoSC8mG/uploaded-1797908845356-u4y3vlbg.webp",
     alt: "DigiSuite 2027 - Suited for 2027",
   },
 ];
@@ -39,6 +49,16 @@ export default function HeroDigiSuite2027() {
   const containerRef = useRef<HTMLDivElement>(null);
   const [scrollProgress, setScrollProgress] = useState(0);
   const [isReducedMotion, setIsReducedMotion] = useState(false);
+  const [isMobile, setIsMobile] = useState(false);
+
+  // Detect mobile viewport (768px and under)
+  useEffect(() => {
+    const mediaQuery = window.matchMedia("(max-width: 768px)");
+    setIsMobile(mediaQuery.matches);
+    const listener = (e: MediaQueryListEvent) => setIsMobile(e.matches);
+    mediaQuery.addEventListener("change", listener);
+    return () => mediaQuery.removeEventListener("change", listener);
+  }, []);
 
   // Detect reduced motion preference
   useEffect(() => {
@@ -162,17 +182,23 @@ export default function HeroDigiSuite2027() {
 
   // Fallback view for reduced motion
   if (isReducedMotion) {
+    const fallbackSrc = isMobile && HERO_IMAGES[0].mobile ? HERO_IMAGES[0].mobile : HERO_IMAGES[0].desktop;
     return (
       <section
         id="hero"
         data-webild-section="Hero"
         className="relative w-full min-h-screen bg-[#182848] text-white py-20 px-4 sm:px-6 flex flex-col items-center justify-center overflow-hidden"
       >
-        <img
-          src={HERO_IMAGES[0].desktop}
-          alt={HERO_IMAGES[0].alt}
-          className="absolute inset-0 w-full h-full object-cover opacity-30"
-        />
+        <picture className="absolute inset-0 w-full h-full overflow-hidden opacity-30 pointer-events-none">
+          {HERO_IMAGES[0].mobile && (
+            <source media="(max-width: 768px)" srcSet={HERO_IMAGES[0].mobile} />
+          )}
+          <img
+            src={fallbackSrc}
+            alt={HERO_IMAGES[0].alt}
+            className="w-full h-full object-cover"
+          />
+        </picture>
         <div className="absolute inset-x-0 bottom-0 h-64 bg-gradient-to-t from-[#182848] to-transparent pointer-events-none" />
 
         <div className="relative z-10 max-w-4xl mx-auto text-center space-y-10">
@@ -238,6 +264,7 @@ export default function HeroDigiSuite2027() {
         {HERO_IMAGES.map((img, idx) => {
           const opacity = getImageOpacity(idx, scrollProgress);
           const transform = getImageTransform(idx, scrollProgress);
+          const activeSrc = isMobile && img.mobile ? img.mobile : img.desktop;
 
           return (
             <picture
@@ -253,7 +280,7 @@ export default function HeroDigiSuite2027() {
                 <source media="(max-width: 768px)" srcSet={img.mobile} />
               )}
               <img
-                src={img.desktop}
+                src={activeSrc}
                 alt={img.alt}
                 className="w-full h-full object-cover origin-center"
                 style={{
