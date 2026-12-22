@@ -138,12 +138,26 @@ export default function HeroDigiSuite2027() {
   };
 
   // Title Opacity & Rise Transform
-  // Each title fades in over first 30% (0.06 span), holds, and fades out over last 30% (0.06 span).
+  // Title 1 starts fully visible at scroll progress 0 and fades out over last 30% (0.06 span).
+  // Titles 2 to 5 keep their fade-in (first 30% / 0.06 span) and fade-out (last 30% / 0.06 span) timing.
   const getTitleState = (index: number, p: number) => {
     const segStart = (index - 1) * 0.20;
     const segEnd = index * 0.20;
     const fadeInEnd = segStart + 0.06;
     const fadeOutStart = segEnd - 0.06;
+
+    if (index === 1) {
+      if (p <= fadeOutStart) {
+        return { opacity: 1, translateY: 0, visible: true };
+      }
+      if (p <= segEnd) {
+        const progressInFadeOut = (p - fadeOutStart) / 0.06;
+        const opacity = 1 - progressInFadeOut;
+        const translateY = -progressInFadeOut * 16;
+        return { opacity, translateY, visible: opacity > 0 };
+      }
+      return { opacity: 0, translateY: -16, visible: false };
+    }
 
     if (p < segStart) {
       return { opacity: 0, translateY: 16, visible: false };
