@@ -1,30 +1,57 @@
 import { useState, useEffect, useRef } from "react";
 import { ArrowRight, Phone } from "lucide-react";
 
+interface HeroImage {
+  desktop: string;
+  mobile?: string;
+  alt: string;
+}
+
+const HERO_IMAGES: HeroImage[] = [
+  {
+    desktop:
+      "https://storage.googleapis.com/webild/users/user_3NcMk3x4cDBM5qR3tZsgDoSC8mG/uploaded-1797908256915-qrqwjm3r.webp",
+    alt: "DigiSuite 2027 - Your Business, Everywhere",
+  },
+  {
+    desktop:
+      "https://storage.googleapis.com/webild/users/user_3NcMk3x4cDBM5qR3tZsgDoSC8mG/uploaded-1797908256917-wt70i7ct.webp",
+    alt: "DigiSuite 2027 - Websites, Social Media, SEO",
+  },
+  {
+    desktop:
+      "https://storage.googleapis.com/webild/users/user_3NcMk3x4cDBM5qR3tZsgDoSC8mG/uploaded-1797908256917-h6c2o94k.webp",
+    alt: "DigiSuite 2027 - Cold Calling, AI, Virtual Pros",
+  },
+  {
+    desktop:
+      "https://storage.googleapis.com/webild/users/user_3NcMk3x4cDBM5qR3tZsgDoSC8mG/uploaded-1797908256918-np6mkj1c.webp",
+    alt: "DigiSuite 2027 - You Own It",
+  },
+  {
+    desktop:
+      "https://storage.googleapis.com/webild/users/user_3NcMk3x4cDBM5qR3tZsgDoSC8mG/uploaded-1797908256919-2cqyozds.webp",
+    alt: "DigiSuite 2027 - Suited for 2027",
+  },
+];
+
 export default function HeroDigiSuite2027() {
   const containerRef = useRef<HTMLDivElement>(null);
-  const videoRef = useRef<HTMLVideoElement>(null);
-
   const [scrollProgress, setScrollProgress] = useState(0);
-  const [useFallback, setUseFallback] = useState(false);
-
-  // 16-second video uploaded by owner
-  const videoSrc =
-    "https://storage.googleapis.com/webild/users/user_3NcMk3x4cDBM5qR3tZsgDoSC8mG/uploaded-1797905360430-d8qyrahr.mp4";
+  const [isReducedMotion, setIsReducedMotion] = useState(false);
 
   // Detect reduced motion preference
   useEffect(() => {
     const mediaQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
-    if (mediaQuery.matches) {
-      setUseFallback(true);
-    }
+    setIsReducedMotion(mediaQuery.matches);
+    const listener = (e: MediaQueryListEvent) => setIsReducedMotion(e.matches);
+    mediaQuery.addEventListener("change", listener);
+    return () => mediaQuery.removeEventListener("change", listener);
   }, []);
 
-  // Track scroll position and scrub video playback smoothly
+  // Track scroll position across 500vh container
   useEffect(() => {
-    if (useFallback) return;
-
-    let animationFrameId: number;
+    if (isReducedMotion) return;
 
     const handleScroll = () => {
       if (!containerRef.current) return;
@@ -35,30 +62,6 @@ export default function HeroDigiSuite2027() {
       const scrollOffset = -rect.top;
       const progress = Math.max(0, Math.min(1, scrollOffset / totalScrollable));
       setScrollProgress(progress);
-
-      const video = videoRef.current;
-      if (video) {
-        const duration = video.duration || 16;
-        const targetTime = progress * duration;
-
-        if (!animationFrameId) {
-          animationFrameId = requestAnimationFrame(() => {
-            if (video && !isNaN(duration) && duration > 0) {
-              try {
-                if (!video.paused) {
-                  video.pause();
-                }
-                if (Math.abs(video.currentTime - targetTime) > 0.02) {
-                  video.currentTime = targetTime;
-                }
-              } catch {
-                setUseFallback(true);
-              }
-            }
-            animationFrameId = 0;
-          });
-        }
-      }
     };
 
     window.addEventListener("scroll", handleScroll, { passive: true });
@@ -68,106 +71,213 @@ export default function HeroDigiSuite2027() {
     return () => {
       window.removeEventListener("scroll", handleScroll);
       window.removeEventListener("resize", handleScroll);
-      if (animationFrameId) cancelAnimationFrame(animationFrameId);
     };
-  }, [useFallback]);
+  }, [isReducedMotion]);
 
-  // Timed fallback sequence if scroll scrubbing is unsupported
-  useEffect(() => {
-    if (!useFallback) return;
-
-    const video = videoRef.current;
-    if (video) {
-      video.play().catch(() => {});
+  // Image Opacity with smooth 0.08 crossfade overlap around segment boundaries (0.20, 0.40, 0.60, 0.80)
+  const getImageOpacity = (index: number, p: number) => {
+    if (index === 0) {
+      if (p <= 0.16) return 1;
+      if (p >= 0.24) return 0;
+      return (0.24 - p) / 0.08;
     }
-
-    const startTime = Date.now();
-    const durationMs = 16000;
-
-    const interval = setInterval(() => {
-      const elapsed = (Date.now() - startTime) % durationMs;
-      setScrollProgress(elapsed / durationMs);
-    }, 50);
-
-    return () => clearInterval(interval);
-  }, [useFallback]);
-
-  // Calculate opacity for each of the 5 sequential title scenes with zero overlap & clean gaps
-  // Each title gets an equal 0.20 share of the scroll progress (3.2 seconds each of the 16s video).
-  const getSceneOpacity = (index: number, p: number) => {
-    switch (index) {
-      case 1:
-        // Slot: [0.00, 0.20]
-        if (p <= 0.14) return 1;
-        if (p >= 0.17) return 0; // Completely 0 from 0.17 to 0.20 (Gap)
-        return (0.17 - p) / 0.03;
-      case 2:
-        // Slot: [0.20, 0.40]
-        if (p < 0.20 || p >= 0.37) return 0; // Completely 0 from 0.37 to 0.40 (Gap)
-        if (p <= 0.23) return (p - 0.20) / 0.03;
-        if (p <= 0.34) return 1;
-        return (0.37 - p) / 0.03;
-      case 3:
-        // Slot: [0.40, 0.60]
-        if (p < 0.40 || p >= 0.57) return 0; // Completely 0 from 0.57 to 0.60 (Gap)
-        if (p <= 0.43) return (p - 0.40) / 0.03;
-        if (p <= 0.54) return 1;
-        return (0.57 - p) / 0.03;
-      case 4:
-        // Slot: [0.60, 0.80]
-        if (p < 0.60 || p >= 0.77) return 0; // Completely 0 from 0.77 to 0.80 (Gap)
-        if (p <= 0.63) return (p - 0.60) / 0.03;
-        if (p <= 0.74) return 1;
-        return (0.77 - p) / 0.03;
-      case 5:
-        // Slot: [0.80, 1.00]
-        if (p < 0.80) return 0;
-        if (p <= 0.83) return (p - 0.80) / 0.03;
-        return 1;
-      default:
-        return 0;
+    if (index === 1) {
+      if (p <= 0.16 || p >= 0.44) return 0;
+      if (p <= 0.24) return (p - 0.16) / 0.08;
+      if (p <= 0.36) return 1;
+      return (0.44 - p) / 0.08;
     }
+    if (index === 2) {
+      if (p <= 0.36 || p >= 0.64) return 0;
+      if (p <= 0.44) return (p - 0.36) / 0.08;
+      if (p <= 0.56) return 1;
+      return (0.64 - p) / 0.08;
+    }
+    if (index === 3) {
+      if (p <= 0.56 || p >= 0.84) return 0;
+      if (p <= 0.64) return (p - 0.56) / 0.08;
+      if (p <= 0.76) return 1;
+      return (0.84 - p) / 0.08;
+    }
+    if (index === 4) {
+      if (p <= 0.76) return 0;
+      if (p <= 0.84) return (p - 0.76) / 0.08;
+      return 1;
+    }
+    return 0;
   };
 
-  const op1 = getSceneOpacity(1, scrollProgress);
-  const op2 = getSceneOpacity(2, scrollProgress);
-  const op3 = getSceneOpacity(3, scrollProgress);
-  const op4 = getSceneOpacity(4, scrollProgress);
-  const op5 = getSceneOpacity(5, scrollProgress);
+  // Continuous Camera Glide (Slow Zoom 100% -> 112% and Sideways Drift alternating per image)
+  const getImageTransform = (index: number, p: number) => {
+    const segStart = index * 0.20;
+    const sp = Math.max(0, Math.min(1, (p - segStart) / 0.20));
+    const scale = 1.0 + 0.12 * sp;
+    const dir = index % 2 === 0 ? 1 : -1;
+    const drift = dir * (-2.5 + 5 * sp);
+    return `scale(${scale.toFixed(4)}) translateX(${drift.toFixed(2)}%)`;
+  };
+
+  // Title Opacity & Rise Transform
+  // Each title fades in over first 30% (0.06 span), holds, and fades out over last 30% (0.06 span).
+  const getTitleState = (index: number, p: number) => {
+    const segStart = (index - 1) * 0.20;
+    const segEnd = index * 0.20;
+    const fadeInEnd = segStart + 0.06;
+    const fadeOutStart = segEnd - 0.06;
+
+    if (p < segStart) {
+      return { opacity: 0, translateY: 16, visible: false };
+    }
+
+    if (p < fadeInEnd) {
+      const opacity = (p - segStart) / 0.06;
+      const translateY = (1 - opacity) * 16;
+      return { opacity, translateY, visible: opacity > 0 };
+    }
+
+    if (index === 5) {
+      // Final segment title holds visible through the end of hero
+      return { opacity: 1, translateY: 0, visible: true };
+    }
+
+    if (p <= fadeOutStart) {
+      return { opacity: 1, translateY: 0, visible: true };
+    }
+
+    if (p <= segEnd) {
+      const progressInFadeOut = (p - fadeOutStart) / 0.06;
+      const opacity = 1 - progressInFadeOut;
+      const translateY = -progressInFadeOut * 16;
+      return { opacity, translateY, visible: opacity > 0 };
+    }
+
+    return { opacity: 0, translateY: -16, visible: false };
+  };
+
+  const t1 = getTitleState(1, scrollProgress);
+  const t2 = getTitleState(2, scrollProgress);
+  const t3 = getTitleState(3, scrollProgress);
+  const t4 = getTitleState(4, scrollProgress);
+  const t5 = getTitleState(5, scrollProgress);
+
+  // Fallback view for reduced motion
+  if (isReducedMotion) {
+    return (
+      <section
+        id="hero"
+        data-webild-section="Hero"
+        className="relative w-full min-h-screen bg-[#182848] text-white py-20 px-4 sm:px-6 flex flex-col items-center justify-center overflow-hidden"
+      >
+        <img
+          src={HERO_IMAGES[0].desktop}
+          alt={HERO_IMAGES[0].alt}
+          className="absolute inset-0 w-full h-full object-cover opacity-30"
+        />
+        <div className="absolute inset-x-0 bottom-0 h-64 bg-gradient-to-t from-[#182848] to-transparent pointer-events-none" />
+
+        <div className="relative z-10 max-w-4xl mx-auto text-center space-y-10">
+          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#182848]/90 border border-white/20 text-xs sm:text-sm text-slate-200 font-medium tracking-wide shadow-xl backdrop-blur-md">
+            <span className="w-2 h-2 rounded-full bg-[#DF4601]" />
+            <span>DigiSuite 2027</span>
+          </div>
+
+          <div className="space-y-6">
+            <h1 className="text-3xl sm:text-5xl lg:text-6xl font-black tracking-tight leading-tight">
+              YOUR BUSINESS, <span className="text-[#DF4601]">EVERYWHERE.</span>
+            </h1>
+            <p className="text-xl sm:text-2xl font-bold text-slate-200">
+              WEBSITES. <span className="text-[#DF4601]">SOCIAL MEDIA.</span> SEO.
+            </p>
+            <p className="text-xl sm:text-2xl font-bold text-slate-200">
+              COLD CALLING. <span className="text-[#DF4601]">AI.</span> VIRTUAL PROS.
+            </p>
+            <p className="text-xl sm:text-2xl font-bold text-slate-200">
+              YOU <span className="text-[#DF4601]">OWN IT.</span>
+            </p>
+            <p className="text-2xl sm:text-4xl font-extrabold text-white">
+              SUITED FOR <span className="text-[#DF4601]">2027.</span>
+            </p>
+          </div>
+
+          <div className="pt-4 flex flex-col sm:flex-row items-center justify-center gap-4 w-full sm:w-auto">
+            <a
+              href="/black-friday-stack"
+              className="btn-primary bg-[#DF4601] hover:bg-[#c33d01] text-white px-8 py-4 rounded-xl font-extrabold text-base sm:text-lg shadow-2xl transition-all inline-flex items-center justify-center gap-2.5 cursor-pointer min-h-[48px] w-full sm:w-auto"
+            >
+              <span>Start my Stack: $748</span>
+              <ArrowRight className="w-5 h-5" />
+            </a>
+
+            <a
+              href="tel:+18654454065"
+              className="px-7 py-4 rounded-xl bg-white/10 hover:bg-white/20 border border-white/30 text-white font-bold text-base inline-flex items-center justify-center gap-2 transition-colors min-h-[48px] w-full sm:w-auto backdrop-blur-md"
+            >
+              <Phone className="w-5 h-5 text-[#DF4601]" />
+              <span>(865) 445-4065</span>
+            </a>
+          </div>
+
+          <p className="text-sm sm:text-base text-slate-200 font-medium text-center max-w-xl leading-relaxed">
+            Or start with one service — websites, social media, SEO, cold calling, AI and more.
+          </p>
+        </div>
+      </section>
+    );
+  }
 
   return (
     <section
       id="hero"
       data-webild-section="Hero"
       ref={containerRef}
-      className="relative w-full h-[350vh] sm:h-[400vh] bg-[#182848]"
+      className="relative w-full h-[500vh] bg-[#182848]"
     >
-      {/* Sticky full-screen viewport */}
+      {/* Sticky full-screen stage */}
       <div className="sticky top-0 left-0 w-full h-screen overflow-hidden flex items-center justify-center bg-[#182848]">
-        {/* Pinned background video at full brightness */}
-        <video
-          ref={videoRef}
-          src={videoSrc}
-          className="absolute inset-0 w-full h-full object-cover scale-[1.01]"
-          muted
-          playsInline
-          preload="auto"
-        />
+        {/* Full-bleed Stills with Crossfade and Camera Glide */}
+        {HERO_IMAGES.map((img, idx) => {
+          const opacity = getImageOpacity(idx, scrollProgress);
+          const transform = getImageTransform(idx, scrollProgress);
+
+          return (
+            <picture
+              key={idx}
+              className="absolute inset-0 w-full h-full overflow-hidden transition-opacity duration-75 ease-out"
+              style={{
+                opacity,
+                visibility: opacity === 0 ? "hidden" : "visible",
+                pointerEvents: "none",
+              }}
+            >
+              {img.mobile && (
+                <source media="(max-width: 768px)" srcSet={img.mobile} />
+              )}
+              <img
+                src={img.desktop}
+                alt={img.alt}
+                className="w-full h-full object-cover origin-center"
+                style={{
+                  transform,
+                  willChange: opacity > 0 ? "transform, opacity" : "auto",
+                }}
+              />
+            </picture>
+          );
+        })}
 
         {/* Light gradient overlay ONLY at the very bottom for text legibility */}
-        <div className="absolute inset-x-0 bottom-0 h-64 bg-gradient-to-t from-[#182848]/95 via-[#182848]/40 to-transparent pointer-events-none" />
+        <div className="absolute inset-x-0 bottom-0 h-64 bg-gradient-to-t from-[#182848]/95 via-[#182848]/40 to-transparent pointer-events-none z-10" />
 
         {/* Content Stage */}
-        <div className="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 w-full text-center flex flex-col items-center justify-center min-h-[80vh]">
-          
-          {/* SCENE 1: YOUR BUSINESS, EVERYWHERE. */}
+        <div className="relative z-20 max-w-5xl mx-auto px-4 sm:px-6 w-full text-center flex flex-col items-center justify-center min-h-[80vh]">
+          {/* TITLE 1: YOUR BUSINESS, EVERYWHERE. */}
           <div
             className="absolute flex flex-col items-center justify-center w-full max-w-4xl px-4"
             style={{
-              opacity: op1,
-              visibility: op1 === 0 ? "hidden" : "visible",
-              transform: `scale(${0.96 + op1 * 0.04})`,
-              pointerEvents: op1 > 0.5 ? "auto" : "none",
+              opacity: t1.opacity,
+              visibility: t1.visible ? "visible" : "hidden",
+              transform: `translateY(${t1.translateY.toFixed(1)}px)`,
+              pointerEvents: t1.opacity > 0.5 ? "auto" : "none",
             }}
           >
             <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#182848]/90 border border-white/20 text-xs sm:text-sm text-slate-200 font-medium tracking-wide mb-6 shadow-xl backdrop-blur-md">
@@ -179,14 +289,14 @@ export default function HeroDigiSuite2027() {
             </h1>
           </div>
 
-          {/* SCENE 2: WEBSITES. SOCIAL MEDIA. SEO. */}
+          {/* TITLE 2: WEBSITES. SOCIAL MEDIA. SEO. */}
           <div
             className="absolute flex flex-col items-center justify-center w-full max-w-5xl px-4"
             style={{
-              opacity: op2,
-              visibility: op2 === 0 ? "hidden" : "visible",
-              transform: `scale(${0.96 + op2 * 0.04})`,
-              pointerEvents: op2 > 0.5 ? "auto" : "none",
+              opacity: t2.opacity,
+              visibility: t2.visible ? "visible" : "hidden",
+              transform: `translateY(${t2.translateY.toFixed(1)}px)`,
+              pointerEvents: t2.opacity > 0.5 ? "auto" : "none",
             }}
           >
             <h2 className="text-3xl xs:text-4xl sm:text-6xl lg:text-7xl font-black text-white tracking-tight leading-[1.15] text-center drop-shadow-[0_4px_24px_rgba(0,0,0,0.95)]">
@@ -194,14 +304,14 @@ export default function HeroDigiSuite2027() {
             </h2>
           </div>
 
-          {/* SCENE 3: COLD CALLING. AI. VIRTUAL PROS. */}
+          {/* TITLE 3: COLD CALLING. AI. VIRTUAL PROS. */}
           <div
             className="absolute flex flex-col items-center justify-center w-full max-w-5xl px-4"
             style={{
-              opacity: op3,
-              visibility: op3 === 0 ? "hidden" : "visible",
-              transform: `scale(${0.96 + op3 * 0.04})`,
-              pointerEvents: op3 > 0.5 ? "auto" : "none",
+              opacity: t3.opacity,
+              visibility: t3.visible ? "visible" : "hidden",
+              transform: `translateY(${t3.translateY.toFixed(1)}px)`,
+              pointerEvents: t3.opacity > 0.5 ? "auto" : "none",
             }}
           >
             <h2 className="text-3xl xs:text-4xl sm:text-6xl lg:text-7xl font-black text-white tracking-tight leading-[1.15] text-center drop-shadow-[0_4px_24px_rgba(0,0,0,0.95)]">
@@ -209,14 +319,14 @@ export default function HeroDigiSuite2027() {
             </h2>
           </div>
 
-          {/* SCENE 4: YOU OWN IT. */}
+          {/* TITLE 4: YOU OWN IT. */}
           <div
             className="absolute flex flex-col items-center justify-center w-full max-w-4xl px-4"
             style={{
-              opacity: op4,
-              visibility: op4 === 0 ? "hidden" : "visible",
-              transform: `scale(${0.96 + op4 * 0.04})`,
-              pointerEvents: op4 > 0.5 ? "auto" : "none",
+              opacity: t4.opacity,
+              visibility: t4.visible ? "visible" : "hidden",
+              transform: `translateY(${t4.translateY.toFixed(1)}px)`,
+              pointerEvents: t4.opacity > 0.5 ? "auto" : "none",
             }}
           >
             <h2 className="text-3xl xs:text-4xl sm:text-6xl lg:text-7xl font-black text-white tracking-tight leading-[1.15] text-center drop-shadow-[0_4px_24px_rgba(0,0,0,0.95)]">
@@ -224,14 +334,14 @@ export default function HeroDigiSuite2027() {
             </h2>
           </div>
 
-          {/* SCENE 5: SUITED FOR 2027. + CTA & Phone */}
+          {/* TITLE 5: SUITED FOR 2027. + CTA & Call button */}
           <div
             className="absolute flex flex-col items-center justify-center w-full max-w-4xl px-4 space-y-6"
             style={{
-              opacity: op5,
-              visibility: op5 === 0 ? "hidden" : "visible",
-              transform: `scale(${0.96 + op5 * 0.04})`,
-              pointerEvents: op5 > 0.5 ? "auto" : "none",
+              opacity: t5.opacity,
+              visibility: t5.visible ? "visible" : "hidden",
+              transform: `translateY(${t5.translateY.toFixed(1)}px)`,
+              pointerEvents: t5.opacity > 0.5 ? "auto" : "none",
             }}
           >
             <h2 className="text-3xl xs:text-4xl sm:text-6xl lg:text-7xl font-black text-white tracking-tight leading-[1.15] text-center drop-shadow-[0_4px_24px_rgba(0,0,0,0.95)]">
@@ -260,11 +370,10 @@ export default function HeroDigiSuite2027() {
               Or start with one service — websites, social media, SEO, cold calling, AI and more.
             </p>
           </div>
-
         </div>
 
-        {/* Scene progress dot indicators */}
-        <div className="absolute bottom-6 left-1/2 -translate-x-1/2 flex items-center gap-2 z-20 bg-[#182848]/70 px-4 py-2 rounded-full border border-white/10 backdrop-blur-md">
+        {/* 5-dot progress indicator */}
+        <div className="absolute bottom-6 left-1/2 -translate-x-1/2 flex items-center gap-2 z-30 bg-[#182848]/70 px-4 py-2 rounded-full border border-white/10 backdrop-blur-md">
           {[1, 2, 3, 4, 5].map((step) => {
             const currentStep = Math.min(
               5,
@@ -281,14 +390,6 @@ export default function HeroDigiSuite2027() {
             );
           })}
         </div>
-
-        {/* Fallback Notice */}
-        {useFallback && (
-          <div className="absolute top-4 right-4 z-30 text-[11px] text-slate-300 bg-[#182848]/90 border border-white/20 px-3 py-1.5 rounded-lg shadow-lg">
-            Timed sequence fallback active
-          </div>
-        )}
-
       </div>
     </section>
   );
