@@ -6,6 +6,7 @@ export interface Route {
 
 export const routes: Route[] = [
   { path: '/', label: 'Home', pageFile: 'HomePage' },
+  { path: '/prompt-pack', label: 'Real-Job AI Prompts', pageFile: 'PromptPackPage' },
   { path: '/black-friday-stack', label: 'Black Friday Stack', pageFile: 'BlackFridayStackPage' },
 
   // Core Services
