@@ -109,6 +109,15 @@ export default function Layout() {
               </Link>
 
               <Link
+                to="/products"
+                className={`text-sm font-semibold transition-colors ${
+                  location.pathname === "/products" ? "text-[#DF4601]" : "text-slate-700 hover:text-[#DF4601]"
+                }`}
+              >
+                Products
+              </Link>
+
+              <Link
                 to="/black-friday-stack"
                 className={`text-sm font-bold flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-orange-50 text-[#DF4601] border border-orange-200 hover:bg-orange-100 transition-colors ${
                   location.pathname === "/black-friday-stack" ? "ring-2 ring-[#DF4601]" : ""
@@ -261,6 +270,9 @@ export default function Layout() {
             <div className="space-y-1 pt-2">
               <Link to="/" className="block py-2 text-base font-bold text-[#182848] border-b border-slate-100">
                 Home
+              </Link>
+              <Link to="/products" className="block py-2 text-base font-bold text-[#182848] border-b border-slate-100">
+                Products
               </Link>
               <Link to="/black-friday-stack" className="block py-2 text-base font-bold text-[#DF4601] border-b border-slate-100 flex items-center gap-2">
                 <Zap className="w-4 h-4 fill-current" /> Black Friday Stack ($748 Total)
