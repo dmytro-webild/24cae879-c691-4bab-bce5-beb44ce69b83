@@ -1,4 +1,4 @@
-import { ArrowRight, Gift, ShieldCheck, Phone, Sparkles, CheckCircle2 } from "lucide-react";
+import { ArrowRight, BookOpen, Gift, ShieldCheck, Phone, Sparkles, CheckCircle2 } from "lucide-react";
 
 interface ProductTier {
   name: string;
@@ -11,6 +11,15 @@ interface ProductItem {
   name: string;
   promise: string;
   tiers: ProductTier[];
+}
+
+interface HowToGuideItem {
+  id: string;
+  number: string;
+  title: string;
+  description: string;
+  price: string;
+  url: string;
 }
 
 const SUITE_PRODUCTS: ProductItem[] = [
@@ -63,6 +72,37 @@ const SUITE_PRODUCTS: ProductItem[] = [
       { name: "Core", price: "$37", url: "https://square.link/u/Fyc6P5on" },
       { name: "Pro", price: "$67", url: "https://square.link/u/HR1Wopix" },
     ],
+  },
+];
+
+const HOW_TO_GUIDES: HowToGuideItem[] = [
+  {
+    id: "guide-01-autopilot-posting-setup",
+    number: "01",
+    title: "Autopilot Posting Setup — DigiSuite 2027 How To Guide 01",
+    description:
+      "Post to your Facebook Page and Instagram four times a day without posting by hand. Five step by step how tos built from a real working setup: rent the small server, install the free scheduler, connect your accounts, build a schedule that does not look spammy, and set up the keyword comment machine that answers while you work. About four hours to set up, about eight dollars a month to run.",
+    price: "$7.99",
+    url: "https://square.link/u/bamKAGt1",
+  },
+  {
+    id: "guide-02-google-business-profile",
+    number: "02",
+    title:
+      "Google Business Profile That Actually Gets Calls — DigiSuite 2027 How To Guide 02",
+    description:
+      "The free Google listing that rings your phone, set up the right way. Five step by step how tos built from a real working profile that holds 51 reviews at 4.9 stars: claim your profile and pick the category customers actually search, fill every field customers see, pass video verification the first time, add real photos with a weekly habit, and read your monthly numbers so you always know what to fix first. About an hour to set up, free to run.",
+    price: "$7.99",
+    url: "https://square.link/u/yU31ihJz",
+  },
+  {
+    id: "guide-03-never-miss-a-customer",
+    number: "03",
+    title: "Never Miss a Customer Again — DigiSuite 2027 How To Guide 03",
+    description:
+      "Your phone rings while you are on a job, and the caller never tries again. This guide fixes that in five how tos: count your real missed calls, turn on missed call text back on the phone system you already have, write the three replies that cover most calls, register your business texting so the texts actually land, and add an after hours answering option you test like a customer. About two to three hours to set up, most of it writing you only do once.",
+    price: "$7.99",
+    url: "https://square.link/u/oclE7nJu",
   },
 ];
 
@@ -190,6 +230,64 @@ export default function ProductsPage() {
               </div>
             </div>
           ))}
+        </div>
+      </section>
+
+      {/* HOW TO GUIDES SECTION */}
+      <section
+        id="how-to-guides"
+        data-section="how-to-guides"
+        className="py-16 sm:py-20 bg-white border-t border-slate-200"
+      >
+        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="mb-10">
+            <h2 className="text-3xl sm:text-4xl font-extrabold text-[#182848] tracking-tight">
+              How To Guides
+            </h2>
+          </div>
+
+          <div className="space-y-10">
+            {HOW_TO_GUIDES.map((guide) => (
+              <div
+                key={guide.id}
+                className="bg-white rounded-3xl p-8 sm:p-10 shadow-2xl border-2 border-orange-200 relative overflow-hidden ring-1 ring-orange-100"
+              >
+                <div className="inline-flex items-center gap-1.5 bg-[#DF4601] text-white text-xs font-black uppercase tracking-widest px-3.5 py-1.5 rounded-full shadow-sm mb-6">
+                  <BookOpen className="w-3.5 h-3.5" /> How To Guide {guide.number}
+                </div>
+
+                <h3 className="text-2xl sm:text-3xl font-extrabold text-[#182848] tracking-tight mb-4 leading-snug">
+                  {guide.title}
+                </h3>
+
+                <p className="text-base sm:text-lg text-slate-700 leading-relaxed font-medium mb-6">
+                  {guide.description}
+                </p>
+
+                <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 p-4 sm:p-5 rounded-2xl bg-amber-50/80 border border-amber-200/80">
+                  <div className="flex items-baseline gap-2">
+                    <span className="text-2xl sm:text-3xl font-extrabold text-[#182848] tabular-nums">
+                      {guide.price}
+                    </span>
+                    <span className="text-base sm:text-lg font-bold text-slate-700">
+                      one time
+                    </span>
+                  </div>
+
+                  <a
+                    href={guide.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={`Buy ${guide.title} — ${guide.price}`}
+                    className="w-full sm:w-auto bg-[#DF4601] hover:bg-[#c33d01] text-white py-3 px-7 rounded-xl font-extrabold text-base sm:text-lg shadow-lg inline-flex items-center justify-center gap-2.5 transition-all duration-200 transform hover:-translate-y-0.5 shrink-0"
+                  >
+                    <span>Buy — {guide.price}</span>
+                    <ArrowRight className="w-5 h-5" />
+                  </a>
+                </div>
+              </div>
+            ))}
+          </div>
         </div>
       </section>
 
