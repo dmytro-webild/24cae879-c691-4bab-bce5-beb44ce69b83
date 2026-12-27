@@ -133,6 +133,45 @@ const HOW_TO_GUIDES: HowToGuideItem[] = [
     price: "$7.99",
     url: "https://square.link/u/9bP6Lt0I",
   },
+  {
+    id: "guide-07-booking-page-and-price-list",
+    number: "07",
+    title: "Your Booking Page and Price List — DigiSuite 2027 How To Guide 07",
+    description:
+      "Stop the phone tag. Five step by step how tos that turn your services into a clear price list and a free booking page customers can use on their own: plain names, durations and starting prices, a booking page with your real hours, deposits and a cancellation rule that make bookings stick, automatic confirmations and reminders, and your link placed everywhere customers look. About three to five hours to set up, free to run on the plans covered.",
+    price: "$7.99",
+    url: "https://square.link/u/oVRk8kw0",
+  },
+  {
+    id: "guide-08-before-and-after-photos",
+    number: "08",
+    title:
+      "Before and After Photos That Sell the Job — DigiSuite 2027 How To Guide 08",
+    description:
+      "Turn every finished job into proof that brings the next call. Five step by step how tos for cleaners, pressure washers, painters, landscapers, and junk crews: shoot the before first from a marked spot, match the after with the four sames, run the five shot list on every job, get permission in writing and keep private details out of frame, and post the pair on your Google profile, your service pages, and inside your quotes. Phone only, free tools, about five minutes per job once it is a habit.",
+    price: "$7.99",
+    url: "https://square.link/u/avytc9i0",
+  },
+  {
+    id: "guide-09-scam-proof-your-phone",
+    number: "09",
+    title:
+      "Scam Proof Your Phone and Accounts — DigiSuite 2027 How To Guide 09",
+    description:
+      "One calm afternoon that makes your most important accounts much harder to break into, using free tools already on your phone. Turn on the built in password keeper, fix your five master accounts, add two step login with paper backup codes, clear the password checkup list, and set a family recovery plan. Written in plain words for everyday people and the family members who help them.",
+    price: "$7.99",
+    url: "https://square.link/u/bAxGDd42",
+  },
+  {
+    id: "guide-10-understand-any-official-letter",
+    number: "10",
+    title:
+      "Understand Any Official Letter With AI — DigiSuite 2027 How To Guide 10",
+    description:
+      "A tax notice, benefits letter, insurance denial, or lease letter does not have to sit in a drawer. Five step by step how tos show you how to check a letter is real, cover your private details before any photo, get a plain English version with a free AI tool, turn it into a checklist with calendar reminders that ring early, and draft a facts only reply you verify with the sender or a free adviser before you send it. Practice on a clearly fictional sample letter first, then use the same calm flow on your own.",
+    price: "$7.99",
+    url: "https://square.link/u/mKlLNfsw",
+  },
 ];
 
 export default function ProductsPage() {
