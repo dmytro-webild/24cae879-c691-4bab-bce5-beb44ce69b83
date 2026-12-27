@@ -104,6 +104,35 @@ const HOW_TO_GUIDES: HowToGuideItem[] = [
     price: "$7.99",
     url: "https://square.link/u/oclE7nJu",
   },
+  {
+    id: "guide-04-get-chatgpt-to-recommend",
+    number: "04",
+    title:
+      "Get ChatGPT to Recommend Your Business — DigiSuite 2027 How To Guide 04",
+    description:
+      "Customers now ask ChatGPT, Gemini, and Perplexity who to call. Five free, step by step how tos show a local business how to earn a place in those answers: test what the tools say today, make your homepage say what you do in plain words, build one page per service with real prices and answers, fix your listings so every record matches, and retest the same questions every month. No tricks, and no promised mentions — just the work the evidence points to, most of it on the website you already own.",
+    price: "$7.99",
+    url: "https://square.link/u/WoBfA1n0",
+  },
+  {
+    id: "guide-05-reviews-on-autopilot",
+    number: "05",
+    title: "Reviews on Autopilot — DigiSuite 2027 How To Guide 05",
+    description:
+      "A steady flow of real Google reviews, asked for the right way. Five step by step how tos: get your review link and QR code, use the ten second doorstep ask, send the same day text plus one reminder and then stop, reply to every review with calm templates, and build the ask into your invoice and crew habit. Free to run, under an hour to set up, and fully inside Google rules: ask every customer, offer nothing, no pressure.",
+    price: "$7.99",
+    url: "https://square.link/u/bBDW72wj",
+  },
+  {
+    id: "guide-06-quote-from-photos",
+    number: "06",
+    title:
+      "Quote From Photos: Price the Job Before You Drive Out — DigiSuite 2027 How To Guide 06",
+    description:
+      "Price most jobs from photos before you drive out. Five step by step how tos built from a real service business workflow: send one photo request link with a simple shot list, keep every customer's photos in one named place, work a fixed scope checklist for every quote, turn photos into a written quote with assumptions and a range where photos cannot settle it, and follow up twice on a schedule. The core workflow is free to run.",
+    price: "$7.99",
+    url: "https://square.link/u/9bP6Lt0I",
+  },
 ];
 
 export default function ProductsPage() {
