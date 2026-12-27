@@ -1,4 +1,70 @@
-import { ArrowRight, Gift, ShieldCheck, Phone, Sparkles, Clock, CheckCircle2, Package } from "lucide-react";
+import { ArrowRight, Gift, ShieldCheck, Phone, Sparkles, CheckCircle2 } from "lucide-react";
+
+interface ProductTier {
+  name: string;
+  price: string;
+  url: string;
+}
+
+interface ProductItem {
+  id: string;
+  name: string;
+  promise: string;
+  tiers: ProductTier[];
+}
+
+const SUITE_PRODUCTS: ProductItem[] = [
+  {
+    id: "cleanout-operator-kit",
+    name: "Cleanout Operator Kit: Hoarding & Estate Edition",
+    promise:
+      "The complete system for pricing, running and profiting from hoarding and estate cleanouts.",
+    tiers: [
+      { name: "Core", price: "$47", url: "https://square.link/u/Mc0igO40" },
+      { name: "Pro", price: "$97", url: "https://square.link/u/o9KAsGi3" },
+    ],
+  },
+  {
+    id: "cleaning-business-sop-kit",
+    name: "Cleaning Business SOP & Pricing Kit",
+    promise:
+      "The SOPs and pricing system a cleaning business runs on, built from real jobs.",
+    tiers: [
+      { name: "Lite", price: "$27", url: "https://square.link/u/BkRntNTO" },
+      { name: "Core", price: "$47", url: "https://square.link/u/LAHhuFML" },
+      { name: "Pro", price: "$97", url: "https://square.link/u/Fju5NV5R" },
+    ],
+  },
+  {
+    id: "property-manager-turnover-system",
+    name: "Property Manager Turnover System",
+    promise:
+      "Turn vacant units in 48 hours with photo proof for the deposit file.",
+    tiers: [
+      { name: "Core", price: "$37", url: "https://square.link/u/BfM5KOhK" },
+      { name: "Pro", price: "$67", url: "https://square.link/u/zTk41lxF" },
+    ],
+  },
+  {
+    id: "str-turnover-client-system",
+    name: "STR Turnover Client System",
+    promise: "Win Airbnb and Vrbo hosts and never miss a flip.",
+    tiers: [
+      { name: "Core", price: "$47", url: "https://square.link/u/0IelcKlu" },
+      { name: "Pro", price: "$87", url: "https://square.link/u/IdSsklk6" },
+    ],
+  },
+  {
+    id: "stage-the-empty-ai-virtual-staging",
+    name: "Stage the Empty: AI Virtual Staging System",
+    promise:
+      "Stage vacant listings with AI, with a workflow and disclosure standard that keeps you honest.",
+    tiers: [
+      { name: "Core", price: "$37", url: "https://square.link/u/Fyc6P5on" },
+      { name: "Pro", price: "$67", url: "https://square.link/u/HR1Wopix" },
+    ],
+  },
+];
 
 export default function ProductsPage() {
   const phoneHref = "tel:8654454065";
@@ -27,7 +93,7 @@ export default function ProductsPage() {
 
       {/* LIVE PRODUCT CARD SECTION */}
       <section className="py-16 sm:py-20 bg-white">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
           <div className="bg-white rounded-3xl p-8 sm:p-10 shadow-2xl border-2 border-orange-200 relative overflow-hidden ring-1 ring-orange-100">
             <div className="inline-flex items-center gap-1.5 bg-[#DF4601] text-white text-xs font-black uppercase tracking-widest px-3.5 py-1.5 rounded-full shadow-sm mb-6">
               <CheckCircle2 className="w-3.5 h-3.5" /> Live Product
@@ -76,56 +142,54 @@ export default function ProductsPage() {
               <span>Email us within 7 days of purchase and we will make it right.</span>
             </div>
           </div>
-        </div>
-      </section>
 
-      {/* DROPPING NEXT SECTION */}
-      <section className="py-16 sm:py-20 bg-slate-50 border-t border-slate-200">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-12">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-slate-200 text-[#182848] text-xs font-bold uppercase tracking-wider mb-3">
-              <Clock className="w-3.5 h-3.5" /> Coming Soon
-            </div>
-            <h2 className="text-3xl sm:text-4xl font-extrabold text-[#182848] tracking-tight">
-              Dropping next in the suite
-            </h2>
-          </div>
+          {SUITE_PRODUCTS.map((product) => (
+            <div
+              key={product.id}
+              className="bg-white rounded-3xl p-8 sm:p-10 shadow-2xl border-2 border-orange-200 relative overflow-hidden ring-1 ring-orange-100"
+            >
+              <div className="inline-flex items-center gap-1.5 bg-[#DF4601] text-white text-xs font-black uppercase tracking-widest px-3.5 py-1.5 rounded-full shadow-sm mb-6">
+                <CheckCircle2 className="w-3.5 h-3.5" /> Live Product
+              </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-10">
-            {/* CARD 1 */}
-            <div className="bg-white rounded-2xl p-7 shadow-md border border-slate-200 hover:border-slate-300 transition-shadow flex flex-col justify-between">
-              <div>
-                <div className="w-10 h-10 rounded-xl bg-orange-50 text-[#DF4601] border border-orange-200 flex items-center justify-center mb-5">
-                  <Package className="w-5 h-5" />
-                </div>
-                <h3 className="text-xl font-bold text-[#182848] mb-3 leading-snug">
-                  Cleanout Operator Kit: Hoarding &amp; Estate Edition
-                </h3>
-                <p className="text-sm text-slate-600 leading-relaxed font-normal">
-                  149 pages: cleanout pricing with worked math, photo assessment, the 3 step sort system, crew SOPs, worksheets.
-                </p>
+              <h2 className="text-2xl sm:text-3xl font-extrabold text-[#182848] tracking-tight mb-4 leading-snug">
+                {product.name}
+              </h2>
+
+              <p className="text-base sm:text-lg text-slate-700 leading-relaxed font-medium mb-6">
+                {product.promise}
+              </p>
+
+              <div className="space-y-3">
+                {product.tiers.map((tier) => (
+                  <div
+                    key={`${product.id}-${tier.name}`}
+                    className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 p-4 sm:p-5 rounded-2xl bg-amber-50/80 border border-amber-200/80"
+                  >
+                    <div className="flex items-baseline gap-3">
+                      <span className="text-base sm:text-lg font-bold text-[#182848]">
+                        {tier.name}
+                      </span>
+                      <span className="text-2xl sm:text-3xl font-extrabold text-[#182848] tabular-nums">
+                        {tier.price}
+                      </span>
+                    </div>
+
+                    <a
+                      href={tier.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={`Buy ${product.name} — ${tier.name} ${tier.price}`}
+                      className="w-full sm:w-auto bg-[#DF4601] hover:bg-[#c33d01] text-white py-3 px-7 rounded-xl font-extrabold text-base sm:text-lg shadow-lg inline-flex items-center justify-center gap-2.5 transition-all duration-200 transform hover:-translate-y-0.5 shrink-0"
+                    >
+                      <span>Buy</span>
+                      <ArrowRight className="w-5 h-5" />
+                    </a>
+                  </div>
+                ))}
               </div>
             </div>
-
-            {/* CARD 2 */}
-            <div className="bg-white rounded-2xl p-7 shadow-md border border-slate-200 hover:border-slate-300 transition-shadow flex flex-col justify-between">
-              <div>
-                <div className="w-10 h-10 rounded-xl bg-orange-50 text-[#DF4601] border border-orange-200 flex items-center justify-center mb-5">
-                  <Package className="w-5 h-5" />
-                </div>
-                <h3 className="text-xl font-bold text-[#182848] mb-3 leading-snug">
-                  Cleaning Business SOP &amp; Pricing Kit
-                </h3>
-                <p className="text-sm text-slate-600 leading-relaxed font-normal">
-                  215 pages: pricing, quote pack, room by room SOPs, hiring, paperwork, worksheets.
-                </p>
-              </div>
-            </div>
-          </div>
-
-          <p className="text-center text-sm font-medium text-slate-500 italic">
-            New operator products are added to the suite as they are finished and approved.
-          </p>
+          ))}
         </div>
       </section>
 
