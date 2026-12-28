@@ -1,6 +1,5 @@
 import {
   ArrowRight,
-  BookOpen,
   FileText,
   Lock,
   Phone,
@@ -17,13 +16,31 @@ interface CleaningKitTier {
   featured?: boolean;
 }
 
-interface HowToGuideItem {
-  id: string;
-  number: string;
-  title: string;
-  description: string;
+interface AdditionalKitTier {
   price: string;
   url: string;
+}
+
+interface AdditionalKit {
+  id: string;
+  title: string;
+  pages: string;
+  priceLabel: string;
+  outcome: string;
+  tiers: [AdditionalKitTier, AdditionalKitTier];
+}
+
+interface GuideCardItem {
+  id: string;
+  title: string;
+  url: string;
+  note?: string;
+}
+
+interface GuideCluster {
+  id: string;
+  heading: string;
+  guides: GuideCardItem[];
 }
 
 const CLEANING_KIT_TIERS: CleaningKitTier[] = [
@@ -54,102 +71,120 @@ const CLEANING_KIT_TIERS: CleaningKitTier[] = [
   },
 ];
 
-const HOW_TO_GUIDES: HowToGuideItem[] = [
+const ADDITIONAL_KITS: AdditionalKit[] = [
   {
-    id: "guide-01-autopilot-posting-setup",
-    number: "01",
-    title: "Autopilot Posting Setup — DigiSuite 2027 How To Guide 01",
-    description:
-      "Post to your Facebook Page and Instagram four times a day without posting by hand. Five step by step how tos built from a real working setup: rent the small server, install the free scheduler, connect your accounts, build a schedule that does not look spammy, and set up the keyword comment machine that answers while you work. About four hours to set up, about eight dollars a month to run.",
-    price: "$7.99",
-    url: "https://square.link/u/bamKAGt1",
+    id: "property-manager-turnover-kit",
+    title: "Property Manager Turnover Kit",
+    pages: "31 pages",
+    priceLabel: "$37 / $67",
+    outcome:
+      "Turn rental units faster with one checklist your crew and your property managers both follow.",
+    tiers: [
+      { price: "$37", url: "https://square.link/u/BfM5KOhK" },
+      { price: "$67", url: "https://square.link/u/zTk41lxF" },
+    ],
   },
   {
-    id: "guide-02-google-business-profile",
-    number: "02",
-    title:
-      "Google Business Profile That Actually Gets Calls — DigiSuite 2027 How To Guide 02",
-    description:
-      "The free Google listing that rings your phone, set up the right way. Five step by step how tos built from a real working profile that holds 51 reviews at 4.9 stars: claim your profile and pick the category customers actually search, fill every field customers see, pass video verification the first time, add real photos with a weekly habit, and read your monthly numbers so you always know what to fix first. About an hour to set up, free to run.",
-    price: "$7.99",
-    url: "https://square.link/u/yU31ihJz",
+    id: "str-turnover-kit",
+    title: "STR Turnover Kit",
+    pages: "26 pages",
+    priceLabel: "$47 / $87",
+    outcome:
+      "Same clean, every guest, every time. The turnover system short term rentals run on.",
+    tiers: [
+      { price: "$47", url: "https://square.link/u/0IelcKlu" },
+      { price: "$87", url: "https://square.link/u/IdSsklk6" },
+    ],
   },
   {
-    id: "guide-03-never-miss-a-customer",
-    number: "03",
-    title: "Never Miss a Customer Again — DigiSuite 2027 How To Guide 03",
-    description:
-      "Your phone rings while you are on a job, and the caller never tries again. This guide fixes that in five how tos: count your real missed calls, turn on missed call text back on the phone system you already have, write the three replies that cover most calls, register your business texting so the texts actually land, and add an after hours answering option you test like a customer. About two to three hours to set up, most of it writing you only do once.",
-    price: "$7.99",
-    url: "https://square.link/u/oclE7nJu",
+    id: "stage-the-empty",
+    title: "Stage the Empty",
+    pages: "47 pages",
+    priceLabel: "$37 / $67",
+    outcome:
+      "Make an empty unit look like a home in photos, so it rents and sells faster.",
+    tiers: [
+      { price: "$37", url: "https://square.link/u/Fyc6P5on" },
+      { price: "$67", url: "https://square.link/u/HR1Wopix" },
+    ],
+  },
+];
+
+const GUIDE_CLUSTERS: GuideCluster[] = [
+  {
+    id: "get-found",
+    heading: "Get found",
+    guides: [
+      {
+        id: "google-business-profile-that-actually-gets-calls",
+        title: "Google Business Profile That Actually Gets Calls",
+        url: "https://square.link/u/yU31ihJz",
+      },
+      {
+        id: "get-chatgpt-to-recommend-your-business",
+        title: "Get ChatGPT to Recommend Your Business",
+        url: "https://square.link/u/WoBfA1n0",
+      },
+    ],
   },
   {
-    id: "guide-04-get-chatgpt-to-recommend",
-    number: "04",
-    title:
-      "Get ChatGPT to Recommend Your Business — DigiSuite 2027 How To Guide 04",
-    description:
-      "Customers now ask ChatGPT, Gemini, and Perplexity who to call. Five free, step by step how tos show a local business how to earn a place in those answers: test what the tools say today, make your homepage say what you do in plain words, build one page per service with real prices and answers, fix your listings so every record matches, and retest the same questions every month. No tricks, and no promised mentions — just the work the evidence points to, most of it on the website you already own.",
-    price: "$7.99",
-    url: "https://square.link/u/WoBfA1n0",
+    id: "never-miss-the-customer",
+    heading: "Never miss the customer",
+    guides: [
+      {
+        id: "never-miss-a-customer-again",
+        title: "Never Miss a Customer Again",
+        url: "https://square.link/u/oclE7nJu",
+      },
+      {
+        id: "reviews-on-autopilot",
+        title: "Reviews on Autopilot",
+        url: "https://square.link/u/bBDW72wj",
+      },
+      {
+        id: "your-booking-page-and-price-list",
+        title: "Your Booking Page and Price List",
+        url: "https://square.link/u/oVRk8kw0",
+      },
+    ],
   },
   {
-    id: "guide-05-reviews-on-autopilot",
-    number: "05",
-    title: "Reviews on Autopilot — DigiSuite 2027 How To Guide 05",
-    description:
-      "A steady flow of real Google reviews, asked for the right way. Five step by step how tos: get your review link and QR code, use the ten second doorstep ask, send the same day text plus one reminder and then stop, reply to every review with calm templates, and build the ask into your invoice and crew habit. Free to run, under an hour to set up, and fully inside Google rules: ask every customer, offer nothing, no pressure.",
-    price: "$7.99",
-    url: "https://square.link/u/bBDW72wj",
+    id: "run-the-job-better",
+    heading: "Run the job better",
+    guides: [
+      {
+        id: "autopilot-posting-setup",
+        title: "Autopilot Posting Setup",
+        url: "https://square.link/u/bamKAGt1",
+      },
+      {
+        id: "quote-from-photos",
+        title: "Quote From Photos",
+        url: "https://square.link/u/9bP6Lt0I",
+        note: "Pairs well with the Cleanout Operator Kit.",
+      },
+      {
+        id: "before-and-after-photos-that-sell-the-job",
+        title: "Before and After Photos That Sell the Job",
+        url: "https://square.link/u/avytc9i0",
+      },
+    ],
   },
   {
-    id: "guide-06-quote-from-photos",
-    number: "06",
-    title:
-      "Quote From Photos: Price the Job Before You Drive Out — DigiSuite 2027 How To Guide 06",
-    description:
-      "Price most jobs from photos before you drive out. Five step by step how tos built from a real service business workflow: send one photo request link with a simple shot list, keep every customer's photos in one named place, work a fixed scope checklist for every quote, turn photos into a written quote with assumptions and a range where photos cannot settle it, and follow up twice on a schedule. The core workflow is free to run.",
-    price: "$7.99",
-    url: "https://square.link/u/9bP6Lt0I",
-  },
-  {
-    id: "guide-07-booking-page-and-price-list",
-    number: "07",
-    title: "Your Booking Page and Price List — DigiSuite 2027 How To Guide 07",
-    description:
-      "Stop the phone tag. Five step by step how tos that turn your services into a clear price list and a free booking page customers can use on their own: plain names, durations and starting prices, a booking page with your real hours, deposits and a cancellation rule that make bookings stick, automatic confirmations and reminders, and your link placed everywhere customers look. About three to five hours to set up, free to run on the plans covered.",
-    price: "$7.99",
-    url: "https://square.link/u/oVRk8kw0",
-  },
-  {
-    id: "guide-08-before-and-after-photos",
-    number: "08",
-    title:
-      "Before and After Photos That Sell the Job — DigiSuite 2027 How To Guide 08",
-    description:
-      "Turn every finished job into proof that brings the next call. Five step by step how tos for cleaners, pressure washers, painters, landscapers, and junk crews: shoot the before first from a marked spot, match the after with the four sames, run the five shot list on every job, get permission in writing and keep private details out of frame, and post the pair on your Google profile, your service pages, and inside your quotes. Phone only, free tools, about five minutes per job once it is a habit.",
-    price: "$7.99",
-    url: "https://square.link/u/avytc9i0",
-  },
-  {
-    id: "guide-09-scam-proof-your-phone",
-    number: "09",
-    title:
-      "Scam Proof Your Phone and Accounts — DigiSuite 2027 How To Guide 09",
-    description:
-      "One calm afternoon that makes your most important accounts much harder to break into, using free tools already on your phone. Turn on the built in password keeper, fix your five master accounts, add two step login with paper backup codes, clear the password checkup list, and set a family recovery plan. Written in plain words for everyday people and the family members who help them.",
-    price: "$7.99",
-    url: "https://square.link/u/bAxGDd42",
-  },
-  {
-    id: "guide-10-understand-any-official-letter",
-    number: "10",
-    title:
-      "Understand Any Official Letter With AI — DigiSuite 2027 How To Guide 10",
-    description:
-      "A tax notice, benefits letter, insurance denial, or lease letter does not have to sit in a drawer. Five step by step how tos show you how to check a letter is real, cover your private details before any photo, get a plain English version with a free AI tool, turn it into a checklist with calendar reminders that ring early, and draft a facts only reply you verify with the sender or a free adviser before you send it. Practice on a clearly fictional sample letter first, then use the same calm flow on your own.",
-    price: "$7.99",
-    url: "https://square.link/u/mKlLNfsw",
+    id: "protect-yourself",
+    heading: "Protect yourself",
+    guides: [
+      {
+        id: "scam-proof-your-phone-and-accounts",
+        title: "Scam Proof Your Phone and Accounts",
+        url: "https://square.link/u/bAxGDd42",
+      },
+      {
+        id: "understand-any-official-letter-with-ai",
+        title: "Understand Any Official Letter With AI",
+        url: "https://square.link/u/mKlLNfsw",
+      },
+    ],
   },
 ];
 
@@ -391,6 +426,64 @@ export default function ProductsPage() {
                 ))}
               </div>
             </div>
+
+            {/* CARDS 3-5: ADDITIONAL OPERATING KITS */}
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-6 items-stretch">
+              {ADDITIONAL_KITS.map((kit) => (
+                <div
+                  key={kit.id}
+                  className="bg-white rounded-3xl p-6 sm:p-8 shadow-lg border border-slate-200 flex flex-col justify-between gap-6"
+                >
+                  <div>
+                    <div className="flex flex-wrap items-center gap-2.5 mb-4">
+                      <span className="inline-flex items-center gap-1.5 bg-[#182848] text-white text-xs font-extrabold uppercase tracking-wider px-3 py-1 rounded-full">
+                        Operating Kit
+                      </span>
+                      <span className="inline-flex items-center gap-1.5 bg-slate-100 border border-slate-200 text-[#182848] text-xs font-bold px-3 py-1 rounded-full">
+                        <FileText className="w-3.5 h-3.5 text-[#DF4601]" />
+                        {kit.pages}
+                      </span>
+                    </div>
+
+                    <h3 className="text-xl sm:text-2xl font-extrabold text-[#182848] tracking-tight mb-2 leading-snug">
+                      {kit.title}
+                    </h3>
+
+                    <p className="text-2xl font-extrabold text-[#182848] tabular-nums mb-3">
+                      {kit.priceLabel}
+                    </p>
+
+                    <p className="text-sm sm:text-base text-slate-700 leading-relaxed font-medium">
+                      {kit.outcome}
+                    </p>
+                  </div>
+
+                  <div className="grid grid-cols-2 gap-3 pt-2">
+                    <a
+                      href={kit.tiers[0].url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={`Buy ${kit.title} — ${kit.tiers[0].price}`}
+                      className="w-full min-h-[48px] bg-[#182848] hover:bg-[#101c34] text-white py-3 px-4 rounded-xl font-extrabold text-base shadow-md inline-flex items-center justify-center gap-1.5 transition-colors"
+                    >
+                      <span>{kit.tiers[0].price}</span>
+                      <ArrowRight className="w-4 h-4 shrink-0" />
+                    </a>
+
+                    <a
+                      href={kit.tiers[1].url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={`Buy ${kit.title} — ${kit.tiers[1].price}`}
+                      className="w-full min-h-[48px] bg-[#DF4601] hover:bg-[#c33d01] text-white py-3 px-4 rounded-xl font-extrabold text-base shadow-md inline-flex items-center justify-center gap-1.5 transition-colors"
+                    >
+                      <span>{kit.tiers[1].price}</span>
+                      <ArrowRight className="w-4 h-4 shrink-0" />
+                    </a>
+                  </div>
+                </div>
+              ))}
+            </div>
           </div>
         </div>
       </section>
@@ -399,53 +492,67 @@ export default function ProductsPage() {
       <section
         id="how-to-guides"
         data-section="how-to-guides"
-        className="py-16 sm:py-20 bg-white border-t border-slate-200"
+        className="py-16 sm:py-24 bg-white border-t border-slate-200"
       >
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="mb-10">
-            <h2 className="text-3xl sm:text-4xl font-extrabold text-[#182848] tracking-tight">
-              How To Guides
+        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center max-w-3xl mx-auto mb-12 sm:mb-16 space-y-4">
+            <h2 className="text-3xl sm:text-4xl font-extrabold text-[#182848] tracking-tight leading-tight">
+              One problem, one guide, one afternoon.
             </h2>
+            <p className="text-base sm:text-lg text-slate-600 font-medium leading-relaxed">
+              Each guide is five step by step how tos built from a setup already running in a real business. $7.99, one time.
+            </p>
           </div>
 
-          <div className="space-y-10">
-            {HOW_TO_GUIDES.map((guide) => (
-              <div
-                key={guide.id}
-                className="bg-white rounded-3xl p-8 sm:p-10 shadow-2xl border-2 border-orange-200 relative overflow-hidden ring-1 ring-orange-100"
-              >
-                <div className="inline-flex items-center gap-1.5 bg-[#DF4601] text-white text-xs font-black uppercase tracking-widest px-3.5 py-1.5 rounded-full shadow-sm mb-6">
-                  <BookOpen className="w-3.5 h-3.5" /> How To Guide {guide.number}
-                </div>
-
-                <h3 className="text-2xl sm:text-3xl font-extrabold text-[#182848] tracking-tight mb-4 leading-snug">
-                  {guide.title}
+          <div className="space-y-12">
+            {GUIDE_CLUSTERS.map((cluster) => (
+              <div key={cluster.id} className="space-y-5">
+                <h3 className="text-xl sm:text-2xl font-extrabold text-[#182848] tracking-tight pb-3 border-b-2 border-[#182848]/10 flex items-center gap-2.5">
+                  <span className="w-2.5 h-2.5 rounded-full bg-[#DF4601] shrink-0" />
+                  <span>{cluster.heading}</span>
                 </h3>
 
-                <p className="text-base sm:text-lg text-slate-700 leading-relaxed font-medium mb-6">
-                  {guide.description}
-                </p>
+                <div
+                  className={`grid grid-cols-1 gap-5 items-stretch ${
+                    cluster.guides.length === 2
+                      ? "md:grid-cols-2"
+                      : "md:grid-cols-2 lg:grid-cols-3"
+                  }`}
+                >
+                  {cluster.guides.map((guide) => (
+                    <div
+                      key={guide.id}
+                      className="bg-slate-50 border border-slate-200 rounded-2xl p-6 flex flex-col justify-between gap-6 hover:border-[#DF4601]/60 hover:bg-white hover:shadow-md transition-all"
+                    >
+                      <div className="space-y-2.5">
+                        <h4 className="text-lg font-extrabold text-[#182848] leading-snug">
+                          {guide.title}
+                        </h4>
+                        {guide.note && (
+                          <p className="text-sm text-slate-600 font-medium leading-relaxed">
+                            {guide.note}
+                          </p>
+                        )}
+                      </div>
 
-                <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 p-4 sm:p-5 rounded-2xl bg-amber-50/80 border border-amber-200/80">
-                  <div className="flex items-baseline gap-2">
-                    <span className="text-2xl sm:text-3xl font-extrabold text-[#182848] tabular-nums">
-                      {guide.price}
-                    </span>
-                    <span className="text-base sm:text-lg font-bold text-slate-700">
-                      one time
-                    </span>
-                  </div>
+                      <div className="flex items-center justify-between gap-4 pt-4 border-t border-slate-200/80">
+                        <span className="text-xl font-extrabold text-[#182848] tabular-nums">
+                          $7.99
+                        </span>
 
-                  <a
-                    href={guide.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label={`Buy ${guide.title} — ${guide.price}`}
-                    className="w-full sm:w-auto min-h-[44px] bg-[#DF4601] hover:bg-[#c33d01] text-white py-3 px-7 rounded-xl font-extrabold text-base sm:text-lg shadow-lg inline-flex items-center justify-center gap-2.5 transition-all duration-200 transform hover:-translate-y-0.5 shrink-0"
-                  >
-                    <span>Buy — {guide.price}</span>
-                    <ArrowRight className="w-5 h-5" />
-                  </a>
+                        <a
+                          href={guide.url}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          aria-label={`Buy ${guide.title} — $7.99`}
+                          className="min-h-[44px] bg-[#DF4601] hover:bg-[#c33d01] text-white py-2.5 px-5 rounded-xl font-extrabold text-sm shadow-sm inline-flex items-center justify-center gap-1.5 transition-colors shrink-0"
+                        >
+                          <span>Buy</span>
+                          <ArrowRight className="w-4 h-4 shrink-0" />
+                        </a>
+                      </div>
+                    </div>
+                  ))}
                 </div>
               </div>
             ))}
