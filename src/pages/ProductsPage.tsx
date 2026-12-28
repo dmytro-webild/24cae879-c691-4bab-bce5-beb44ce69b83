@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { AnimatePresence, motion } from "motion/react";
-import { Download, FileText, Phone } from "lucide-react";
+import { Check, Download, FileText, Phone } from "lucide-react";
 
 interface ChooserItem {
   id: string;
@@ -10,27 +10,27 @@ interface ChooserItem {
   href: string;
 }
 
-interface CleaningKitTier {
+interface KitInsideItem {
+  id: string;
+  lead?: string;
+  text: string;
+}
+
+interface KitBuyOption {
+  id: string;
+  label: string;
+  url: string;
+  primary?: boolean;
+}
+
+interface OperatingKit {
   id: string;
   name: string;
-  price: string;
-  description: string;
-  url: string;
-  featured?: boolean;
-}
-
-interface AdditionalKitTier {
-  price: string;
-  url: string;
-}
-
-interface AdditionalKit {
-  id: string;
-  title: string;
   pages: string;
-  priceLabel: string;
-  outcome: string;
-  tiers: [AdditionalKitTier, AdditionalKitTier];
+  who: string;
+  inside: KitInsideItem[];
+  insideLayout?: "grid" | "list";
+  options: KitBuyOption[];
 }
 
 interface GuideCardItem {
@@ -63,7 +63,7 @@ const CHOOSER_ITEMS: ChooserItem[] = [
     id: "choose-cleaning",
     label: "I run a cleaning crew",
     targetName: "Cleaning SOP and Pricing Kit",
-    href: "#cleaning-sop-and-pricing-kit",
+    href: "#cleaning-sop-pricing-kit",
   },
   {
     id: "choose-rentals",
@@ -85,69 +85,137 @@ const CHOOSER_ITEMS: ChooserItem[] = [
   },
 ];
 
-const CLEANING_KIT_TIERS: CleaningKitTier[] = [
+const OPERATING_KITS: OperatingKit[] = [
   {
-    id: "cleaning-lite",
-    name: "Lite",
-    price: "$27",
-    description:
-      "The cleaning side — the room SOPs and printable service checklists",
-    url: "https://square.link/u/BkRntNTO",
+    id: "cleanout-operator-kit",
+    name: "Cleanout Operator Kit",
+    pages: "149 pages",
+    who: "For owners who price, staff, and run cleanouts and hoarding jobs.",
+    insideLayout: "grid",
+    inside: [
+      { id: "cleanout-pricing", text: "Pricing" },
+      { id: "cleanout-photo", text: "Photo assessments" },
+      { id: "cleanout-sorting", text: "Sorting belongings" },
+      { id: "cleanout-crew", text: "Crew procedures" },
+      { id: "cleanout-safety", text: "Safety" },
+      { id: "cleanout-disposal", text: "Disposal" },
+      { id: "cleanout-paperwork", text: "Paperwork" },
+      { id: "cleanout-ai", text: "AI prompts" },
+    ],
+    options: [
+      {
+        id: "cleanout-core",
+        label: "Buy Core $47",
+        url: "https://square.link/u/Mc0igO40",
+      },
+      {
+        id: "cleanout-pro",
+        label: "Buy Pro $97",
+        url: "https://square.link/u/o9KAsGi3",
+        primary: true,
+      },
+    ],
   },
   {
-    id: "cleaning-core",
-    name: "Core",
-    price: "$47",
-    description:
-      "Start here — SOPs plus pricing, quotes, crew standards, and paperwork",
-    url: "https://square.link/u/LAHhuFML",
-    featured: true,
+    id: "cleaning-sop-pricing-kit",
+    name: "Cleaning SOP and Pricing Kit",
+    pages: "215 pages",
+    who: "For owners who run a cleaning crew to one standard.",
+    insideLayout: "list",
+    inside: [
+      {
+        id: "cleaning-inside-lite",
+        lead: "Lite $27",
+        text: "Room cleaning procedures and printable service checklists",
+      },
+      {
+        id: "cleaning-inside-core",
+        lead: "Core $47",
+        text: "Procedures, pricing, quotes, crew standards, paperwork",
+      },
+      {
+        id: "cleaning-inside-pro",
+        lead: "Pro $97",
+        text: "Everything in Core plus a calculator sheet, hiring and training materials, short stay turnover procedures and AI prompts",
+      },
+    ],
+    options: [
+      {
+        id: "cleaning-lite",
+        label: "Buy Lite $27",
+        url: "https://square.link/u/BkRntNTO",
+      },
+      {
+        id: "cleaning-core",
+        label: "Buy Core $47",
+        url: "https://square.link/u/LAHhuFML",
+        primary: true,
+      },
+      {
+        id: "cleaning-pro",
+        label: "Buy Pro $97",
+        url: "https://square.link/u/Fju5NV5R",
+      },
+    ],
   },
-  {
-    id: "cleaning-pro",
-    name: "Pro",
-    price: "$97",
-    description:
-      "Everything in Core, plus the calculator sheet, hiring and training, the short stay turnover module, and the AI prompts",
-    url: "https://square.link/u/Fju5NV5R",
-  },
-];
-
-const ADDITIONAL_KITS: AdditionalKit[] = [
   {
     id: "property-manager-turnover-kit",
-    title: "Property Manager Turnover Kit",
+    name: "Property Manager Turnover Kit",
     pages: "31 pages",
-    priceLabel: "$37 / $67",
-    outcome:
-      "Turn rental units faster with one checklist your crew and your property managers both follow.",
-    tiers: [
-      { price: "$37", url: "https://square.link/u/BfM5KOhK" },
-      { price: "$67", url: "https://square.link/u/zTk41lxF" },
+    who: "For owners who turn rental units for property managers.",
+    inside: [],
+    options: [
+      {
+        id: "pm-turnover-37",
+        label: "Buy $37",
+        url: "https://square.link/u/BfM5KOhK",
+      },
+      {
+        id: "pm-turnover-67",
+        label: "Buy $67",
+        url: "https://square.link/u/zTk41lxF",
+        primary: true,
+      },
     ],
   },
   {
     id: "str-turnover-kit",
-    title: "STR Turnover Kit",
+    name: "STR Turnover Kit",
     pages: "26 pages",
-    priceLabel: "$47 / $87",
-    outcome:
-      "Same clean, every guest, every time. The turnover system short term rentals run on.",
-    tiers: [
-      { price: "$47", url: "https://square.link/u/0IelcKlu" },
-      { price: "$87", url: "https://square.link/u/IdSsklk6" },
+    who: "For owners who turn short term rentals to the same standard every guest stay.",
+    inside: [],
+    options: [
+      {
+        id: "str-turnover-47",
+        label: "Buy $47",
+        url: "https://square.link/u/0IelcKlu",
+      },
+      {
+        id: "str-turnover-87",
+        label: "Buy $87",
+        url: "https://square.link/u/IdSsklk6",
+        primary: true,
+      },
     ],
   },
   {
     id: "stage-the-empty",
-    title: "Stage the Empty",
+    name: "Stage the Empty",
     pages: "47 pages",
-    priceLabel: "$37 / $67",
-    outcome:
-      "Make an empty unit look like a home in photos, so it rents and sells faster.",
-    tiers: [
-      { price: "$37", url: "https://square.link/u/Fyc6P5on" },
-      { price: "$67", url: "https://square.link/u/HR1Wopix" },
+    who: "For owners who stage empty units so they rent and sell faster.",
+    inside: [],
+    options: [
+      {
+        id: "stage-empty-37",
+        label: "Buy $37",
+        url: "https://square.link/u/Fyc6P5on",
+      },
+      {
+        id: "stage-empty-67",
+        label: "Buy $67",
+        url: "https://square.link/u/HR1Wopix",
+        primary: true,
+      },
     ],
   },
 ];
@@ -261,12 +329,92 @@ const PRODUCTS_FAQS: ProductFaqItem[] = [
   },
 ];
 
+function OperatingKitCard({ kit }: { kit: OperatingKit }) {
+  return (
+    <article
+      id={kit.id}
+      className="scroll-mt-24 bg-white rounded-2xl p-6 sm:p-8 lg:p-9 border border-slate-200 shadow-sm flex flex-col gap-6"
+    >
+      <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-3 pb-5 border-b border-slate-200">
+        <div className="space-y-2">
+          <h3 className="text-2xl sm:text-3xl font-extrabold text-[#182848] tracking-tight leading-snug">
+            {kit.name}
+          </h3>
+          <p className="text-base sm:text-lg text-slate-700 leading-relaxed max-w-2xl">
+            {kit.who}
+          </p>
+        </div>
+
+        <span className="self-start inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-slate-100 border border-slate-200 text-xs sm:text-sm font-bold text-[#182848] whitespace-nowrap shrink-0">
+          <FileText
+            className="w-4 h-4 text-[#DF4601] shrink-0"
+            aria-hidden="true"
+          />
+          {kit.pages}
+        </span>
+      </div>
+
+      {kit.inside.length > 0 && (
+        <div className="space-y-3">
+          <p className="text-xs font-bold uppercase tracking-wider text-[#182848]">
+            What&apos;s inside
+          </p>
+          <ul
+            className={
+              kit.insideLayout === "grid"
+                ? "grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-6 gap-y-2.5"
+                : "space-y-2.5"
+            }
+          >
+            {kit.inside.map((item) => (
+              <li
+                key={item.id}
+                className="flex items-start gap-2.5 text-sm sm:text-base text-slate-700 leading-relaxed"
+              >
+                <Check
+                  className="w-4 h-4 text-[#DF4601] shrink-0 mt-1"
+                  aria-hidden="true"
+                />
+                <span>
+                  {item.lead && (
+                    <strong className="font-bold text-[#182848]">
+                      {item.lead}:{" "}
+                    </strong>
+                  )}
+                  {item.text}
+                </span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
+
+      <div className="flex flex-wrap items-center gap-3">
+        {kit.options.map((option) => (
+          <a
+            key={option.id}
+            href={option.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={`Buy ${kit.name} — ${option.label}`}
+            className={`w-full sm:w-auto min-h-[48px] py-3 px-6 rounded-xl font-bold text-base inline-flex items-center justify-center transition-colors whitespace-nowrap ${
+              option.primary
+                ? "bg-[#DF4601] hover:bg-[#c33d01] text-white"
+                : "bg-[#182848] hover:bg-[#101c34] text-white"
+            }`}
+          >
+            {option.label}
+          </a>
+        ))}
+      </div>
+    </article>
+  );
+}
+
 export default function ProductsPage() {
   const [openFaqIndex, setOpenFaqIndex] = useState<number | null>(0);
   const phoneHref = "tel:+18654454065";
   const promptPackUrl = "https://square.link/u/FMBSxhEk";
-  const cleanoutCoreUrl = "https://square.link/u/Mc0igO40";
-  const cleanoutProUrl = "https://square.link/u/o9KAsGi3";
 
   useEffect(() => {
     const previousTitle = document.title;
@@ -409,181 +557,14 @@ export default function ProductsPage() {
             </p>
           </div>
 
-          <div className="space-y-10">
-            {/* CARD 1: CLEANOUT OPERATOR KIT */}
-            <div
-              id="cleanout-operator-kit"
-              className="scroll-mt-24 bg-white rounded-2xl p-6 sm:p-10 border border-slate-200"
-            >
-              <div className="flex flex-wrap items-center gap-4 mb-3 text-sm font-semibold text-[#182848]">
-                <span className="inline-flex items-center gap-1.5">
-                  <FileText className="w-4 h-4 text-[#DF4601]" />
-                  149 pages
-                </span>
-              </div>
+          <div className="space-y-6">
+            {OPERATING_KITS.slice(0, 2).map((kit) => (
+              <OperatingKitCard key={kit.id} kit={kit} />
+            ))}
 
-              <h3 className="text-2xl sm:text-3xl font-extrabold text-[#182848] tracking-tight mb-3 leading-snug">
-                Cleanout Operator Kit
-              </h3>
-
-              <p className="text-base sm:text-lg text-slate-700 leading-relaxed mb-5">
-                Price, staff, and run cleanouts and hoarding jobs with one
-                system, from the first photo to the final walkthrough.
-              </p>
-
-              <div className="p-4 sm:p-5 rounded-xl bg-slate-50 border border-slate-200 mb-7">
-                <p className="text-sm sm:text-base text-slate-700 leading-relaxed">
-                  <span className="font-bold text-[#182848]">Inside: </span>
-                  pricing, photo assessment, the keep / let go sort system, word
-                  for word scripts, crew SOPs, safety, disposal, paperwork, and
-                  a 12 prompt AI mini pack.
-                </p>
-              </div>
-
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:max-w-lg">
-                <a
-                  href={cleanoutCoreUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="w-full min-h-[48px] bg-[#182848] hover:bg-[#101c34] text-white py-3 px-6 rounded-xl font-bold text-base inline-flex items-center justify-center transition-colors"
-                >
-                  Buy Core $47
-                </a>
-
-                <a
-                  href={cleanoutProUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="w-full min-h-[48px] bg-[#DF4601] hover:bg-[#c33d01] text-white py-3 px-6 rounded-xl font-bold text-base inline-flex items-center justify-center transition-colors"
-                >
-                  Buy Pro $97
-                </a>
-              </div>
-            </div>
-
-            {/* CARD 2: CLEANING SOP & PRICING KIT */}
-            <div
-              id="cleaning-sop-and-pricing-kit"
-              className="scroll-mt-24 bg-white rounded-2xl p-6 sm:p-10 border border-slate-200"
-            >
-              <div className="flex flex-wrap items-center gap-4 mb-3 text-sm font-semibold text-[#182848]">
-                <span className="inline-flex items-center gap-1.5">
-                  <FileText className="w-4 h-4 text-[#DF4601]" />
-                  215 pages
-                </span>
-              </div>
-
-              <h3 className="text-2xl sm:text-3xl font-extrabold text-[#182848] tracking-tight mb-3 leading-snug">
-                Cleaning SOP &amp; Pricing Kit
-              </h3>
-
-              <p className="text-base sm:text-lg text-slate-700 leading-relaxed mb-8">
-                Every clean done to one standard, priced from one list, so
-                quality stops depending on who showed up.
-              </p>
-
-              <div className="grid grid-cols-1 lg:grid-cols-3 gap-5 items-stretch">
-                {CLEANING_KIT_TIERS.map((tier) => (
-                  <div
-                    key={tier.id}
-                    className={`rounded-2xl p-6 flex flex-col justify-between gap-6 ${
-                      tier.featured
-                        ? "bg-white border-2 border-[#DF4601]"
-                        : "bg-slate-50 border border-slate-200"
-                    }`}
-                  >
-                    <div className="space-y-3">
-                      <div className="flex items-center justify-between gap-2">
-                        <span className="text-lg font-extrabold text-[#182848]">
-                          {tier.name}
-                        </span>
-                        {tier.featured && (
-                          <span className="text-xs font-bold uppercase tracking-wider text-[#DF4601]">
-                            Start here
-                          </span>
-                        )}
-                      </div>
-
-                      <div className="text-3xl font-extrabold text-[#182848] tabular-nums">
-                        {tier.price}
-                      </div>
-
-                      <p className="text-sm sm:text-base text-slate-700 leading-relaxed">
-                        {tier.description}
-                      </p>
-                    </div>
-
-                    <a
-                      href={tier.url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      aria-label={`Buy Cleaning SOP & Pricing Kit — ${tier.name} ${tier.price}`}
-                      className={`w-full min-h-[48px] py-3 px-5 rounded-xl font-bold text-base inline-flex items-center justify-center transition-colors ${
-                        tier.featured
-                          ? "bg-[#DF4601] hover:bg-[#c33d01] text-white"
-                          : "bg-[#182848] hover:bg-[#101c34] text-white"
-                      }`}
-                    >
-                      Buy {tier.name} {tier.price}
-                    </a>
-                  </div>
-                ))}
-              </div>
-            </div>
-
-            {/* CARDS 3-5: ADDITIONAL OPERATING KITS */}
-            <div
-              id="rental-and-turnover-kits"
-              className="scroll-mt-24 grid grid-cols-1 md:grid-cols-3 gap-6 items-stretch"
-            >
-              {ADDITIONAL_KITS.map((kit) => (
-                <div
-                  key={kit.id}
-                  className="bg-white rounded-2xl p-6 sm:p-8 border border-slate-200 flex flex-col justify-between gap-6"
-                >
-                  <div>
-                    <div className="flex flex-wrap items-center gap-2.5 mb-3 text-sm font-semibold text-[#182848]">
-                      <span className="inline-flex items-center gap-1.5">
-                        <FileText className="w-4 h-4 text-[#DF4601]" />
-                        {kit.pages}
-                      </span>
-                    </div>
-
-                    <h3 className="text-xl sm:text-2xl font-extrabold text-[#182848] tracking-tight mb-2 leading-snug">
-                      {kit.title}
-                    </h3>
-
-                    <p className="text-2xl font-extrabold text-[#182848] tabular-nums mb-3">
-                      {kit.priceLabel}
-                    </p>
-
-                    <p className="text-sm sm:text-base text-slate-700 leading-relaxed">
-                      {kit.outcome}
-                    </p>
-                  </div>
-
-                  <div className="grid grid-cols-2 gap-3 pt-2">
-                    <a
-                      href={kit.tiers[0].url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      aria-label={`Buy ${kit.title} — ${kit.tiers[0].price}`}
-                      className="w-full min-h-[48px] bg-[#182848] hover:bg-[#101c34] text-white py-3 px-4 rounded-xl font-bold text-base inline-flex items-center justify-center transition-colors"
-                    >
-                      {kit.tiers[0].price}
-                    </a>
-
-                    <a
-                      href={kit.tiers[1].url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      aria-label={`Buy ${kit.title} — ${kit.tiers[1].price}`}
-                      className="w-full min-h-[48px] bg-[#DF4601] hover:bg-[#c33d01] text-white py-3 px-4 rounded-xl font-bold text-base inline-flex items-center justify-center transition-colors"
-                    >
-                      {kit.tiers[1].price}
-                    </a>
-                  </div>
-                </div>
+            <div id="rental-and-turnover-kits" className="scroll-mt-24 space-y-6">
+              {OPERATING_KITS.slice(2).map((kit) => (
+                <OperatingKitCard key={kit.id} kit={kit} />
               ))}
             </div>
           </div>
