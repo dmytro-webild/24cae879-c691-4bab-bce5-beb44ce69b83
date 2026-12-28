@@ -319,7 +319,7 @@ const PRODUCTS_FAQS: ProductFaqItem[] = [
   },
   {
     id: "crew-use",
-    question: "Can my crew use these?",
+    question: "Can my employees use the operating kits?",
     answer: "Yes. The kits are written to be handed to a crew and followed.",
   },
   {
