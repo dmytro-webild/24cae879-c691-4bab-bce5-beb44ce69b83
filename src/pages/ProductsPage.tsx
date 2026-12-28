@@ -325,7 +325,7 @@ const PRODUCTS_FAQS: ProductFaqItem[] = [
   {
     id: "done-for-me",
     question: "Do I need to buy every kit?",
-    answer: "That is the Stack, below.",
+    answer: "No. Start with the one that matches your work.",
   },
 ];
 
