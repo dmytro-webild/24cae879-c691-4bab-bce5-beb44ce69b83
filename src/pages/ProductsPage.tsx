@@ -1,17 +1,14 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { AnimatePresence, motion } from "motion/react";
-import {
-  ArrowRight,
-  Building2,
-  ChevronDown,
-  FileText,
-  HelpCircle,
-  Lock,
-  Phone,
-  Sparkles,
-  Star,
-} from "lucide-react";
+import { Download, FileText, Phone } from "lucide-react";
+
+interface ChooserItem {
+  id: string;
+  label: string;
+  targetName: string;
+  href: string;
+}
 
 interface CleaningKitTier {
   id: string;
@@ -54,6 +51,39 @@ interface ProductFaqItem {
   question: string;
   answer: string;
 }
+
+const CHOOSER_ITEMS: ChooserItem[] = [
+  {
+    id: "choose-cleanout",
+    label: "I quote cleanouts and hoarding jobs",
+    targetName: "Cleanout Operator Kit",
+    href: "#cleanout-operator-kit",
+  },
+  {
+    id: "choose-cleaning",
+    label: "I run a cleaning crew",
+    targetName: "Cleaning SOP and Pricing Kit",
+    href: "#cleaning-sop-and-pricing-kit",
+  },
+  {
+    id: "choose-rentals",
+    label: "I turn rentals",
+    targetName: "Property Manager, STR and Stage the Empty",
+    href: "#rental-and-turnover-kits",
+  },
+  {
+    id: "choose-ai",
+    label: "I use AI already",
+    targetName: "Prompt Pack",
+    href: "#prompt-pack",
+  },
+  {
+    id: "choose-guides",
+    label: "I need one fix this week",
+    targetName: "Guides",
+    href: "#how-to-guides",
+  },
+];
 
 const CLEANING_KIT_TIERS: CleaningKitTier[] = [
   {
@@ -233,86 +263,114 @@ const PRODUCTS_FAQS: ProductFaqItem[] = [
 
 export default function ProductsPage() {
   const [openFaqIndex, setOpenFaqIndex] = useState<number | null>(0);
-  const phoneHref = "tel:8654454065";
+  const phoneHref = "tel:+18654454065";
   const promptPackUrl = "https://square.link/u/FMBSxhEk";
   const cleanoutCoreUrl = "https://square.link/u/Mc0igO40";
   const cleanoutProUrl = "https://square.link/u/o9KAsGi3";
+
+  useEffect(() => {
+    const previousTitle = document.title;
+    document.title =
+      "Kits and guides from a Baltimore cleanout company | DigiSuite 2027";
+    return () => {
+      document.title = previousTitle;
+    };
+  }, []);
 
   const toggleFaq = (index: number) => {
     setOpenFaqIndex((prev) => (prev === index ? null : index));
   };
 
   return (
-    <div className="bg-white text-slate-900 font-sans">
-      {/* HEADLINE SECTION */}
+    <div className="bg-white text-[#182848] font-sans">
+      {/* HERO SECTION */}
       <section
         id="products-hero"
         data-section="products-hero"
-        className="relative py-16 sm:py-24 bg-[#182848] text-white overflow-hidden"
+        className="bg-white pt-12 pb-12 sm:pt-20 sm:pb-16 border-b border-slate-200"
       >
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(223,70,1,0.16),transparent_55%)] pointer-events-none" />
-
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center space-y-6">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#DF4601] text-white text-xs font-bold uppercase tracking-wider shadow-md">
-            <Sparkles className="w-4 h-4 fill-current" />
-            <span>DigiSuite 2027</span>
-          </div>
-
-          <h1 className="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-white leading-tight">
-            Systems from a real cleaning and cleanout business, ready to run in yours.
+        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-left space-y-5">
+          <h1 className="text-3xl sm:text-5xl font-extrabold tracking-tight text-[#182848] leading-tight">
+            Systems from a real cleaning and cleanout business, ready to run in
+            yours.
           </h1>
 
-          <p className="text-base sm:text-xl font-medium text-slate-200 max-w-3xl mx-auto leading-relaxed">
-            Every kit and guide below was built from the way HCOB Property Services actually runs its jobs, its phones, and its marketing in Baltimore. Buy it once, use it on your next job.
+          <p className="text-base sm:text-lg text-slate-700 max-w-3xl leading-relaxed">
+            Every kit and guide below was built from the way HCOB Property
+            Services actually runs its jobs, its phones, and its marketing in
+            Baltimore. Buy it once, use it on your next job.
           </p>
+        </div>
+      </section>
 
-          <div className="pt-2 flex justify-center">
-            <p className="inline-flex flex-wrap items-center justify-center gap-2 px-4 py-2.5 rounded-2xl bg-white/10 border border-white/20 text-xs sm:text-sm font-semibold text-white">
-              <Star className="w-4 h-4 text-[#DF4601] fill-[#DF4601] shrink-0" />
-              <span>
-                Built by the team behind HCOB Property Services — 51 Google reviews at 4.9 stars.
-              </span>
-            </p>
+      {/* FIND YOURS CHOOSER */}
+      <section
+        id="find-yours"
+        data-section="find-yours"
+        className="bg-slate-50 py-10 sm:py-12 border-b border-slate-200"
+      >
+        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-4">
+          <h2 className="text-sm font-bold uppercase tracking-wider text-[#182848]">
+            Find yours
+          </h2>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+            {CHOOSER_ITEMS.map((item) => (
+              <a
+                key={item.id}
+                href={item.href}
+                className="min-h-[48px] w-full bg-white hover:bg-slate-100 border border-[#182848]/25 hover:border-[#DF4601] rounded-xl px-4 py-3 text-left flex flex-col justify-center gap-0.5 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#DF4601]"
+              >
+                <span className="text-sm sm:text-base font-semibold text-[#182848] leading-snug">
+                  {item.label}
+                </span>
+                <span className="text-xs font-medium text-[#DF4601]">
+                  {item.targetName}
+                </span>
+              </a>
+            ))}
           </div>
         </div>
       </section>
 
-      {/* HERO CARD SECTION */}
+      {/* PROMPT PACK SECTION */}
       <section
         id="prompt-pack"
         data-section="prompt-pack"
-        className="py-16 sm:py-20 bg-white"
+        className="scroll-mt-24 py-14 sm:py-20 bg-white border-b border-slate-200"
       >
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="bg-white rounded-3xl p-6 sm:p-10 shadow-xl border-2 border-[#DF4601] relative overflow-hidden">
-            <div className="absolute top-0 left-0 right-0 h-1.5 bg-[#DF4601]" />
-
-            <div className="inline-flex items-center gap-1.5 bg-[#DF4601] text-white text-xs font-extrabold uppercase tracking-wider px-3.5 py-1.5 rounded-full mb-5">
-              <Sparkles className="w-3.5 h-3.5 fill-current" />
-              <span>Prompt Pack</span>
-            </div>
-
-            <h2 className="text-2xl sm:text-4xl font-extrabold text-[#182848] tracking-tight mb-4 leading-tight">
-              Real-Job AI Prompts for Cleaning &amp; Cleanout Businesses
+          <div className="bg-white rounded-2xl p-6 sm:p-10 border-2 border-[#182848]">
+            <h2 className="text-2xl sm:text-4xl font-extrabold text-[#182848] tracking-tight leading-tight mb-3">
+              The Real Job AI Prompt Pack
             </h2>
 
-            <p className="text-base sm:text-lg text-slate-700 leading-relaxed font-medium mb-6">
-              57 prompts written from real jobs, not theory. Quote replies, follow ups, reviews, crew messages, and marketing, ready to paste into the AI tool you already use.
+            <p className="text-base sm:text-lg text-slate-700 leading-relaxed mb-6 max-w-2xl">
+              For cleaning and cleanout owners who already use AI and want ready
+              prompts for real jobs.
             </p>
 
-            <div className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-slate-100 border border-slate-200 text-sm sm:text-base font-bold text-[#182848] mb-6">
-              <FileText className="w-4 h-4 text-[#DF4601] shrink-0" />
-              <span>57 prompts · 122 pages · PDF</span>
+            <div className="flex flex-wrap items-center gap-x-6 gap-y-2 text-sm sm:text-base font-semibold text-[#182848] pb-6 mb-6 border-b border-slate-200">
+              <span>57 prompts</span>
+              <span className="inline-flex items-center gap-1.5">
+                <FileText className="w-4 h-4 text-[#DF4601] shrink-0" />
+                122 pages
+              </span>
+              <span className="inline-flex items-center gap-1.5">
+                <Download className="w-4 h-4 text-[#DF4601] shrink-0" />
+                Digital PDF
+              </span>
             </div>
 
-            <div className="p-5 sm:p-6 rounded-2xl bg-slate-50 border border-slate-200 mb-7">
-              <p className="text-base sm:text-lg font-bold text-[#182848] leading-snug flex flex-wrap items-baseline gap-x-2 gap-y-1">
-                <span className="text-3xl sm:text-4xl font-extrabold text-[#182848] tabular-nums">
+            <div className="mb-7 space-y-1">
+              <p className="text-base sm:text-lg font-bold text-[#182848] leading-snug">
+                <span className="text-3xl sm:text-4xl font-extrabold tabular-nums mr-2">
                   $27
                 </span>
-                <span>
-                  founding price through Monday, January 4, 2027 — then $37.
-                </span>
+                founding price through Monday, January 4, 2027.
+              </p>
+              <p className="text-sm sm:text-base text-slate-600 font-medium">
+                Regular price $37.
               </p>
             </div>
 
@@ -321,15 +379,13 @@ export default function ProductsPage() {
                 href={promptPackUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-full sm:w-auto min-h-[48px] bg-[#DF4601] hover:bg-[#c33d01] text-white py-3.5 px-8 rounded-xl font-extrabold text-base sm:text-lg shadow-lg inline-flex items-center justify-center gap-2.5 transition-colors"
+                className="w-full sm:w-auto min-h-[48px] bg-[#DF4601] hover:bg-[#c33d01] text-white py-3 px-8 rounded-xl font-bold text-base inline-flex items-center justify-center transition-colors"
               >
-                <span>Buy the Prompt Pack</span>
-                <ArrowRight className="w-5 h-5 shrink-0" />
+                Buy the Prompt Pack
               </a>
 
-              <p className="flex items-center gap-2 text-sm text-slate-600 font-medium">
-                <Lock className="w-4 h-4 text-[#182848] shrink-0" />
-                <span>Secure checkout by Square. One time payment.</span>
+              <p className="text-sm text-slate-600">
+                One payment. Digital product. Checkout through Square.
               </p>
             </div>
           </div>
@@ -340,27 +396,28 @@ export default function ProductsPage() {
       <section
         id="operating-kits"
         data-section="operating-kits"
-        className="py-16 sm:py-24 bg-slate-50 border-t border-slate-200"
+        className="py-16 sm:py-24 bg-slate-50 border-b border-slate-200"
       >
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center max-w-3xl mx-auto mb-12 sm:mb-14 space-y-4">
+          <div className="text-left max-w-3xl mb-12 space-y-3">
             <h2 className="text-3xl sm:text-4xl font-extrabold text-[#182848] tracking-tight leading-tight">
               Run the whole job the same way, every time.
             </h2>
-            <p className="text-base sm:text-lg text-slate-600 font-medium leading-relaxed">
-              Full operating kits for owners who want the paperwork, pricing, and crew steps already written.
+            <p className="text-base sm:text-lg text-slate-700 leading-relaxed">
+              Full operating kits for owners who want the paperwork, pricing,
+              and crew steps already written.
             </p>
           </div>
 
           <div className="space-y-10">
             {/* CARD 1: CLEANOUT OPERATOR KIT */}
-            <div className="bg-white rounded-3xl p-6 sm:p-10 shadow-lg border border-slate-200">
-              <div className="flex flex-wrap items-center gap-3 mb-4">
-                <span className="inline-flex items-center gap-1.5 bg-[#182848] text-white text-xs font-extrabold uppercase tracking-wider px-3.5 py-1.5 rounded-full">
-                  Operating Kit
-                </span>
-                <span className="inline-flex items-center gap-1.5 bg-slate-100 border border-slate-200 text-[#182848] text-xs font-bold px-3.5 py-1.5 rounded-full">
-                  <FileText className="w-3.5 h-3.5 text-[#DF4601]" />
+            <div
+              id="cleanout-operator-kit"
+              className="scroll-mt-24 bg-white rounded-2xl p-6 sm:p-10 border border-slate-200"
+            >
+              <div className="flex flex-wrap items-center gap-4 mb-3 text-sm font-semibold text-[#182848]">
+                <span className="inline-flex items-center gap-1.5">
+                  <FileText className="w-4 h-4 text-[#DF4601]" />
                   149 pages
                 </span>
               </div>
@@ -369,14 +426,17 @@ export default function ProductsPage() {
                 Cleanout Operator Kit
               </h3>
 
-              <p className="text-base sm:text-lg text-slate-700 leading-relaxed font-medium mb-5">
-                Price, staff, and run cleanouts and hoarding jobs with one system, from the first photo to the final walkthrough.
+              <p className="text-base sm:text-lg text-slate-700 leading-relaxed mb-5">
+                Price, staff, and run cleanouts and hoarding jobs with one
+                system, from the first photo to the final walkthrough.
               </p>
 
-              <div className="p-4 sm:p-5 rounded-2xl bg-slate-50 border border-slate-200 mb-7">
+              <div className="p-4 sm:p-5 rounded-xl bg-slate-50 border border-slate-200 mb-7">
                 <p className="text-sm sm:text-base text-slate-700 leading-relaxed">
-                  <span className="font-extrabold text-[#182848]">Inside: </span>
-                  pricing, photo assessment, the keep / let go sort system, word for word scripts, crew SOPs, safety, disposal, paperwork, and a 12 prompt AI mini pack.
+                  <span className="font-bold text-[#182848]">Inside: </span>
+                  pricing, photo assessment, the keep / let go sort system, word
+                  for word scripts, crew SOPs, safety, disposal, paperwork, and
+                  a 12 prompt AI mini pack.
                 </p>
               </div>
 
@@ -385,32 +445,30 @@ export default function ProductsPage() {
                   href={cleanoutCoreUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="w-full min-h-[48px] bg-[#182848] hover:bg-[#101c34] text-white py-3.5 px-6 rounded-xl font-extrabold text-base shadow-md inline-flex items-center justify-center gap-2 transition-colors"
+                  className="w-full min-h-[48px] bg-[#182848] hover:bg-[#101c34] text-white py-3 px-6 rounded-xl font-bold text-base inline-flex items-center justify-center transition-colors"
                 >
-                  <span>Buy Core $47</span>
-                  <ArrowRight className="w-4 h-4 shrink-0" />
+                  Buy Core $47
                 </a>
 
                 <a
                   href={cleanoutProUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="w-full min-h-[48px] bg-[#DF4601] hover:bg-[#c33d01] text-white py-3.5 px-6 rounded-xl font-extrabold text-base shadow-md inline-flex items-center justify-center gap-2 transition-colors"
+                  className="w-full min-h-[48px] bg-[#DF4601] hover:bg-[#c33d01] text-white py-3 px-6 rounded-xl font-bold text-base inline-flex items-center justify-center transition-colors"
                 >
-                  <span>Buy Pro $97</span>
-                  <ArrowRight className="w-4 h-4 shrink-0" />
+                  Buy Pro $97
                 </a>
               </div>
             </div>
 
             {/* CARD 2: CLEANING SOP & PRICING KIT */}
-            <div className="bg-white rounded-3xl p-6 sm:p-10 shadow-lg border border-slate-200">
-              <div className="flex flex-wrap items-center gap-3 mb-4">
-                <span className="inline-flex items-center gap-1.5 bg-[#182848] text-white text-xs font-extrabold uppercase tracking-wider px-3.5 py-1.5 rounded-full">
-                  Operating Kit
-                </span>
-                <span className="inline-flex items-center gap-1.5 bg-slate-100 border border-slate-200 text-[#182848] text-xs font-bold px-3.5 py-1.5 rounded-full">
-                  <FileText className="w-3.5 h-3.5 text-[#DF4601]" />
+            <div
+              id="cleaning-sop-and-pricing-kit"
+              className="scroll-mt-24 bg-white rounded-2xl p-6 sm:p-10 border border-slate-200"
+            >
+              <div className="flex flex-wrap items-center gap-4 mb-3 text-sm font-semibold text-[#182848]">
+                <span className="inline-flex items-center gap-1.5">
+                  <FileText className="w-4 h-4 text-[#DF4601]" />
                   215 pages
                 </span>
               </div>
@@ -419,8 +477,9 @@ export default function ProductsPage() {
                 Cleaning SOP &amp; Pricing Kit
               </h3>
 
-              <p className="text-base sm:text-lg text-slate-700 leading-relaxed font-medium mb-8">
-                Every clean done to one standard, priced from one list, so quality stops depending on who showed up.
+              <p className="text-base sm:text-lg text-slate-700 leading-relaxed mb-8">
+                Every clean done to one standard, priced from one list, so
+                quality stops depending on who showed up.
               </p>
 
               <div className="grid grid-cols-1 lg:grid-cols-3 gap-5 items-stretch">
@@ -429,7 +488,7 @@ export default function ProductsPage() {
                     key={tier.id}
                     className={`rounded-2xl p-6 flex flex-col justify-between gap-6 ${
                       tier.featured
-                        ? "bg-white border-2 border-[#DF4601] shadow-lg ring-1 ring-[#DF4601]/15"
+                        ? "bg-white border-2 border-[#DF4601]"
                         : "bg-slate-50 border border-slate-200"
                     }`}
                   >
@@ -439,7 +498,7 @@ export default function ProductsPage() {
                           {tier.name}
                         </span>
                         {tier.featured && (
-                          <span className="px-2.5 py-1 rounded-full bg-[#DF4601] text-white text-xs font-extrabold uppercase tracking-wider">
+                          <span className="text-xs font-bold uppercase tracking-wider text-[#DF4601]">
                             Start here
                           </span>
                         )}
@@ -449,7 +508,7 @@ export default function ProductsPage() {
                         {tier.price}
                       </div>
 
-                      <p className="text-sm sm:text-base text-slate-700 leading-relaxed font-medium">
+                      <p className="text-sm sm:text-base text-slate-700 leading-relaxed">
                         {tier.description}
                       </p>
                     </div>
@@ -459,16 +518,13 @@ export default function ProductsPage() {
                       target="_blank"
                       rel="noopener noreferrer"
                       aria-label={`Buy Cleaning SOP & Pricing Kit — ${tier.name} ${tier.price}`}
-                      className={`w-full min-h-[48px] py-3.5 px-5 rounded-xl font-extrabold text-base shadow-md inline-flex items-center justify-center gap-2 transition-colors ${
+                      className={`w-full min-h-[48px] py-3 px-5 rounded-xl font-bold text-base inline-flex items-center justify-center transition-colors ${
                         tier.featured
                           ? "bg-[#DF4601] hover:bg-[#c33d01] text-white"
                           : "bg-[#182848] hover:bg-[#101c34] text-white"
                       }`}
                     >
-                      <span>
-                        Buy {tier.name} {tier.price}
-                      </span>
-                      <ArrowRight className="w-4 h-4 shrink-0" />
+                      Buy {tier.name} {tier.price}
                     </a>
                   </div>
                 ))}
@@ -476,19 +532,19 @@ export default function ProductsPage() {
             </div>
 
             {/* CARDS 3-5: ADDITIONAL OPERATING KITS */}
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-6 items-stretch">
+            <div
+              id="rental-and-turnover-kits"
+              className="scroll-mt-24 grid grid-cols-1 md:grid-cols-3 gap-6 items-stretch"
+            >
               {ADDITIONAL_KITS.map((kit) => (
                 <div
                   key={kit.id}
-                  className="bg-white rounded-3xl p-6 sm:p-8 shadow-lg border border-slate-200 flex flex-col justify-between gap-6"
+                  className="bg-white rounded-2xl p-6 sm:p-8 border border-slate-200 flex flex-col justify-between gap-6"
                 >
                   <div>
-                    <div className="flex flex-wrap items-center gap-2.5 mb-4">
-                      <span className="inline-flex items-center gap-1.5 bg-[#182848] text-white text-xs font-extrabold uppercase tracking-wider px-3 py-1 rounded-full">
-                        Operating Kit
-                      </span>
-                      <span className="inline-flex items-center gap-1.5 bg-slate-100 border border-slate-200 text-[#182848] text-xs font-bold px-3 py-1 rounded-full">
-                        <FileText className="w-3.5 h-3.5 text-[#DF4601]" />
+                    <div className="flex flex-wrap items-center gap-2.5 mb-3 text-sm font-semibold text-[#182848]">
+                      <span className="inline-flex items-center gap-1.5">
+                        <FileText className="w-4 h-4 text-[#DF4601]" />
                         {kit.pages}
                       </span>
                     </div>
@@ -501,7 +557,7 @@ export default function ProductsPage() {
                       {kit.priceLabel}
                     </p>
 
-                    <p className="text-sm sm:text-base text-slate-700 leading-relaxed font-medium">
+                    <p className="text-sm sm:text-base text-slate-700 leading-relaxed">
                       {kit.outcome}
                     </p>
                   </div>
@@ -512,10 +568,9 @@ export default function ProductsPage() {
                       target="_blank"
                       rel="noopener noreferrer"
                       aria-label={`Buy ${kit.title} — ${kit.tiers[0].price}`}
-                      className="w-full min-h-[48px] bg-[#182848] hover:bg-[#101c34] text-white py-3 px-4 rounded-xl font-extrabold text-base shadow-md inline-flex items-center justify-center gap-1.5 transition-colors"
+                      className="w-full min-h-[48px] bg-[#182848] hover:bg-[#101c34] text-white py-3 px-4 rounded-xl font-bold text-base inline-flex items-center justify-center transition-colors"
                     >
-                      <span>{kit.tiers[0].price}</span>
-                      <ArrowRight className="w-4 h-4 shrink-0" />
+                      {kit.tiers[0].price}
                     </a>
 
                     <a
@@ -523,10 +578,9 @@ export default function ProductsPage() {
                       target="_blank"
                       rel="noopener noreferrer"
                       aria-label={`Buy ${kit.title} — ${kit.tiers[1].price}`}
-                      className="w-full min-h-[48px] bg-[#DF4601] hover:bg-[#c33d01] text-white py-3 px-4 rounded-xl font-extrabold text-base shadow-md inline-flex items-center justify-center gap-1.5 transition-colors"
+                      className="w-full min-h-[48px] bg-[#DF4601] hover:bg-[#c33d01] text-white py-3 px-4 rounded-xl font-bold text-base inline-flex items-center justify-center transition-colors"
                     >
-                      <span>{kit.tiers[1].price}</span>
-                      <ArrowRight className="w-4 h-4 shrink-0" />
+                      {kit.tiers[1].price}
                     </a>
                   </div>
                 </div>
@@ -540,24 +594,24 @@ export default function ProductsPage() {
       <section
         id="how-to-guides"
         data-section="how-to-guides"
-        className="py-16 sm:py-24 bg-white border-t border-slate-200"
+        className="scroll-mt-24 py-16 sm:py-24 bg-white border-b border-slate-200"
       >
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center max-w-3xl mx-auto mb-12 sm:mb-16 space-y-4">
+          <div className="text-left max-w-3xl mb-12 space-y-3">
             <h2 className="text-3xl sm:text-4xl font-extrabold text-[#182848] tracking-tight leading-tight">
               One problem, one guide, one afternoon.
             </h2>
-            <p className="text-base sm:text-lg text-slate-600 font-medium leading-relaxed">
-              Each guide is five step by step how tos built from a setup already running in a real business. $7.99, one time.
+            <p className="text-base sm:text-lg text-slate-700 leading-relaxed">
+              Each guide is five step by step how tos built from a setup already
+              running in a real business. $7.99, one time.
             </p>
           </div>
 
           <div className="space-y-12">
             {GUIDE_CLUSTERS.map((cluster) => (
               <div key={cluster.id} className="space-y-5">
-                <h3 className="text-xl sm:text-2xl font-extrabold text-[#182848] tracking-tight pb-3 border-b-2 border-[#182848]/10 flex items-center gap-2.5">
-                  <span className="w-2.5 h-2.5 rounded-full bg-[#DF4601] shrink-0" />
-                  <span>{cluster.heading}</span>
+                <h3 className="text-xl sm:text-2xl font-extrabold text-[#182848] tracking-tight pb-3 border-b border-slate-200">
+                  {cluster.heading}
                 </h3>
 
                 <div
@@ -570,20 +624,20 @@ export default function ProductsPage() {
                   {cluster.guides.map((guide) => (
                     <div
                       key={guide.id}
-                      className="bg-slate-50 border border-slate-200 rounded-2xl p-6 flex flex-col justify-between gap-6 hover:border-[#DF4601]/60 hover:bg-white hover:shadow-md transition-all"
+                      className="bg-slate-50 border border-slate-200 rounded-2xl p-6 flex flex-col justify-between gap-6"
                     >
-                      <div className="space-y-2.5">
+                      <div className="space-y-2">
                         <h4 className="text-lg font-extrabold text-[#182848] leading-snug">
                           {guide.title}
                         </h4>
                         {guide.note && (
-                          <p className="text-sm text-slate-600 font-medium leading-relaxed">
+                          <p className="text-sm text-slate-600 leading-relaxed">
                             {guide.note}
                           </p>
                         )}
                       </div>
 
-                      <div className="flex items-center justify-between gap-4 pt-4 border-t border-slate-200/80">
+                      <div className="flex items-center justify-between gap-4 pt-4 border-t border-slate-200">
                         <span className="text-xl font-extrabold text-[#182848] tabular-nums">
                           $7.99
                         </span>
@@ -593,10 +647,9 @@ export default function ProductsPage() {
                           target="_blank"
                           rel="noopener noreferrer"
                           aria-label={`Buy ${guide.title} — $7.99`}
-                          className="min-h-[44px] bg-[#DF4601] hover:bg-[#c33d01] text-white py-2.5 px-5 rounded-xl font-extrabold text-sm shadow-sm inline-flex items-center justify-center gap-1.5 transition-colors shrink-0"
+                          className="min-h-[44px] bg-[#DF4601] hover:bg-[#c33d01] text-white py-2.5 px-6 rounded-xl font-bold text-sm inline-flex items-center justify-center transition-colors shrink-0"
                         >
-                          <span>Buy</span>
-                          <ArrowRight className="w-4 h-4 shrink-0" />
+                          Buy
                         </a>
                       </div>
                     </div>
@@ -612,26 +665,19 @@ export default function ProductsPage() {
       <section
         id="trust-block"
         data-section="trust-block"
-        className="py-16 sm:py-24 bg-slate-50 border-t border-slate-200"
+        className="py-16 sm:py-24 bg-slate-50 border-b border-slate-200"
       >
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="bg-white rounded-3xl p-8 sm:p-12 shadow-lg border border-slate-200 relative overflow-hidden">
-            <div className="absolute top-0 left-0 right-0 h-1.5 bg-[#182848]" />
-
-            <div className="flex flex-col sm:flex-row sm:items-start gap-5 sm:gap-6">
-              <div className="w-12 h-12 rounded-2xl bg-orange-50 border border-orange-200/70 text-[#DF4601] flex items-center justify-center shrink-0">
-                <Building2 className="w-6 h-6" />
-              </div>
-
-              <div className="space-y-4">
-                <h2 className="text-3xl sm:text-4xl font-extrabold text-[#182848] tracking-tight leading-tight">
-                  Written from real jobs, not a content farm.
-                </h2>
-                <p className="text-base sm:text-lg text-slate-700 leading-relaxed font-medium">
-                  DigiSuite 2027 is the digital arm of HCOB Property Services, a Baltimore cleaning and cleanout company that runs these same systems every day. If a setup is in a guide, it is because it is running in the business right now.
-                </p>
-              </div>
-            </div>
+          <div className="bg-white rounded-2xl p-8 sm:p-10 border border-slate-200 border-t-4 border-t-[#182848] space-y-4">
+            <h2 className="text-3xl sm:text-4xl font-extrabold text-[#182848] tracking-tight leading-tight">
+              Written from real jobs, not a content farm.
+            </h2>
+            <p className="text-base sm:text-lg text-slate-700 leading-relaxed">
+              DigiSuite 2027 is the digital arm of HCOB Property Services, a
+              Baltimore cleaning and cleanout company that runs these same
+              systems every day. If a setup is in a guide, it is because it is
+              running in the business right now.
+            </p>
           </div>
         </div>
       </section>
@@ -640,55 +686,37 @@ export default function ProductsPage() {
       <section
         id="products-faq"
         data-section="products-faq"
-        className="py-16 sm:py-24 bg-white border-t border-slate-200"
+        className="py-16 sm:py-24 bg-white border-b border-slate-200"
       >
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center max-w-3xl mx-auto mb-12 sm:mb-14 space-y-4">
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-slate-100 text-[#182848] text-xs font-bold uppercase tracking-wider border border-slate-200">
-              <HelpCircle className="w-3.5 h-3.5 text-[#DF4601]" />
-              <span>FAQ</span>
-            </div>
+          <div className="text-left mb-10 space-y-2">
             <h2 className="text-3xl sm:text-4xl font-extrabold text-[#182848] tracking-tight leading-tight">
               Frequently Asked Questions
             </h2>
           </div>
 
-          <div className="space-y-4">
+          <div className="space-y-3">
             {PRODUCTS_FAQS.map((faq, idx) => {
               const isOpen = openFaqIndex === idx;
               return (
                 <div
                   key={faq.id}
-                  className="bg-slate-50 border border-slate-200 rounded-2xl shadow-xs transition-all duration-200 overflow-hidden hover:border-slate-300"
+                  className="bg-slate-50 border border-slate-200 rounded-2xl overflow-hidden"
                 >
                   <button
                     type="button"
                     onClick={() => toggleFaq(idx)}
                     aria-expanded={isOpen}
                     aria-controls={`faq-panel-${faq.id}`}
-                    className="w-full text-left px-6 py-5 sm:px-7 sm:py-6 flex items-center justify-between gap-4 font-bold text-base sm:text-lg text-[#182848] group cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#DF4601]"
+                    className="w-full min-h-[52px] text-left px-6 py-4 sm:py-5 flex items-center justify-between gap-4 font-bold text-base sm:text-lg text-[#182848] cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#DF4601]"
                   >
-                    <span className="flex items-center gap-3">
-                      <span className="text-xs font-mono font-extrabold text-[#DF4601] bg-orange-50 border border-orange-200 px-2.5 py-1 rounded-md shrink-0">
-                        {String(idx + 1).padStart(2, "0")}
-                      </span>
-                      <span className="group-hover:text-[#DF4601] transition-colors">
-                        {faq.question}
-                      </span>
-                    </span>
-                    <div
-                      className={`p-2 rounded-full transition-colors shrink-0 ${
-                        isOpen
-                          ? "bg-orange-100 text-[#DF4601]"
-                          : "bg-white border border-slate-200 text-slate-500 group-hover:bg-orange-50 group-hover:text-[#DF4601]"
-                      }`}
+                    <span>{faq.question}</span>
+                    <span
+                      aria-hidden="true"
+                      className="text-2xl font-bold text-[#DF4601] leading-none shrink-0 w-6 text-center"
                     >
-                      <ChevronDown
-                        className={`w-4 h-4 transition-transform duration-300 ease-out ${
-                          isOpen ? "rotate-180" : "rotate-0"
-                        }`}
-                      />
-                    </div>
+                      {isOpen ? "−" : "+"}
+                    </span>
                   </button>
 
                   <AnimatePresence initial={false}>
@@ -704,7 +732,7 @@ export default function ProductsPage() {
                           ease: [0.04, 0.62, 0.23, 0.98],
                         }}
                       >
-                        <div className="px-6 pb-6 sm:px-7 sm:pb-7 text-sm sm:text-base text-slate-700 leading-relaxed font-medium border-t border-slate-200/80 bg-white pt-4">
+                        <div className="px-6 pb-5 pt-4 text-sm sm:text-base text-slate-700 leading-relaxed border-t border-slate-200 bg-white">
                           {faq.answer}
                         </div>
                       </motion.div>
@@ -721,42 +749,43 @@ export default function ProductsPage() {
       <section
         id="stack-cross-sell"
         data-section="stack-cross-sell"
-        className="relative py-16 sm:py-24 bg-[#182848] text-white border-t border-slate-800 overflow-hidden"
+        className="py-16 sm:py-24 bg-[#182848] text-white"
       >
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_bottom_left,rgba(223,70,1,0.18),transparent_55%)] pointer-events-none" />
-
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center space-y-6">
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white tracking-tight leading-tight">
+        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-left space-y-6">
+          <h2 className="text-3xl sm:text-4xl font-extrabold text-white tracking-tight leading-tight">
             Rather have it built for you?
           </h2>
 
-          <p className="text-base sm:text-lg text-slate-200 leading-relaxed font-medium max-w-3xl mx-auto">
-            The Stack is DigiSuite&apos;s done for you setup: $748 total, $374 to start and $374 at launch, and you own everything we build. Stack Care keeps it running for $300 a month. Call (865) 445-4065, Monday to Saturday, 8am to 7pm Eastern.
+          <p className="text-base sm:text-lg text-slate-200 leading-relaxed max-w-3xl">
+            The Stack is DigiSuite&apos;s done for you setup: $748 total, $374
+            to start and $374 at launch, and you own everything we build. Stack
+            Care keeps it running for $300 a month. Call (865) 445-4065, Monday
+            to Saturday, 8am to 7pm Eastern.
           </p>
 
-          <div className="pt-2 flex flex-col sm:flex-row items-center justify-center gap-4">
+          <div className="pt-2 flex flex-col sm:flex-row items-stretch sm:items-center gap-4">
             <Link
               to="/black-friday-stack"
-              className="w-full sm:w-auto min-h-[48px] bg-[#DF4601] hover:bg-[#c33d01] text-white py-3.5 px-8 rounded-xl font-extrabold text-base sm:text-lg shadow-lg inline-flex items-center justify-center gap-2.5 transition-colors"
+              className="w-full sm:w-auto min-h-[48px] bg-[#DF4601] hover:bg-[#c33d01] text-white py-3 px-8 rounded-xl font-bold text-base inline-flex items-center justify-center transition-colors"
             >
-              <span>See the Stack</span>
-              <ArrowRight className="w-5 h-5 shrink-0" />
+              See the Stack
             </Link>
 
             <a
               href={phoneHref}
-              className="w-full sm:w-auto min-h-[48px] bg-white/10 hover:bg-white/20 border border-white/25 text-white py-3.5 px-7 rounded-xl font-bold text-base inline-flex items-center justify-center gap-2 transition-colors"
+              className="w-full sm:w-auto min-h-[48px] bg-white/10 hover:bg-white/20 border border-white/30 text-white py-3 px-7 rounded-xl font-bold text-base inline-flex items-center justify-center gap-2 transition-colors"
             >
               <Phone className="w-5 h-5 text-[#DF4601] shrink-0" />
               <span>(865) 445-4065</span>
             </a>
           </div>
 
-          <div className="pt-6 border-t border-white/15 space-y-2 max-w-2xl mx-auto">
-            <p className="text-base sm:text-lg font-semibold text-white">
-              Every product above is the same system, in your hands, at your pace.
+          <div className="pt-6 border-t border-white/15 space-y-2 max-w-2xl">
+            <p className="text-base font-semibold text-white">
+              Every product above is the same system, in your hands, at your
+              pace.
             </p>
-            <p className="text-sm sm:text-base font-medium text-slate-300">
+            <p className="text-sm text-slate-300">
               Prompt pack founding price ends Monday, January 4, 2027.
             </p>
           </div>

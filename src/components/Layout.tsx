@@ -57,19 +57,26 @@ export default function Layout() {
   }, [location.pathname]);
 
   const phone = "(865) 445-4065";
-  const phoneHref = "tel:8654454065";
+  const isProductsPage = location.pathname === "/products";
+  const phoneHref = isProductsPage ? "tel:+18654454065" : "tel:8654454065";
 
   return (
     <div className="relative isolate min-h-svh flex flex-col bg-background text-foreground font-sans">
       {/* Top Banner / Announcement */}
       <div className="bg-[#182848] text-white text-xs sm:text-sm py-2 px-4 text-center font-medium flex flex-col sm:flex-row items-center justify-center gap-1.5 sm:gap-2">
-        <span className="bg-[#DF4601] text-white px-2 py-0.5 rounded text-xs uppercase tracking-wider font-bold whitespace-nowrap shrink-0">
-          2027 Tech Stack
-        </span>
+        {!isProductsPage && (
+          <span className="bg-[#DF4601] text-white px-2 py-0.5 rounded text-xs uppercase tracking-wider font-bold whitespace-nowrap shrink-0">
+            2027 Tech Stack
+          </span>
+        )}
         <span className="text-center">Based in Baltimore, MD — Serving Small Businesses Nationwide</span>
         <a
           href={phoneHref}
-          className="hidden md:inline-flex items-center gap-1 text-[#DF4601] hover:underline font-semibold ml-2 whitespace-nowrap"
+          className={
+            isProductsPage
+              ? "inline-flex items-center justify-center gap-1.5 text-white hover:text-[#DF4601] underline underline-offset-2 font-semibold sm:ml-2 whitespace-nowrap min-h-[44px] sm:min-h-0 px-2"
+              : "hidden md:inline-flex items-center gap-1 text-[#DF4601] hover:underline font-semibold ml-2 whitespace-nowrap"
+          }
         >
           <Phone className="w-3.5 h-3.5" /> {phone}
         </a>
@@ -85,7 +92,11 @@ export default function Layout() {
             {/* Logo */}
             <Link to="/" className="flex items-center gap-3 group">
               <div className="w-10 h-10 rounded-xl bg-[#182848] flex items-center justify-center text-white shadow-md group-hover:bg-[#DF4601] transition-colors">
-                <Sparkles className="w-5 h-5 text-[#DF4601] group-hover:text-white transition-colors" />
+                {isProductsPage ? (
+                  <span className="text-sm font-extrabold tracking-tight text-white">DS</span>
+                ) : (
+                  <Sparkles className="w-5 h-5 text-[#DF4601] group-hover:text-white transition-colors" />
+                )}
               </div>
               <div>
                 <span className="text-xl font-bold tracking-tight text-[#182848] block leading-none">
@@ -233,14 +244,22 @@ export default function Layout() {
               <a
                 href={phoneHref}
                 aria-label="Call DigiSuite 2027"
-                className="p-2 rounded-lg bg-orange-50 text-[#DF4601] border border-orange-200"
+                className={
+                  isProductsPage
+                    ? "min-w-[44px] min-h-[44px] p-2.5 rounded-lg bg-orange-50 text-[#DF4601] border border-orange-200 inline-flex items-center justify-center"
+                    : "p-2 rounded-lg bg-orange-50 text-[#DF4601] border border-orange-200"
+                }
               >
                 <Phone className="w-5 h-5" />
               </a>
 
               <button
                 onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-                className="p-2 rounded-lg text-slate-700 hover:bg-slate-100"
+                className={
+                  isProductsPage
+                    ? "min-w-[44px] min-h-[44px] p-2.5 rounded-lg text-slate-700 hover:bg-slate-100 inline-flex items-center justify-center"
+                    : "p-2 rounded-lg text-slate-700 hover:bg-slate-100"
+                }
                 aria-label="Toggle Navigation Menu"
               >
                 {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
@@ -254,14 +273,14 @@ export default function Layout() {
           <div className="lg:hidden border-t border-slate-200 bg-white px-4 pt-4 pb-6 space-y-4 max-h-[85vh] overflow-y-auto shadow-2xl">
             <div className="p-3 bg-slate-50 rounded-xl border border-slate-200 flex items-center justify-between">
               <span className="text-xs font-bold text-slate-500 uppercase">Call Direct:</span>
-              <a href={phoneHref} className="text-sm font-bold text-[#DF4601] flex items-center gap-1">
+              <a href={phoneHref} className="text-sm font-bold text-[#DF4601] flex items-center gap-1 min-h-[44px]">
                 <Phone className="w-4 h-4" /> {phone}
               </a>
             </div>
 
             <Link
               to="/contact"
-              className="w-full btn-primary bg-[#DF4601] hover:bg-[#c33d01] text-white py-3 rounded-xl font-bold text-center flex items-center justify-center gap-2 shadow-md"
+              className="w-full min-h-[44px] btn-primary bg-[#DF4601] hover:bg-[#c33d01] text-white py-3 rounded-xl font-bold text-center flex items-center justify-center gap-2 shadow-md"
             >
               Message Us to Start
               <ArrowRight className="w-4 h-4" />
@@ -342,7 +361,11 @@ export default function Layout() {
             <div className="lg:col-span-2 space-y-4">
               <div className="flex items-center gap-3">
                 <div className="w-10 h-10 rounded-xl bg-[#DF4601] flex items-center justify-center text-white shadow-md">
-                  <Sparkles className="w-5 h-5 text-white" />
+                  {isProductsPage ? (
+                    <span className="text-sm font-extrabold tracking-tight text-white">DS</span>
+                  ) : (
+                    <Sparkles className="w-5 h-5 text-white" />
+                  )}
                 </div>
                 <span className="text-2xl font-bold text-white tracking-tight">
                   DigiSuite <span className="text-[#DF4601]">2027</span>
