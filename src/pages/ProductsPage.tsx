@@ -301,7 +301,7 @@ const GUIDE_CLUSTERS: GuideCluster[] = [
 const PRODUCTS_FAQS: ProductFaqItem[] = [
   {
     id: "delivery-after-payment",
-    question: "How do I get my product after I pay?",
+    question: "How do I receive my purchase?",
     answer:
       "Every product is a PDF delivered through Square after checkout. Keep your Square receipt. If your file does not come through, call (865) 445-4065, Monday to Saturday, 8am to 7pm Eastern, and we will make sure you get it.",
   },
