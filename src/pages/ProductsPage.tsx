@@ -583,8 +583,7 @@ export default function ProductsPage() {
               The $7.99 How To Guides
             </h2>
             <p className="text-base sm:text-lg text-slate-700 leading-relaxed">
-              Each guide is five step by step how tos built from a setup already
-              running in a real business. $7.99, one time.
+              One thing you need to figure out today.
             </p>
           </div>
 
