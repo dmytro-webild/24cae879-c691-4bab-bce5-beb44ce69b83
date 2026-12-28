@@ -1,6 +1,12 @@
+import { useState } from "react";
+import { Link } from "react-router-dom";
+import { AnimatePresence, motion } from "motion/react";
 import {
   ArrowRight,
+  Building2,
+  ChevronDown,
   FileText,
+  HelpCircle,
   Lock,
   Phone,
   Sparkles,
@@ -41,6 +47,12 @@ interface GuideCluster {
   id: string;
   heading: string;
   guides: GuideCardItem[];
+}
+
+interface ProductFaqItem {
+  id: string;
+  question: string;
+  answer: string;
 }
 
 const CLEANING_KIT_TIERS: CleaningKitTier[] = [
@@ -188,11 +200,47 @@ const GUIDE_CLUSTERS: GuideCluster[] = [
   },
 ];
 
+const PRODUCTS_FAQS: ProductFaqItem[] = [
+  {
+    id: "delivery-after-payment",
+    question: "How do I get my product after I pay?",
+    answer:
+      "Every product is a PDF delivered through Square after checkout. Keep your Square receipt. If your file does not come through, call (865) 445-4065, Monday to Saturday, 8am to 7pm Eastern, and we will make sure you get it.",
+  },
+  {
+    id: "product-format",
+    question: "What format are the products?",
+    answer:
+      "PDF. Read them on your phone, tablet, or computer, and print what you need on the job.",
+  },
+  {
+    id: "subscription",
+    question: "Is this a subscription?",
+    answer:
+      "No. Kits and guides are one time payments. (Stack Care is a monthly service, sold separately.)",
+  },
+  {
+    id: "crew-use",
+    question: "Can my crew use these?",
+    answer: "Yes. The kits are written to be handed to a crew and followed.",
+  },
+  {
+    id: "done-for-me",
+    question: "What if I want it done for me instead?",
+    answer: "That is the Stack, below.",
+  },
+];
+
 export default function ProductsPage() {
+  const [openFaqIndex, setOpenFaqIndex] = useState<number | null>(0);
   const phoneHref = "tel:8654454065";
   const promptPackUrl = "https://square.link/u/FMBSxhEk";
   const cleanoutCoreUrl = "https://square.link/u/Mc0igO40";
   const cleanoutProUrl = "https://square.link/u/o9KAsGi3";
+
+  const toggleFaq = (index: number) => {
+    setOpenFaqIndex((prev) => (prev === index ? null : index));
+  };
 
   return (
     <div className="bg-white text-slate-900 font-sans">
@@ -560,14 +608,157 @@ export default function ProductsPage() {
         </div>
       </section>
 
-      {/* QUESTIONS SECTION NEAR BOTTOM */}
-      <section className="py-12 bg-[#182848] text-white border-t border-slate-800">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-3">
-          <div className="inline-flex items-center gap-2 text-slate-200 text-base sm:text-lg font-semibold">
-            <Phone className="w-5 h-5 text-[#DF4601]" />
-            <a href={phoneHref} className="hover:text-[#DF4601] transition-colors">
-              Questions? Call (865) 445-4065, Monday to Saturday, 8am to 7pm Eastern.
+      {/* TRUST BLOCK SECTION */}
+      <section
+        id="trust-block"
+        data-section="trust-block"
+        className="py-16 sm:py-24 bg-slate-50 border-t border-slate-200"
+      >
+        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="bg-white rounded-3xl p-8 sm:p-12 shadow-lg border border-slate-200 relative overflow-hidden">
+            <div className="absolute top-0 left-0 right-0 h-1.5 bg-[#182848]" />
+
+            <div className="flex flex-col sm:flex-row sm:items-start gap-5 sm:gap-6">
+              <div className="w-12 h-12 rounded-2xl bg-orange-50 border border-orange-200/70 text-[#DF4601] flex items-center justify-center shrink-0">
+                <Building2 className="w-6 h-6" />
+              </div>
+
+              <div className="space-y-4">
+                <h2 className="text-3xl sm:text-4xl font-extrabold text-[#182848] tracking-tight leading-tight">
+                  Written from real jobs, not a content farm.
+                </h2>
+                <p className="text-base sm:text-lg text-slate-700 leading-relaxed font-medium">
+                  DigiSuite 2027 is the digital arm of HCOB Property Services, a Baltimore cleaning and cleanout company that runs these same systems every day. If a setup is in a guide, it is because it is running in the business right now.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* FAQ SECTION */}
+      <section
+        id="products-faq"
+        data-section="products-faq"
+        className="py-16 sm:py-24 bg-white border-t border-slate-200"
+      >
+        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center max-w-3xl mx-auto mb-12 sm:mb-14 space-y-4">
+            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-slate-100 text-[#182848] text-xs font-bold uppercase tracking-wider border border-slate-200">
+              <HelpCircle className="w-3.5 h-3.5 text-[#DF4601]" />
+              <span>FAQ</span>
+            </div>
+            <h2 className="text-3xl sm:text-4xl font-extrabold text-[#182848] tracking-tight leading-tight">
+              Frequently Asked Questions
+            </h2>
+          </div>
+
+          <div className="space-y-4">
+            {PRODUCTS_FAQS.map((faq, idx) => {
+              const isOpen = openFaqIndex === idx;
+              return (
+                <div
+                  key={faq.id}
+                  className="bg-slate-50 border border-slate-200 rounded-2xl shadow-xs transition-all duration-200 overflow-hidden hover:border-slate-300"
+                >
+                  <button
+                    type="button"
+                    onClick={() => toggleFaq(idx)}
+                    aria-expanded={isOpen}
+                    aria-controls={`faq-panel-${faq.id}`}
+                    className="w-full text-left px-6 py-5 sm:px-7 sm:py-6 flex items-center justify-between gap-4 font-bold text-base sm:text-lg text-[#182848] group cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#DF4601]"
+                  >
+                    <span className="flex items-center gap-3">
+                      <span className="text-xs font-mono font-extrabold text-[#DF4601] bg-orange-50 border border-orange-200 px-2.5 py-1 rounded-md shrink-0">
+                        {String(idx + 1).padStart(2, "0")}
+                      </span>
+                      <span className="group-hover:text-[#DF4601] transition-colors">
+                        {faq.question}
+                      </span>
+                    </span>
+                    <div
+                      className={`p-2 rounded-full transition-colors shrink-0 ${
+                        isOpen
+                          ? "bg-orange-100 text-[#DF4601]"
+                          : "bg-white border border-slate-200 text-slate-500 group-hover:bg-orange-50 group-hover:text-[#DF4601]"
+                      }`}
+                    >
+                      <ChevronDown
+                        className={`w-4 h-4 transition-transform duration-300 ease-out ${
+                          isOpen ? "rotate-180" : "rotate-0"
+                        }`}
+                      />
+                    </div>
+                  </button>
+
+                  <AnimatePresence initial={false}>
+                    {isOpen && (
+                      <motion.div
+                        key="content"
+                        id={`faq-panel-${faq.id}`}
+                        initial={{ opacity: 0, height: 0 }}
+                        animate={{ opacity: 1, height: "auto" }}
+                        exit={{ opacity: 0, height: 0 }}
+                        transition={{
+                          duration: 0.25,
+                          ease: [0.04, 0.62, 0.23, 0.98],
+                        }}
+                      >
+                        <div className="px-6 pb-6 sm:px-7 sm:pb-7 text-sm sm:text-base text-slate-700 leading-relaxed font-medium border-t border-slate-200/80 bg-white pt-4">
+                          {faq.answer}
+                        </div>
+                      </motion.div>
+                    )}
+                  </AnimatePresence>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
+      {/* STACK CROSS-SELL + FINAL CTA SECTION */}
+      <section
+        id="stack-cross-sell"
+        data-section="stack-cross-sell"
+        className="relative py-16 sm:py-24 bg-[#182848] text-white border-t border-slate-800 overflow-hidden"
+      >
+        <div className="absolute inset-0 bg-[radial-gradient(circle_at_bottom_left,rgba(223,70,1,0.18),transparent_55%)] pointer-events-none" />
+
+        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center space-y-6">
+          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white tracking-tight leading-tight">
+            Rather have it built for you?
+          </h2>
+
+          <p className="text-base sm:text-lg text-slate-200 leading-relaxed font-medium max-w-3xl mx-auto">
+            The Stack is DigiSuite&apos;s done for you setup: $748 total, $374 to start and $374 at launch, and you own everything we build. Stack Care keeps it running for $300 a month. Call (865) 445-4065, Monday to Saturday, 8am to 7pm Eastern.
+          </p>
+
+          <div className="pt-2 flex flex-col sm:flex-row items-center justify-center gap-4">
+            <Link
+              to="/black-friday-stack"
+              className="w-full sm:w-auto min-h-[48px] bg-[#DF4601] hover:bg-[#c33d01] text-white py-3.5 px-8 rounded-xl font-extrabold text-base sm:text-lg shadow-lg inline-flex items-center justify-center gap-2.5 transition-colors"
+            >
+              <span>See the Stack</span>
+              <ArrowRight className="w-5 h-5 shrink-0" />
+            </Link>
+
+            <a
+              href={phoneHref}
+              className="w-full sm:w-auto min-h-[48px] bg-white/10 hover:bg-white/20 border border-white/25 text-white py-3.5 px-7 rounded-xl font-bold text-base inline-flex items-center justify-center gap-2 transition-colors"
+            >
+              <Phone className="w-5 h-5 text-[#DF4601] shrink-0" />
+              <span>(865) 445-4065</span>
             </a>
+          </div>
+
+          <div className="pt-6 border-t border-white/15 space-y-2 max-w-2xl mx-auto">
+            <p className="text-base sm:text-lg font-semibold text-white">
+              Every product above is the same system, in your hands, at your pace.
+            </p>
+            <p className="text-sm sm:text-base font-medium text-slate-300">
+              Prompt pack founding price ends Monday, January 4, 2027.
+            </p>
           </div>
         </div>
       </section>
