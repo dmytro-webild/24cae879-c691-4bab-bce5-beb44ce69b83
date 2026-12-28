@@ -731,7 +731,7 @@ export default function ProductsPage() {
       >
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-left space-y-6">
           <h2 className="text-3xl sm:text-4xl font-extrabold text-white tracking-tight leading-tight">
-            Rather have it built for you?
+            Want us to handle the setup?
           </h2>
 
           <p className="text-base sm:text-lg text-slate-200 leading-relaxed max-w-3xl">
