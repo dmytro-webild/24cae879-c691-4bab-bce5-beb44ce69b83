@@ -324,7 +324,7 @@ const PRODUCTS_FAQS: ProductFaqItem[] = [
   },
   {
     id: "done-for-me",
-    question: "What if I want it done for me instead?",
+    question: "Do I need to buy every kit?",
     answer: "That is the Stack, below.",
   },
 ];
