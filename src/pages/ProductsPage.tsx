@@ -654,10 +654,7 @@ export default function ProductsPage() {
               Written from real jobs.
             </h2>
             <p className="text-base sm:text-lg text-slate-700 leading-relaxed">
-              DigiSuite 2027 is the digital arm of HCOB Property Services, a
-              Baltimore cleaning and cleanout company that runs these same
-              systems every day. If a setup is in a guide, it is because it is
-              running in the business right now.
+              There is a real service business behind DigiSuite. DigiSuite 2027 is the digital side of HCOB Property Services in Baltimore. Everything in these kits is how we run our own jobs today.
             </p>
           </div>
         </div>
