@@ -315,7 +315,7 @@ const PRODUCTS_FAQS: ProductFaqItem[] = [
     id: "subscription",
     question: "Is there a monthly charge?",
     answer:
-      "No. Kits and guides are one time payments. (Stack Care is a monthly service, sold separately.)",
+      "No for the pack, kits, and guides. Stack Care is a separate monthly service.",
   },
   {
     id: "crew-use",
