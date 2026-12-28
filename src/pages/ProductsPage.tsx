@@ -309,7 +309,7 @@ const PRODUCTS_FAQS: ProductFaqItem[] = [
     id: "product-format",
     question: "Am I buying a physical book?",
     answer:
-      "PDF. Read them on your phone, tablet, or computer, and print what you need on the job.",
+      "No. These are digital PDFs. Read them on your phone, tablet, or computer, and print the pages you need.",
   },
   {
     id: "subscription",
