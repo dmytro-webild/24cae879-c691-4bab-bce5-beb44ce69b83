@@ -473,7 +473,7 @@ export default function Layout() {
                 <li><Link to="/for-realtors" className="hover:text-white transition-colors">For Realtors</Link></li>
               </ul>
               <div className="mt-6 p-4 rounded-xl bg-slate-900/90 border border-slate-800">
-                <p className="text-xs text-slate-300 font-medium mb-1">Need immediate assistance?</p>
+                <p className="text-xs text-slate-300 font-medium mb-1"></p>
                 <a href={phoneHref} className="text-base font-bold text-[#DF4601] flex items-center gap-1.5 hover:underline">
                   <Phone className="w-4 h-4" /> {phone}
                 </a>
