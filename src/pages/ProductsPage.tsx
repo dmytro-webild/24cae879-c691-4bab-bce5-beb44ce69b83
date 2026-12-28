@@ -651,7 +651,7 @@ export default function ProductsPage() {
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="bg-white rounded-2xl p-8 sm:p-10 border border-slate-200 border-t-4 border-t-[#182848] space-y-4">
             <h2 className="text-3xl sm:text-4xl font-extrabold text-[#182848] tracking-tight leading-tight">
-              Written from real jobs, not a content farm.
+              Written from real jobs.
             </h2>
             <p className="text-base sm:text-lg text-slate-700 leading-relaxed">
               DigiSuite 2027 is the digital arm of HCOB Property Services, a
