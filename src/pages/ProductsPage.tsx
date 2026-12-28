@@ -734,10 +734,7 @@ export default function ProductsPage() {
           </h2>
 
           <p className="text-base sm:text-lg text-slate-200 leading-relaxed max-w-3xl">
-            The Stack is DigiSuite&apos;s done for you setup: $748 total, $374
-            to start and $374 at launch, and you own everything we build. Stack
-            Care keeps it running for $300 a month. Call (865) 445-4065, Monday
-            to Saturday, 8am to 7pm Eastern.
+            The DigiSuite Stack $748 total, $374 to get started, $374 at launch. You own what we build for your business. Stack Care $300 per month, ongoing care for your business technology setup. Call (865) 445-4065, Monday through Saturday, 8 AM to 7 PM Eastern.
           </p>
 
           <div className="pt-2 flex flex-col sm:flex-row items-stretch sm:items-center gap-4">
