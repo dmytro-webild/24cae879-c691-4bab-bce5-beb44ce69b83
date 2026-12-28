@@ -375,7 +375,7 @@ export default function Layout() {
                 Suited for business in 2027.
               </p>
               <p className="text-slate-300 text-sm leading-relaxed max-w-md">
-                We empower small businesses nationwide with modern 2027 tech stacks, high-converting digital marketing, and automated customer acquisition systems.
+                Kits, guides and done-for-you setups from a Baltimore cleaning and cleanout company.
               </p>
               
               {/* Location, Phone, Hours */}
