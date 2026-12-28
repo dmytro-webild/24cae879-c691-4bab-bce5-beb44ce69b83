@@ -580,7 +580,7 @@ export default function ProductsPage() {
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-left max-w-3xl mb-12 space-y-3">
             <h2 className="text-3xl sm:text-4xl font-extrabold text-[#182848] tracking-tight leading-tight">
-              One problem, one guide, one afternoon.
+              The $7.99 How To Guides
             </h2>
             <p className="text-base sm:text-lg text-slate-700 leading-relaxed">
               Each guide is five step by step how tos built from a setup already
