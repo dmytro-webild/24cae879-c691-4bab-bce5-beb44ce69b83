@@ -223,7 +223,7 @@ const OPERATING_KITS: OperatingKit[] = [
 const GUIDE_CLUSTERS: GuideCluster[] = [
   {
     id: "get-found",
-    heading: "Get found",
+    heading: "Getting Your Business Found",
     guides: [
       {
         id: "google-business-profile-that-actually-gets-calls",
@@ -239,7 +239,7 @@ const GUIDE_CLUSTERS: GuideCluster[] = [
   },
   {
     id: "never-miss-the-customer",
-    heading: "Never miss the customer",
+    heading: "Handling Customer Inquiries",
     guides: [
       {
         id: "never-miss-a-customer-again",
@@ -260,11 +260,11 @@ const GUIDE_CLUSTERS: GuideCluster[] = [
   },
   {
     id: "run-the-job-better",
-    heading: "Run the job better",
+    heading: "Marketing and Field Operations",
     guides: [
       {
         id: "autopilot-posting-setup",
-        title: "Autopilot Posting Setup",
+        title: "Set Up Your Business Posting Schedule",
         url: "https://square.link/u/bamKAGt1",
       },
       {
@@ -282,7 +282,7 @@ const GUIDE_CLUSTERS: GuideCluster[] = [
   },
   {
     id: "protect-yourself",
-    heading: "Protect yourself",
+    heading: "Protecting Your Business",
     guides: [
       {
         id: "scam-proof-your-phone-and-accounts",
