@@ -37,6 +37,7 @@ interface GuideCardItem {
   id: string;
   title: string;
   url: string;
+  outcome?: string;
   note?: string;
 }
 
@@ -163,7 +164,14 @@ const OPERATING_KITS: OperatingKit[] = [
     name: "Property Manager Turnover Kit",
     pages: "31 pages",
     who: "For owners who turn rental units for property managers.",
-    inside: [],
+    insideLayout: "list",
+    inside: [
+      {
+        id: "pm-turnover-inside-pro",
+        lead: "Pro adds The Portfolio Pack (31 pages)",
+        text: "the multi account portfolio log, the portfolio pricing band worksheet, the quarterly business review pack, the 14 day new account onboarding sprint, the deposit dispute support file, an extended message pack, and the annual rate review worksheet.",
+      },
+    ],
     options: [
       {
         id: "pm-turnover-37",
@@ -183,7 +191,14 @@ const OPERATING_KITS: OperatingKit[] = [
     name: "STR Turnover Kit",
     pages: "26 pages",
     who: "For owners who turn short term rentals to the same standard every guest stay.",
-    inside: [],
+    insideLayout: "list",
+    inside: [
+      {
+        id: "str-turnover-inside-pro",
+        lead: "Pro adds The Portfolio Host Pack (26 pages)",
+        text: "the multi host portfolio sheet, the adder pricing schedule, the host onboarding first 30 days pack, the guest damage claim pack, the cleaner training path, the seasonal readiness audit, and an extended host message pack.",
+      },
+    ],
     options: [
       {
         id: "str-turnover-47",
@@ -203,7 +218,14 @@ const OPERATING_KITS: OperatingKit[] = [
     name: "Stage the Empty",
     pages: "47 pages",
     who: "For owners who stage empty units so they rent and sell faster.",
-    inside: [],
+    insideLayout: "list",
+    inside: [
+      {
+        id: "stage-empty-inside-pro",
+        lead: "Pro adds The Staging Service Pack (31 pages)",
+        text: "service pricing worksheets, the realtor pitch pack, the client delivery routine, the revision policy pack, the batch workflow log, and the portfolio builder.",
+      },
+    ],
     options: [
       {
         id: "stage-empty-37",
@@ -259,6 +281,8 @@ const GUIDE_CLUSTERS: GuideCluster[] = [
         id: "your-booking-page-and-price-list",
         title: "Your Booking Page and Price List",
         url: "https://square.link/u/oVRk8kw0",
+        outcome:
+          "Give customers a place to understand your services and take the next step without having to ask you every basic question.",
       },
     ],
   },
@@ -276,12 +300,16 @@ const GUIDE_CLUSTERS: GuideCluster[] = [
         id: "quote-from-photos",
         title: "Quote From Photos",
         url: "https://square.link/u/9bP6Lt0I",
+        outcome:
+          "When a customer sends pictures of a job, you need to work out what you can reasonably assess before giving them a price.",
         note: "Pairs well with the Cleanout Operator Kit.",
       },
       {
         id: "before-and-after-photos-that-sell-the-job",
         title: "Before and After Photos That Sell the Job",
         url: "https://square.link/u/avytc9i0",
+        outcome:
+          "You already did the hard work. Take photos that help the next customer understand what your business does.",
       },
     ],
   },
@@ -293,11 +321,15 @@ const GUIDE_CLUSTERS: GuideCluster[] = [
         id: "scam-proof-your-phone-and-accounts",
         title: "Scam Proof Your Phone and Accounts",
         url: "https://square.link/u/bAxGDd42",
+        outcome:
+          "Your business phone and online accounts deserve attention, especially when unfamiliar messages and suspicious links come through.",
       },
       {
         id: "understand-any-official-letter-with-ai",
         title: "Understand Any Official Letter With AI",
         url: "https://square.link/u/mKlLNfsw",
+        outcome:
+          "For those times when a notice lands in your hands and the wording leaves you wondering what it actually means. Use AI to help understand it, then verify important details with the appropriate source.",
       },
     ],
   },
@@ -621,6 +653,11 @@ export default function ProductsPage() {
                         <h4 className="text-lg font-extrabold text-[#182848] leading-snug">
                           {guide.title}
                         </h4>
+                        {guide.outcome && (
+                          <p className="text-sm text-slate-600 leading-relaxed">
+                            {guide.outcome}
+                          </p>
+                        )}
                         {guide.note && (
                           <p className="text-sm text-slate-600 leading-relaxed">
                             {guide.note}
