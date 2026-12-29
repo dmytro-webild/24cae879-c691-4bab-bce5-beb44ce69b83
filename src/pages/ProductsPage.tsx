@@ -30,6 +30,7 @@ interface OperatingKit {
   who: string;
   inside: KitInsideItem[];
   insideLayout?: "grid" | "list";
+  tierNote?: string;
   options: KitBuyOption[];
 }
 
@@ -103,6 +104,8 @@ const OPERATING_KITS: OperatingKit[] = [
       { id: "cleanout-paperwork", text: "Paperwork" },
       { id: "cleanout-ai", text: "AI prompts" },
     ],
+    tierNote:
+      "Core is the full operating guide — pricing, photo assessment, the sort system, core scripts, crew SOPs, safety, disposal, paperwork, and getting work. Pro adds the pricing calculator spreadsheet, the full script library (family, official, and follow-up scripts), and the 12 prompt AI mini pack.",
     options: [
       {
         id: "cleanout-core",
@@ -132,12 +135,12 @@ const OPERATING_KITS: OperatingKit[] = [
       {
         id: "cleaning-inside-core",
         lead: "Core $47",
-        text: "Procedures, pricing, quotes, crew standards, paperwork",
+        text: "Cleaning procedures, pricing, quotes, crew standards, quality, paperwork, and recurring customers.",
       },
       {
         id: "cleaning-inside-pro",
         lead: "Pro $97",
-        text: "Everything in Core plus a calculator sheet, hiring and training materials, short stay turnover procedures and AI prompts",
+        text: "Everything in Core, plus the pricing calculator spreadsheet, hiring and training, the short stay turnover module, and the AI prompt mini pack.",
       },
     ],
     options: [
@@ -430,6 +433,12 @@ function OperatingKitCard({ kit }: { kit: OperatingKit }) {
             ))}
           </ul>
         </div>
+      )}
+
+      {kit.tierNote && (
+        <p className="text-sm sm:text-base text-slate-700 leading-relaxed">
+          {kit.tierNote}
+        </p>
       )}
 
       <div className="flex flex-wrap items-center gap-3">
