@@ -229,11 +229,13 @@ const GUIDE_CLUSTERS: GuideCluster[] = [
         id: "google-business-profile-that-actually-gets-calls",
         title: "Google Business Profile That Actually Gets Calls",
         url: "https://square.link/u/yU31ihJz",
+        note: "Make it easier for someone searching for your services to find and understand your business on Google.",
       },
       {
         id: "get-chatgpt-to-recommend-your-business",
         title: "Get ChatGPT to Recommend Your Business",
         url: "https://square.link/u/WoBfA1n0",
+        note: "Take a closer look at how your business presents itself online as more customers turn to AI to find local services.",
       },
     ],
   },
@@ -245,11 +247,13 @@ const GUIDE_CLUSTERS: GuideCluster[] = [
         id: "never-miss-a-customer-again",
         title: "Never Miss a Customer Again",
         url: "https://square.link/u/oclE7nJu",
+        note: "For the days when you're working on a property and can't get to every customer inquiry right away.",
       },
       {
         id: "reviews-on-autopilot",
         title: "Reviews on Autopilot",
         url: "https://square.link/u/bBDW72wj",
+        note: "Good customers often leave without being asked for a review. Work on making that request a regular part of your business.",
       },
       {
         id: "your-booking-page-and-price-list",
@@ -266,6 +270,7 @@ const GUIDE_CLUSTERS: GuideCluster[] = [
         id: "autopilot-posting-setup",
         title: "Set Up Your Business Posting Schedule",
         url: "https://square.link/u/bamKAGt1",
+        note: "Set up a posting schedule so your business stays visible even when your day is spent on someone else's property.",
       },
       {
         id: "quote-from-photos",
@@ -303,7 +308,7 @@ const PRODUCTS_FAQS: ProductFaqItem[] = [
     id: "delivery-after-payment",
     question: "How do I receive my purchase?",
     answer:
-      "Your digital product is delivered through Square after checkout. Keep your purchase receipt. If you have trouble receiving your file, call us at (865) 445-4065.",
+      "After checkout, Square sends you straight to your file. Keep your Square receipt. If your file does not come through, call (865) 445-4065, Monday to Saturday, 8am to 7pm Eastern, and we will make sure you get it.",
   },
   {
     id: "product-format",
@@ -325,7 +330,13 @@ const PRODUCTS_FAQS: ProductFaqItem[] = [
   {
     id: "done-for-me",
     question: "Do I need to buy every kit?",
-    answer: "No. Start with the one that matches your work.",
+    answer: "No. Start with the one that addresses the work your business does.",
+  },
+  {
+    id: "special-software",
+    question: "Do I need special software?",
+    answer:
+      "No. The kits and guides are PDFs. The Pro pricing calculators are spreadsheets that open in Google Sheets or Excel.",
   },
 ];
 
