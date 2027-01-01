@@ -1,4 +1,22 @@
-import { ClipboardCheck, FileText, Info, Users } from "lucide-react";
+import { useState } from "react";
+import { AnimatePresence, motion } from "motion/react";
+import {
+  CheckCircle2,
+  ClipboardCheck,
+  Compass,
+  CreditCard,
+  FileText,
+  HeartHandshake,
+  Info,
+  MessageSquare,
+  Share2,
+  ShieldCheck,
+  SlidersHorizontal,
+  Star,
+  Users,
+  Wand2,
+} from "lucide-react";
+import type { LucideIcon } from "lucide-react";
 import Media from "@/components/kit/Media";
 import Reveal from "@/components/kit/Reveal";
 
@@ -6,7 +24,121 @@ const PRODUCT_IMAGE_URL =
   "https://storage.googleapis.com/webild/users/user_3NcMk3x4cDBM5qR3tZsgDoSC8mG/uploaded-1798847259589-e577l1cg.png";
 const CHECKOUT_URL = "https://square.link/u/FMBSxhEk";
 
+interface PackContentItem {
+  id: string;
+  title: string;
+  description: string;
+  icon: LucideIcon;
+  highlight?: boolean;
+}
+
+const PACK_CONTENTS: PackContentItem[] = [
+  {
+    id: "start-here",
+    title: "Start Here: Make These Prompts Yours",
+    description:
+      "one setup page that walks you through putting your business name, city, and terms into the pack before you use it.",
+    icon: Compass,
+    highlight: true,
+  },
+  {
+    id: "section-0",
+    title: "Section 0: Set up once",
+    description:
+      "two setup prompts you run once, then save and paste into each new chat.",
+    icon: SlidersHorizontal,
+  },
+  {
+    id: "section-1",
+    title: "Section 1: Estimates and quotes",
+    description:
+      "quote replies and explanations built from job photos and walkthrough notes.",
+    icon: FileText,
+  },
+  {
+    id: "section-2",
+    title: "Section 2: Deposits, payments and job day",
+    description:
+      "deposit requests, payment terms messages, day-of and arrival messages.",
+    icon: CreditCard,
+  },
+  {
+    id: "section-3",
+    title: "Section 3: Lead follow-up",
+    description:
+      "short, polite follow-ups for leads who asked for a price and went quiet.",
+    icon: MessageSquare,
+  },
+  {
+    id: "section-4",
+    title: "Section 4: Sensitive jobs",
+    description:
+      "careful wording for hoarding and family situations, where the wrong sentence ends the conversation.",
+    icon: HeartHandshake,
+  },
+  {
+    id: "section-5",
+    title: "Section 5: Reviews and reputation",
+    description:
+      "review asks after a finished job and calm replies to hard reviews.",
+    icon: Star,
+  },
+  {
+    id: "section-6",
+    title: "Section 6: Hiring and crew",
+    description: "hiring posts, applicant messages, and crew day briefs.",
+    icon: Users,
+  },
+  {
+    id: "section-7",
+    title: "Section 7: Social posts",
+    description: "posts drawn from the jobs you actually ran.",
+    icon: Share2,
+  },
+  {
+    id: "quick-editing-commands",
+    title: "Quick Editing Commands",
+    description:
+      "six short commands that make any AI answer shorter, warmer, firmer, or plainer.",
+    icon: Wand2,
+    highlight: true,
+  },
+];
+
+interface PromptPackFaqItem {
+  id: string;
+  question: string;
+  answer: string;
+}
+
+const PROMPT_PACK_FAQS: PromptPackFaqItem[] = [
+  {
+    id: "paid-ai-account",
+    question: "Do I need a paid AI account?",
+    answer:
+      "The PDF is a collection of text prompts, not an AI subscription. Use an AI tool that accepts text prompts and check the features and limits of your account.",
+  },
+  {
+    id: "sound-like-robot",
+    question: "Will it sound like a robot wrote my messages?",
+    answer:
+      "An AI response is a first draft, not your final message. Use the Quick Editing Commands to adjust the wording, add your own details and read it before you send it.",
+  },
+  {
+    id: "office-manager",
+    question: "Can my office manager use it too?",
+    answer:
+      "The pack is a PDF. It can be a reference when your office manager drafts quotes, follow-ups and other business messages.",
+  },
+];
+
 export default function ProductsPromptPackPage() {
+  const [openFaqIndex, setOpenFaqIndex] = useState<number | null>(0);
+
+  const toggleFaq = (index: number) => {
+    setOpenFaqIndex((prev) => (prev === index ? null : index));
+  };
+
   return (
     <div className="bg-white text-[#182848] font-sans">
       {/* HERO SECTION */}
@@ -138,11 +270,63 @@ export default function ProductsPromptPackPage() {
         </div>
       </section>
 
+      {/* EXACTLY WHAT IS INSIDE SECTION */}
+      <section
+        id="whats-inside"
+        data-section="whats-inside"
+        className="py-16 sm:py-24 bg-white border-b border-slate-200"
+      >
+        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+          <Reveal as="div" variant="up" className="mb-10 sm:mb-12">
+            <h2 className="text-3xl sm:text-4xl font-extrabold text-[#182848] tracking-tight leading-tight">
+              Exactly what is inside (57 prompts, 8 sections)
+            </h2>
+          </Reveal>
+
+          <ul className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5">
+            {PACK_CONTENTS.map((item, idx) => {
+              const Icon = item.icon;
+              return (
+                <Reveal
+                  as="li"
+                  key={item.id}
+                  variant="up"
+                  delay={Math.min(idx * 0.03, 0.2)}
+                  className={`rounded-2xl p-5 sm:p-6 border shadow-sm flex items-start gap-4 ${
+                    item.highlight
+                      ? "bg-orange-50/40 border-orange-200"
+                      : "bg-slate-50 border-slate-200"
+                  }`}
+                >
+                  <div
+                    className={`w-10 h-10 rounded-xl flex items-center justify-center shrink-0 mt-0.5 ${
+                      item.highlight
+                        ? "bg-orange-100 text-[#DF4601]"
+                        : "bg-white border border-slate-200 text-[#182848]"
+                    }`}
+                  >
+                    <Icon className="w-5 h-5" aria-hidden="true" />
+                  </div>
+                  <div className="space-y-1 min-w-0">
+                    <h3 className="text-lg font-extrabold text-[#182848] leading-snug">
+                      {item.title}
+                    </h3>
+                    <p className="text-sm sm:text-base text-slate-700 leading-relaxed">
+                      {item.description}
+                    </p>
+                  </div>
+                </Reveal>
+              );
+            })}
+          </ul>
+        </div>
+      </section>
+
       {/* BUY PANEL SECTION */}
       <section
         id="buy-prompt-pack"
         data-section="buy-prompt-pack"
-        className="py-16 sm:py-24 bg-white"
+        className="py-16 sm:py-24 bg-slate-50 border-b border-slate-200"
       >
         <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
           <Reveal
@@ -180,6 +364,120 @@ export default function ProductsPromptPackPage() {
               </p>
             </div>
           </Reveal>
+        </div>
+      </section>
+
+      {/* OUR WORD SECTION */}
+      <section
+        id="our-word"
+        data-section="our-word"
+        className="py-16 sm:py-24 bg-white border-b border-slate-200"
+      >
+        <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+          <Reveal
+            variant="up"
+            className="bg-slate-50 rounded-2xl p-6 sm:p-10 border border-slate-200 shadow-sm space-y-6"
+          >
+            <div className="flex items-center gap-3 pb-4 border-b border-slate-200">
+              <div className="w-10 h-10 rounded-xl bg-white border border-slate-200 text-[#182848] flex items-center justify-center shrink-0">
+                <ShieldCheck className="w-5 h-5" aria-hidden="true" />
+              </div>
+              <h2 className="text-2xl sm:text-3xl font-extrabold text-[#182848] tracking-tight leading-tight">
+                Our word, the same as page 120 of the pack
+              </h2>
+            </div>
+
+            <ul className="space-y-4">
+              <li className="flex items-start gap-3">
+                <CheckCircle2
+                  className="w-5 h-5 text-[#DF4601] shrink-0 mt-1"
+                  aria-hidden="true"
+                />
+                <p className="text-base sm:text-lg text-slate-700 leading-relaxed">
+                  If the pack is not for you, email us within 7 days of purchase and we will make it right:{" "}
+                  <a
+                    href="mailto:cory@digisuite2027.com"
+                    className="font-semibold text-[#182848] underline underline-offset-2 hover:text-[#DF4601] transition-colors break-all sm:break-normal"
+                  >
+                    cory@digisuite2027.com
+                  </a>
+                  .
+                </p>
+              </li>
+              <li className="flex items-start gap-3">
+                <CheckCircle2
+                  className="w-5 h-5 text-[#DF4601] shrink-0 mt-1"
+                  aria-hidden="true"
+                />
+                <p className="text-base sm:text-lg text-slate-700 leading-relaxed">
+                  Founding buyers, everyone who buys at the $27 founding price, also get a free 15-minute Google listing review and free updates to the pack.
+                </p>
+              </li>
+            </ul>
+          </Reveal>
+        </div>
+      </section>
+
+      {/* FAQ SECTION */}
+      <section
+        id="prompt-pack-faq"
+        data-section="prompt-pack-faq"
+        className="py-16 sm:py-24 bg-slate-50"
+      >
+        <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+          <Reveal as="div" variant="up" className="mb-8 sm:mb-10">
+            <h2 className="text-3xl sm:text-4xl font-extrabold text-[#182848] tracking-tight leading-tight">
+              FAQ
+            </h2>
+          </Reveal>
+
+          <div className="space-y-3">
+            {PROMPT_PACK_FAQS.map((faq, idx) => {
+              const isOpen = openFaqIndex === idx;
+              return (
+                <div
+                  key={faq.id}
+                  className="bg-white border border-slate-200 rounded-2xl shadow-sm overflow-hidden"
+                >
+                  <button
+                    type="button"
+                    onClick={() => toggleFaq(idx)}
+                    aria-expanded={isOpen}
+                    aria-controls={`faq-panel-${faq.id}`}
+                    className="w-full min-h-[52px] text-left px-6 py-4 sm:py-5 flex items-center justify-between gap-4 font-bold text-base sm:text-lg text-[#182848] cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#DF4601]"
+                  >
+                    <span>{faq.question}</span>
+                    <span
+                      aria-hidden="true"
+                      className="text-2xl font-bold text-[#DF4601] leading-none shrink-0 w-6 text-center"
+                    >
+                      {isOpen ? "−" : "+"}
+                    </span>
+                  </button>
+
+                  <AnimatePresence initial={false}>
+                    {isOpen && (
+                      <motion.div
+                        key="content"
+                        id={`faq-panel-${faq.id}`}
+                        initial={{ opacity: 0, height: 0 }}
+                        animate={{ opacity: 1, height: "auto" }}
+                        exit={{ opacity: 0, height: 0 }}
+                        transition={{
+                          duration: 0.25,
+                          ease: [0.04, 0.62, 0.23, 0.98],
+                        }}
+                      >
+                        <div className="px-6 pb-5 pt-4 text-sm sm:text-base text-slate-700 leading-relaxed border-t border-slate-200 bg-white">
+                          {faq.answer}
+                        </div>
+                      </motion.div>
+                    )}
+                  </AnimatePresence>
+                </div>
+              );
+            })}
+          </div>
         </div>
       </section>
     </div>
