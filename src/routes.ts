@@ -14,6 +14,7 @@ export const routes: Route[] = [
   { path: '/products/guides/never-miss-a-customer-again', label: 'Never Miss a Customer Again', pageFile: 'ProductsGuidesNeverMissACustomerAgainPage' },
   { path: '/products/guides/quote-from-photos', label: 'Quote From Photos', pageFile: 'ProductsGuidesQuoteFromPhotosPage' },
   { path: '/products/guides/reviews-on-autopilot', label: 'Reviews on Autopilot', pageFile: 'ProductsGuidesReviewsOnAutopilotPage' },
+  { path: '/products/guides/your-booking-page-and-price-list', label: 'Your Booking Page and Price List', pageFile: 'ProductsGuidesYourBookingPageAndPriceListPage' },
   { path: '/products/prompt-pack', label: 'Real-Job AI Prompts', pageFile: 'ProductsPromptPackPage' },
   { path: '/products/property-manager-turnover-system', label: 'Property Manager Turnover System', pageFile: 'ProductsPropertyManagerTurnoverSystemPage' },
   { path: '/products/sop-pricing-kit', label: 'Cleaning Business SOP & Pricing Kit', pageFile: 'ProductsSopPricingKitPage' },
