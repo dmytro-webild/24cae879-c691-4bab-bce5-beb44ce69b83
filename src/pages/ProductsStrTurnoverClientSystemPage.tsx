@@ -77,7 +77,8 @@ const CORE_CONTENTS: SystemContentItem[] = [
   {
     id: "section-8",
     title: "Section 8: AI Prompt Mini Pack",
-    description: "prompts for turnover business writing.",
+    description:
+      "3 prompts for quotes and follow-ups, flip-day dispatch plans and monthly host scorecards.",
     icon: Sparkles,
   },
   {
@@ -320,7 +321,7 @@ export default function ProductsStrTurnoverClientSystemPage() {
                   rel="noopener noreferrer"
                   className="w-full min-h-[52px] bg-[#182848] hover:bg-[#101c34] text-white py-3.5 px-6 rounded-xl font-bold text-base sm:text-lg shadow-sm inline-flex items-center justify-center text-center transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#182848] focus-visible:ring-offset-2"
                 >
-                  Buy STR Turnover System, Core: $47
+                  Buy STR Turnover Client System, Core: $47
                 </a>
               </div>
             </Reveal>
@@ -350,7 +351,7 @@ export default function ProductsStrTurnoverClientSystemPage() {
                   rel="noopener noreferrer"
                   className="w-full min-h-[52px] bg-[#DF4601] hover:bg-[#c33d01] text-white py-3.5 px-6 rounded-xl font-bold text-base sm:text-lg shadow-sm inline-flex items-center justify-center text-center transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#DF4601] focus-visible:ring-offset-2"
                 >
-                  Buy STR Turnover System, Pro: $87
+                  Buy STR Turnover Client System, Pro: $87
                 </a>
               </div>
             </Reveal>
