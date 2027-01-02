@@ -1,3 +1,5 @@
+import { useState } from "react";
+import { AnimatePresence, motion } from "motion/react";
 import {
   Calculator,
   Camera,
@@ -17,6 +19,8 @@ import Reveal from "@/components/kit/Reveal";
 
 const PRODUCT_IMAGE_URL =
   "https://storage.googleapis.com/webild/users/user_3NcMk3x4cDBM5qR3tZsgDoSC8mG/uploaded-1798847745004-g1kjpn2z.png";
+const CORE_CHECKOUT_URL = "https://square.link/u/Mc0igO40";
+const PRO_CHECKOUT_URL = "https://square.link/u/o9KAsGi3";
 
 interface KitContentItem {
   id: string;
@@ -96,7 +100,34 @@ const CORE_CONTENTS: KitContentItem[] = [
   },
 ];
 
+interface CleanoutKitFaqItem {
+  id: string;
+  question: string;
+  answer: string;
+}
+
+const CLEANOUT_KIT_FAQS: CleanoutKitFaqItem[] = [
+  {
+    id: "hoarding-jobs-only",
+    question: "Is this only for hoarding jobs?",
+    answer:
+      "No. The pricing, photo assessment, crew, safety and paperwork sections are useful for general cleanout work too. The compassionate sort and family scripts are especially relevant to hoarding and estate jobs.",
+  },
+  {
+    id: "biohazard-work",
+    question: "Does it cover biohazard work?",
+    answer:
+      "Only the basics, including protective equipment and when work should stop. It is not specialized biohazard cleanup training or a certification.",
+  },
+];
+
 export default function ProductsCleanoutOperatorKitPage() {
+  const [openFaqIndex, setOpenFaqIndex] = useState<number | null>(0);
+
+  const toggleFaq = (index: number) => {
+    setOpenFaqIndex((prev) => (prev === index ? null : index));
+  };
+
   return (
     <div className="bg-white text-[#182848] font-sans">
       {/* HERO SECTION */}
@@ -211,7 +242,7 @@ export default function ProductsCleanoutOperatorKitPage() {
       <section
         id="whats-inside"
         data-section="whats-inside"
-        className="py-16 sm:py-24 bg-white"
+        className="py-16 sm:py-24 bg-white border-b border-slate-200"
       >
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
           <Reveal as="div" variant="up" className="mb-10 sm:mb-12">
@@ -248,6 +279,168 @@ export default function ProductsCleanoutOperatorKitPage() {
               );
             })}
           </ul>
+        </div>
+      </section>
+
+      {/* TIER PANEL */}
+      <section
+        id="tier-panel"
+        data-section="tier-panel"
+        className="py-16 sm:py-24 bg-slate-50 border-b border-slate-200"
+      >
+        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 items-stretch">
+            <Reveal
+              as="article"
+              id="tier-core"
+              variant="up"
+              className="bg-white rounded-2xl p-6 sm:p-8 border border-slate-200 shadow-sm flex flex-col justify-between gap-8"
+            >
+              <div className="space-y-5">
+                <div className="pb-5 border-b border-slate-200">
+                  <h3 className="text-3xl sm:text-4xl font-extrabold text-[#182848] tabular-nums leading-tight">
+                    Core: $47
+                  </h3>
+                </div>
+                <p className="text-base text-slate-700 leading-relaxed">
+                  The nine sections, fill-in worksheets and first part of the family and client scripts listed above. Start here if you need the pricing, sorting, crew, safety and paperwork side of cleanout work.
+                </p>
+              </div>
+
+              <div className="pt-2">
+                <a
+                  href={CORE_CHECKOUT_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="w-full min-h-[52px] bg-[#182848] hover:bg-[#101c34] text-white py-3.5 px-6 rounded-xl font-bold text-base sm:text-lg shadow-sm inline-flex items-center justify-center text-center transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#182848] focus-visible:ring-offset-2"
+                >
+                  Buy Cleanout Operator Kit, Core: $47
+                </a>
+              </div>
+            </Reveal>
+
+            <Reveal
+              as="article"
+              id="tier-pro"
+              variant="up"
+              delay={0.05}
+              className="bg-white rounded-2xl p-6 sm:p-8 border-2 border-[#182848] shadow-sm flex flex-col justify-between gap-8"
+            >
+              <div className="space-y-4">
+                <div className="pb-5 border-b border-slate-200">
+                  <h3 className="text-3xl sm:text-4xl font-extrabold text-[#182848] tabular-nums leading-tight">
+                    Pro: $97
+                  </h3>
+                </div>
+                <p className="text-base text-slate-700 leading-relaxed">
+                  Everything in Core, plus these three additions:
+                </p>
+                <ol className="space-y-3 text-base text-slate-700 leading-relaxed">
+                  <li>
+                    (1) The Cleanout Pricing Calculator: a separate fill-in spreadsheet with checked formulas, for working out a quote from job costs.
+                  </li>
+                  <li>
+                    (2) The full script library, the rest of Section 4: adult children, social workers and case managers, code enforcement and inspectors, estate executors, price conversations, difficult moments, follow-ups, voicemail scripts and a phone card.
+                  </li>
+                  <li>
+                    (3) The Cleanout AI Prompt Mini-Pack: 12 prompts for cleanout business writing.
+                  </li>
+                </ol>
+                <p className="text-base text-slate-700 leading-relaxed">
+                  Choose Pro if you want the spreadsheet and more help with the conversations that come up on complicated cleanouts.
+                </p>
+              </div>
+
+              <div className="pt-2">
+                <a
+                  href={PRO_CHECKOUT_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="w-full min-h-[52px] bg-[#DF4601] hover:bg-[#c33d01] text-white py-3.5 px-6 rounded-xl font-bold text-base sm:text-lg shadow-sm inline-flex items-center justify-center text-center transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#DF4601] focus-visible:ring-offset-2"
+                >
+                  Buy Cleanout Operator Kit, Pro: $97
+                </a>
+              </div>
+            </Reveal>
+          </div>
+
+          <Reveal
+            as="p"
+            variant="fade"
+            className="text-sm sm:text-base text-slate-700 leading-relaxed max-w-4xl"
+          >
+            Pro delivers three files: the Core book, the Pro Add-On book, and the calculator spreadsheet. One-time payment. Files delivered through Square after checkout. If your files do not come through, call{" "}
+            <a
+              href="tel:+18654454065"
+              className="font-semibold text-[#182848] underline underline-offset-2 hover:text-[#DF4601] transition-colors whitespace-nowrap"
+            >
+              (865) 445-4065
+            </a>
+            , Monday to Saturday, 8am to 7pm Eastern.
+          </Reveal>
+        </div>
+      </section>
+
+      {/* FAQ SECTION */}
+      <section
+        id="cleanout-operator-kit-faq"
+        data-section="cleanout-operator-kit-faq"
+        className="py-16 sm:py-24 bg-white"
+      >
+        <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+          <Reveal as="div" variant="up" className="mb-8 sm:mb-10">
+            <h2 className="text-3xl sm:text-4xl font-extrabold text-[#182848] tracking-tight leading-tight">
+              FAQ
+            </h2>
+          </Reveal>
+
+          <div className="space-y-3">
+            {CLEANOUT_KIT_FAQS.map((faq, idx) => {
+              const isOpen = openFaqIndex === idx;
+              return (
+                <div
+                  key={faq.id}
+                  className="bg-slate-50 border border-slate-200 rounded-2xl shadow-sm overflow-hidden"
+                >
+                  <button
+                    type="button"
+                    onClick={() => toggleFaq(idx)}
+                    aria-expanded={isOpen}
+                    aria-controls={`faq-panel-${faq.id}`}
+                    className="w-full min-h-[52px] text-left px-6 py-4 sm:py-5 flex items-center justify-between gap-4 font-bold text-base sm:text-lg text-[#182848] cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#DF4601]"
+                  >
+                    <span>{faq.question}</span>
+                    <span
+                      aria-hidden="true"
+                      className="text-2xl font-bold text-[#DF4601] leading-none shrink-0 w-6 text-center"
+                    >
+                      {isOpen ? "−" : "+"}
+                    </span>
+                  </button>
+
+                  <AnimatePresence initial={false}>
+                    {isOpen && (
+                      <motion.div
+                        key="content"
+                        id={`faq-panel-${faq.id}`}
+                        initial={{ opacity: 0, height: 0 }}
+                        animate={{ opacity: 1, height: "auto" }}
+                        exit={{ opacity: 0, height: 0 }}
+                        transition={{
+                          duration: 0.25,
+                          ease: [0.04, 0.62, 0.23, 0.98],
+                        }}
+                      >
+                        <div className="px-6 pb-5 pt-4 text-sm sm:text-base text-slate-700 leading-relaxed border-t border-slate-200 bg-white">
+                          {faq.answer}
+                        </div>
+                      </motion.div>
+                    )}
+                  </AnimatePresence>
+                </div>
+              );
+            })}
+          </div>
         </div>
       </section>
     </div>
