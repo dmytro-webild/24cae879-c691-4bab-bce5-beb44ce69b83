@@ -284,6 +284,105 @@ const GUIDE_CLUSTERS: GuideCluster[] = [
       },
     ],
   },
+  {
+    id: "cluster-run-the-job-better",
+    heading: "Run the job better",
+    guides: [
+      {
+        id: "guide-01",
+        name: "Guide 01: Autopilot Posting Setup",
+        imageUrl:
+          "https://storage.googleapis.com/webild/users/user_3NcMk3x4cDBM5qR3tZsgDoSC8mG/uploaded-1798850282953-prg7da52.png",
+        imageAlt: "Guide 01: Autopilot Posting Setup cover",
+        blurb:
+          "Set up your own posting scheduler on a small rented server and connect Facebook and Instagram.",
+        pageCount: "30 pages",
+        sellPagePath: "/products/guides/autopilot-posting-setup",
+        buyUrl: "https://square.link/u/bamKAGt1",
+      },
+      {
+        id: "guide-06",
+        name: "Guide 06: Quote From Photos",
+        imageUrl:
+          "https://storage.googleapis.com/webild/users/user_3NcMk3x4cDBM5qR3tZsgDoSC8mG/uploaded-1798851486894-52kj1zmj.png",
+        imageAlt: "Guide 06: Quote From Photos cover",
+        blurb:
+          "Ask for the right photos, check the scope and prepare a written quote with clear assumptions.",
+        pageCount: "26 pages",
+        sellPagePath: "/products/guides/quote-from-photos",
+        buyUrl: "https://square.link/u/9bP6Lt0I",
+      },
+      {
+        id: "guide-08",
+        name: "Guide 08: Before and After Photos That Sell the Job",
+        imageUrl:
+          "https://storage.googleapis.com/webild/users/user_3NcMk3x4cDBM5qR3tZsgDoSC8mG/uploaded-1798851962505-lvpd1czt.png",
+        imageAlt: "Guide 08: Before and After Photos That Sell the Job cover",
+        blurb:
+          "Shoot before and after photos from the same spot, follow a five-shot list and get written permission.",
+        pageCount: "27 pages",
+        sellPagePath: "/products/guides/before-and-after-photos",
+        buyUrl: "https://square.link/u/avytc9i0",
+      },
+    ],
+  },
+  {
+    id: "cluster-protect-yourself",
+    heading: "Protect yourself",
+    guides: [
+      {
+        id: "guide-09",
+        name: "Guide 09: Scam-Proof Your Phone and Accounts",
+        imageUrl:
+          "https://storage.googleapis.com/webild/users/user_3NcMk3x4cDBM5qR3tZsgDoSC8mG/uploaded-1798852207728-i9kxzzoc.png",
+        imageAlt: "Guide 09: Scam-Proof Your Phone and Accounts cover",
+        blurb:
+          "Set up a password keeper, strengthen five important accounts and make a recovery plan.",
+        pageCount: "27 pages",
+        sellPagePath: "/products/guides/scam-proof-your-phone",
+        buyUrl: "https://square.link/u/bAxGDd42",
+      },
+      {
+        id: "guide-10",
+        name: "Guide 10: Understand Any Official Letter With AI",
+        imageUrl:
+          "https://storage.googleapis.com/webild/users/user_3NcMk3x4cDBM5qR3tZsgDoSC8mG/uploaded-1798852446120-7v2j4u77.png",
+        imageAlt: "Guide 10: Understand Any Official Letter With AI cover",
+        blurb:
+          "Check the letter, remove private details, get a plain-English explanation and organize the dates.",
+        pageCount: "31 pages",
+        sellPagePath: "/products/guides/understand-any-official-letter",
+        buyUrl: "https://square.link/u/mKlLNfsw",
+      },
+    ],
+  },
+];
+
+interface FaqEntry {
+  id: string;
+  question: string;
+  answer: string;
+}
+
+const PRODUCT_FAQS: FaqEntry[] = [
+  {
+    id: "faq-delivery",
+    question: "How do I get my product after I pay?",
+    answer:
+      "Your digital files are delivered through Square after checkout. Keep your Square receipt. Pro tiers of the kits arrive as more than one file (the Core book, the Pro add-on book, and the calculator spreadsheet where one is listed); each product page lists exactly what arrives. If your files do not come through, call (865) 445-4065, Monday to Saturday, 8am to 7pm Eastern.",
+  },
+  {
+    id: "faq-subscription",
+    question: "Is this a subscription?",
+    answer:
+      "No. You pay once for each digital product. (Stack Care is a separate monthly service.)",
+  },
+  {
+    id: "faq-crew",
+    question: "Can my crew use these?",
+    answer:
+      "The room SOPs and crew procedures give you written standards to work from together. Owners can use the pricing and client sections included in the appropriate kits.",
+  },
 ];
 
 function SystemCard({ product }: { product: SystemProduct }) {
@@ -525,6 +624,84 @@ export default function ProductsPage() {
               </div>
             </div>
           ))}
+        </div>
+      </section>
+
+      {/* WHO MAKES THESE */}
+      <section
+        id="who-makes-these"
+        data-section="who-makes-these"
+        className="py-14 sm:py-20 bg-slate-50 border-b border-slate-200"
+      >
+        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+          <Reveal
+            as="div"
+            variant="up"
+            className="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 sm:p-8 lg:p-10 space-y-4 max-w-4xl"
+          >
+            <h2 className="text-2xl sm:text-3xl font-extrabold text-[#182848] tracking-tight">
+              Who makes these
+            </h2>
+            <p className="text-base sm:text-lg text-slate-700 leading-relaxed">
+              DigiSuite 2027 is the digital arm of HCOB Property Services, a Baltimore cleaning and cleanout company. The cleanout, SOP, and turnover systems come from HCOB&apos;s cleaning and cleanout work. Stage the Empty and the guides are step-by-step methods, one task at a time.
+            </p>
+          </Reveal>
+        </div>
+      </section>
+
+      {/* FAQ */}
+      <section
+        id="products-faq"
+        data-section="products-faq"
+        className="py-14 sm:py-20 bg-white border-b border-slate-200"
+      >
+        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+          <Reveal as="div" variant="up">
+            <h2 className="text-2xl sm:text-3xl font-extrabold text-[#182848] tracking-tight">
+              FAQ
+            </h2>
+          </Reveal>
+
+          <div className="space-y-4 max-w-4xl">
+            {PRODUCT_FAQS.map((faq) => (
+              <Reveal
+                as="article"
+                key={faq.id}
+                id={faq.id}
+                variant="up"
+                className="bg-slate-50 rounded-2xl border border-slate-200 shadow-sm p-6 sm:p-7 space-y-2.5"
+              >
+                <h3 className="text-lg sm:text-xl font-extrabold text-[#182848] tracking-tight leading-snug">
+                  {faq.question}
+                </h3>
+                <p className="text-sm sm:text-base text-slate-700 leading-relaxed">
+                  {faq.answer}
+                </p>
+              </Reveal>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* DONE-FOR-YOU BAND */}
+      <section
+        id="done-for-you"
+        data-section="done-for-you"
+        className="py-14 sm:py-20 bg-[#182848] text-white"
+      >
+        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+          <Reveal as="div" variant="up" className="max-w-3xl space-y-6">
+            <p className="text-lg sm:text-2xl font-bold text-white leading-relaxed">
+              Would you rather have DigiSuite handle the setup? The Stack is $748 total, $374 to start and $374 at launch, and you own everything we build. Stack Care is $300 a month. Call{" "}
+              <a
+                href="tel:+18654454065"
+                className="underline underline-offset-4 decoration-white/60 hover:decoration-white transition-colors whitespace-nowrap"
+              >
+                (865) 445-4065
+              </a>
+              , Monday to Saturday, 8am to 7pm Eastern.
+            </p>
+          </Reveal>
         </div>
       </section>
     </div>
