@@ -16,6 +16,7 @@ export const routes: Route[] = [
   { path: '/products/guides/quote-from-photos', label: 'Quote From Photos', pageFile: 'ProductsGuidesQuoteFromPhotosPage' },
   { path: '/products/guides/reviews-on-autopilot', label: 'Reviews on Autopilot', pageFile: 'ProductsGuidesReviewsOnAutopilotPage' },
   { path: '/products/guides/scam-proof-your-phone', label: 'Scam-Proof Your Phone and Accounts', pageFile: 'ProductsGuidesScamProofYourPhonePage' },
+  { path: '/products/guides/understand-any-official-letter', label: 'Understand Any Official Letter With AI', pageFile: 'ProductsGuidesUnderstandAnyOfficialLetterPage' },
   { path: '/products/guides/your-booking-page-and-price-list', label: 'Your Booking Page and Price List', pageFile: 'ProductsGuidesYourBookingPageAndPriceListPage' },
   { path: '/products/prompt-pack', label: 'Real-Job AI Prompts', pageFile: 'ProductsPromptPackPage' },
   { path: '/products/property-manager-turnover-system', label: 'Property Manager Turnover System', pageFile: 'ProductsPropertyManagerTurnoverSystemPage' },
