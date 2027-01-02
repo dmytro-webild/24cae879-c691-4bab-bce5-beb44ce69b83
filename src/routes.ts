@@ -12,6 +12,7 @@ export const routes: Route[] = [
   { path: '/products/guides/get-chatgpt-to-recommend-your-business', label: 'Get ChatGPT to Recommend Your Business', pageFile: 'ProductsGuidesGetChatgptToRecommendYourBusinessPage' },
   { path: '/products/guides/google-business-profile', label: 'Google Business Profile That Actually Gets Calls', pageFile: 'ProductsGuidesGoogleBusinessProfilePage' },
   { path: '/products/guides/never-miss-a-customer-again', label: 'Never Miss a Customer Again', pageFile: 'ProductsGuidesNeverMissACustomerAgainPage' },
+  { path: '/products/guides/quote-from-photos', label: 'Quote From Photos', pageFile: 'ProductsGuidesQuoteFromPhotosPage' },
   { path: '/products/guides/reviews-on-autopilot', label: 'Reviews on Autopilot', pageFile: 'ProductsGuidesReviewsOnAutopilotPage' },
   { path: '/products/prompt-pack', label: 'Real-Job AI Prompts', pageFile: 'ProductsPromptPackPage' },
   { path: '/products/property-manager-turnover-system', label: 'Property Manager Turnover System', pageFile: 'ProductsPropertyManagerTurnoverSystemPage' },
