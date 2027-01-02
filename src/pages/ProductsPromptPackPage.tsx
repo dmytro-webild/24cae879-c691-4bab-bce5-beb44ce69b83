@@ -21,7 +21,7 @@ import Media from "@/components/kit/Media";
 import Reveal from "@/components/kit/Reveal";
 
 const PRODUCT_IMAGE_URL =
-  "https://storage.googleapis.com/webild/users/user_3NcMk3x4cDBM5qR3tZsgDoSC8mG/uploaded-1798847259589-e577l1cg.png";
+  "https://storage.googleapis.com/webild/users/user_3NcMk3x4cDBM5qR3tZsgDoSC8mG/uploaded-1798872255573-5a6xpkyk.png";
 const CHECKOUT_URL = "https://square.link/u/FMBSxhEk";
 
 interface PackContentItem {
@@ -66,14 +66,14 @@ const PACK_CONTENTS: PackContentItem[] = [
     id: "section-3",
     title: "Section 3: Lead follow-up",
     description:
-      "short, polite follow-ups for leads who asked for a price and went quiet.",
+      "replies to missed calls, comments and website forms, plus follow-ups for quiet leads and past customers.",
     icon: MessageSquare,
   },
   {
     id: "section-4",
     title: "Section 4: Sensitive jobs",
     description:
-      "careful wording for hoarding and family situations, where the wrong sentence ends the conversation.",
+      "careful wording for hoarding, estate, eviction, urgent turnover and customer complaint situations.",
     icon: HeartHandshake,
   },
   {
@@ -86,20 +86,22 @@ const PACK_CONTENTS: PackContentItem[] = [
   {
     id: "section-6",
     title: "Section 6: Hiring and crew",
-    description: "hiring posts, applicant messages, and crew day briefs.",
+    description:
+      "a cleaner hiring post, a first-day text for new hires, no-show and delay messages, and crew briefs.",
     icon: Users,
   },
   {
     id: "section-7",
     title: "Section 7: Social posts",
-    description: "posts drawn from the jobs you actually ran.",
+    description:
+      "before and after, what a cleanout includes, same-day availability, partner, how-to, and service posts.",
     icon: Share2,
   },
   {
     id: "quick-editing-commands",
     title: "Quick Editing Commands",
     description:
-      "six short commands that make any AI answer shorter, warmer, firmer, or plainer.",
+      "six editing commands for adjusting the wording and tone of AI responses.",
     icon: Wand2,
     highlight: true,
   },
@@ -200,7 +202,7 @@ export default function ProductsPromptPackPage() {
                 </h2>
               </div>
               <p className="text-base text-slate-700 leading-relaxed">
-                A 120-page PDF with 57 ready-to-paste AI prompts for the everyday writing that comes with cleaning and cleanout work.
+                A 120-page PDF with 57 fill-in AI prompts for the everyday writing that comes with cleaning and cleanout work.
               </p>
             </Reveal>
 
@@ -242,7 +244,7 @@ export default function ProductsPromptPackPage() {
                 </h2>
               </div>
               <p className="text-base text-slate-700 leading-relaxed">
-                Start with a draft instead of a blank screen when you need to write an estimate, explain payment terms, follow up on a lead or talk about a sensitive job. There are also sections for reviews, hiring, crew communication and social posts. Job details sit in brackets. HCOB&apos;s name, city, and payment terms appear inside as the worked example, and the Start Here page shows you what to swap for your own.
+                Use the prompts when you need to write an estimate, explain payment terms, follow up on a lead or talk about a sensitive job. There are also sections for reviews, hiring, crew communication and social posts. Job details sit in brackets. HCOB&apos;s name, city, and payment terms appear inside as the worked example, and the Start Here page shows you what to swap for your own.
               </p>
             </Reveal>
 
@@ -353,7 +355,7 @@ export default function ProductsPromptPackPage() {
               </a>
 
               <p className="text-sm sm:text-base text-slate-700 leading-relaxed">
-                One-time payment. PDF delivered through Square after checkout. The pack is the same at both prices. If your file does not come through, call{" "}
+                One-time payment. PDF delivered through Square after checkout. The PDF is the same at both prices. The listing review and free updates are for founding buyers only. If your file does not come through, call{" "}
                 <a
                   href="tel:+18654454065"
                   className="font-semibold text-[#182848] underline underline-offset-2 hover:text-[#DF4601] transition-colors whitespace-nowrap"
@@ -383,7 +385,7 @@ export default function ProductsPromptPackPage() {
                 <ShieldCheck className="w-5 h-5" aria-hidden="true" />
               </div>
               <h2 className="text-2xl sm:text-3xl font-extrabold text-[#182848] tracking-tight leading-tight">
-                Our word, the same as page 120 of the pack
+                Our word, based on page 120 of the pack
               </h2>
             </div>
 
@@ -410,7 +412,7 @@ export default function ProductsPromptPackPage() {
                   aria-hidden="true"
                 />
                 <p className="text-base sm:text-lg text-slate-700 leading-relaxed">
-                  Founding buyers, everyone who buys at the $27 founding price, also get a free 15-minute Google listing review and free updates to the pack.
+                  Founding buyers, everyone who buys at the $27 founding price, also get a free 15-minute Google listing review and free updates to the pack. To book your review, call (865) 445-4065, Monday to Saturday, 8am to 7pm Eastern.
                 </p>
               </li>
             </ul>
