@@ -469,7 +469,6 @@ export default function Layout() {
                 <a href={phoneHref} className="text-base font-bold text-[#DF4601] flex items-center gap-1.5 hover:underline">
                   <Phone className="w-4 h-4" /> {phone}
                 </a>
-                <p className="text-[11px] text-slate-400 mt-1 font-medium">Mon–Sat, 8am–7pm ET</p>
               </div>
             </div>
 
