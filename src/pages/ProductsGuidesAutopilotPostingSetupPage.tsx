@@ -160,7 +160,7 @@ export default function ProductsGuidesAutopilotPostingSetupPage() {
               <Clock className="w-5 h-5" aria-hidden="true" />
             </div>
             <p className="text-base text-slate-700 leading-relaxed max-w-4xl">
-              <strong className="font-bold text-[#182848]">Cost:</strong> the scheduler is free. The small server runs about $8 a month plus a small setup fee, paid to the server company. Set aside about four hours, and expect to paste commands into a terminal; the guide gives you every command.
+              <strong className="font-bold text-[#182848]">Cost:</strong> the scheduler is free. The small server runs about $8 a month plus a small setup fee, paid to the server company. One optional route for the keyword comment machine uses an automation service with its own monthly fee. Set aside about four hours, and expect to paste commands into a terminal; the guide gives you the commands for the server and Postiz setup. You need a Facebook Page, an Instagram professional account linked to it, and an AI assistant.
             </p>
           </Reveal>
         </div>

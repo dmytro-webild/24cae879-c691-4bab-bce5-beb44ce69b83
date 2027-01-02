@@ -182,7 +182,7 @@ export default function ProductsGuidesNeverMissACustomerAgainPage() {
               <DollarSign className="w-5 h-5" aria-hidden="true" />
             </div>
             <p className="text-base text-slate-700 leading-relaxed max-w-4xl">
-              <strong className="font-bold text-[#182848]">Cost and fit:</strong> you need a phone system that can text, and personal Google Voice is limited for this. Business texting registration carries small fees. The AI answering services the guide compares ran about $25 to $99 a month in December 2026. The registration steps follow the carrier rules as of the guide&apos;s writing; they are not legal advice.
+              <strong className="font-bold text-[#182848]">Cost and fit:</strong> you need a phone system with automatic missed-call text-back. The guide found no Google Voice plan that listed it, so Voice users text back by hand or switch systems. Business texting registration costs a few dollars to set up and a few dollars a month. The AI answering services the guide compares ran about $25 to $99 a month in December 2026. The registration steps follow the carrier rules as of the guide&apos;s writing; they are not legal advice.
             </p>
           </Reveal>
         </div>
