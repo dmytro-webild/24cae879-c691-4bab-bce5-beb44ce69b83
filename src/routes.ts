@@ -9,6 +9,7 @@ export const routes: Route[] = [
   { path: '/products', label: 'Products', pageFile: 'ProductsPage' },
   { path: '/products/cleanout-operator-kit', label: 'Cleanout Operator Kit', pageFile: 'ProductsCleanoutOperatorKitPage' },
   { path: '/products/guides/autopilot-posting-setup', label: 'Autopilot Posting Setup', pageFile: 'ProductsGuidesAutopilotPostingSetupPage' },
+  { path: '/products/guides/get-chatgpt-to-recommend-your-business', label: 'Get ChatGPT to Recommend Your Business', pageFile: 'ProductsGuidesGetChatgptToRecommendYourBusinessPage' },
   { path: '/products/guides/google-business-profile', label: 'Google Business Profile That Actually Gets Calls', pageFile: 'ProductsGuidesGoogleBusinessProfilePage' },
   { path: '/products/guides/never-miss-a-customer-again', label: 'Never Miss a Customer Again', pageFile: 'ProductsGuidesNeverMissACustomerAgainPage' },
   { path: '/products/prompt-pack', label: 'Real-Job AI Prompts', pageFile: 'ProductsPromptPackPage' },
