@@ -8,6 +8,7 @@ export const routes: Route[] = [
   { path: '/', label: 'Home', pageFile: 'HomePage' },
   { path: '/products', label: 'Products', pageFile: 'ProductsPage' },
   { path: '/products/cleanout-operator-kit', label: 'Cleanout Operator Kit', pageFile: 'ProductsCleanoutOperatorKitPage' },
+  { path: '/products/guides/autopilot-posting-setup', label: 'Autopilot Posting Setup', pageFile: 'ProductsGuidesAutopilotPostingSetupPage' },
   { path: '/products/prompt-pack', label: 'Real-Job AI Prompts', pageFile: 'ProductsPromptPackPage' },
   { path: '/products/property-manager-turnover-system', label: 'Property Manager Turnover System', pageFile: 'ProductsPropertyManagerTurnoverSystemPage' },
   { path: '/products/sop-pricing-kit', label: 'Cleaning Business SOP & Pricing Kit', pageFile: 'ProductsSopPricingKitPage' },
