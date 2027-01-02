@@ -1,3 +1,7 @@
+import { useState } from "react";
+import type { ReactNode } from "react";
+import { Link } from "react-router-dom";
+import { AnimatePresence, motion } from "motion/react";
 import {
   Calculator,
   CalendarClock,
@@ -17,6 +21,8 @@ import Reveal from "@/components/kit/Reveal";
 
 const PRODUCT_IMAGE_URL =
   "https://storage.googleapis.com/webild/users/user_3NcMk3x4cDBM5qR3tZsgDoSC8mG/uploaded-1798849105432-uztvf1bf.png";
+const CORE_CHECKOUT_URL = "https://square.link/u/0IelcKlu";
+const PRO_CHECKOUT_URL = "https://square.link/u/IdSsklk6";
 
 interface SystemContentItem {
   id: string;
@@ -81,7 +87,44 @@ const CORE_CONTENTS: SystemContentItem[] = [
   },
 ];
 
+interface StrFaqItem {
+  id: string;
+  question: string;
+  answer: ReactNode;
+}
+
+const STR_FAQS: StrFaqItem[] = [
+  {
+    id: "two-hosts-pro-or-core",
+    question: "I have two hosts. Pro or Core?",
+    answer:
+      "Core. The Pro add-on is written for operators with five or more hosts.",
+  },
+  {
+    id: "long-term-rental-turns",
+    question: "Does it work for long-term rental turns?",
+    answer: (
+      <>
+        For rental units between tenants, look at the{" "}
+        <Link
+          to="/products/property-manager-turnover-system"
+          className="font-semibold text-[#182848] underline underline-offset-2 hover:text-[#DF4601] transition-colors"
+        >
+          Property Manager Turnover System
+        </Link>
+        . This kit focuses on turnovers between guest stays, including linens, restocking and host communication.
+      </>
+    ),
+  },
+];
+
 export default function ProductsStrTurnoverClientSystemPage() {
+  const [openFaqIndex, setOpenFaqIndex] = useState<number | null>(0);
+
+  const toggleFaq = (index: number) => {
+    setOpenFaqIndex((prev) => (prev === index ? null : index));
+  };
+
   return (
     <div className="bg-white text-[#182848] font-sans">
       {/* HERO SECTION */}
@@ -196,7 +239,7 @@ export default function ProductsStrTurnoverClientSystemPage() {
       <section
         id="whats-inside"
         data-section="whats-inside"
-        className="py-16 sm:py-24 bg-white"
+        className="py-16 sm:py-24 bg-white border-b border-slate-200"
       >
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
           <Reveal as="div" variant="up" className="mb-10 sm:mb-12">
@@ -242,6 +285,154 @@ export default function ProductsStrTurnoverClientSystemPage() {
           >
             The contract pack is a business resource, not legal advice. Have your own qualified adviser review it.
           </Reveal>
+        </div>
+      </section>
+
+      {/* TIER PANEL */}
+      <section
+        id="tier-panel"
+        data-section="tier-panel"
+        className="py-16 sm:py-24 bg-slate-50 border-b border-slate-200"
+      >
+        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 items-stretch">
+            <Reveal
+              as="article"
+              id="tier-core"
+              variant="up"
+              className="bg-white rounded-2xl p-6 sm:p-8 border border-slate-200 shadow-sm flex flex-col justify-between gap-8"
+            >
+              <div className="space-y-5">
+                <div className="pb-5 border-b border-slate-200">
+                  <h3 className="text-3xl sm:text-4xl font-extrabold text-[#182848] tabular-nums leading-tight">
+                    Core: $47
+                  </h3>
+                </div>
+                <p className="text-base text-slate-700 leading-relaxed">
+                  The eight sections and worksheets above, including host outreach, pricing, the contract pack and flip-day routines. If you work with one to four hosts, start with Core.
+                </p>
+              </div>
+
+              <div className="pt-2">
+                <a
+                  href={CORE_CHECKOUT_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="w-full min-h-[52px] bg-[#182848] hover:bg-[#101c34] text-white py-3.5 px-6 rounded-xl font-bold text-base sm:text-lg shadow-sm inline-flex items-center justify-center text-center transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#182848] focus-visible:ring-offset-2"
+                >
+                  Buy STR Turnover System, Core: $47
+                </a>
+              </div>
+            </Reveal>
+
+            <Reveal
+              as="article"
+              id="tier-pro"
+              variant="up"
+              delay={0.05}
+              className="bg-white rounded-2xl p-6 sm:p-8 border-2 border-[#182848] shadow-sm flex flex-col justify-between gap-8"
+            >
+              <div className="space-y-5">
+                <div className="pb-5 border-b border-slate-200">
+                  <h3 className="text-3xl sm:text-4xl font-extrabold text-[#182848] tabular-nums leading-tight">
+                    Pro: $87
+                  </h3>
+                </div>
+                <p className="text-base text-slate-700 leading-relaxed">
+                  Everything in Core, plus The Portfolio Host Pack, a second 26-page book for five or more hosts: the multi-host portfolio sheet, adder pricing schedule, first 30 days of host onboarding, guest damage claim pack, cleaner training path, seasonal readiness audit and extended host message pack. Choose Pro when you need to coordinate several hosts and keep account details, extra charges and cleaner training organized.
+                </p>
+              </div>
+
+              <div className="pt-2">
+                <a
+                  href={PRO_CHECKOUT_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="w-full min-h-[52px] bg-[#DF4601] hover:bg-[#c33d01] text-white py-3.5 px-6 rounded-xl font-bold text-base sm:text-lg shadow-sm inline-flex items-center justify-center text-center transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#DF4601] focus-visible:ring-offset-2"
+                >
+                  Buy STR Turnover System, Pro: $87
+                </a>
+              </div>
+            </Reveal>
+          </div>
+
+          <Reveal
+            as="p"
+            variant="fade"
+            className="text-sm sm:text-base text-slate-700 leading-relaxed max-w-4xl"
+          >
+            Pro delivers two files: the Core book and The Portfolio Host Pack. One-time payment. PDF files delivered through Square after checkout. If your files do not come through, call{" "}
+            <a
+              href="tel:+18654454065"
+              className="font-semibold text-[#182848] underline underline-offset-2 hover:text-[#DF4601] transition-colors whitespace-nowrap"
+            >
+              (865) 445-4065
+            </a>
+            , Monday to Saturday, 8am to 7pm Eastern. Note on the guest damage claim pack: it is for organizing records to support a claim, not legal or insurance advice.
+          </Reveal>
+        </div>
+      </section>
+
+      {/* FAQ SECTION */}
+      <section
+        id="str-turnover-client-system-faq"
+        data-section="str-turnover-client-system-faq"
+        className="py-16 sm:py-24 bg-white"
+      >
+        <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+          <Reveal as="div" variant="up" className="mb-8 sm:mb-10">
+            <h2 className="text-3xl sm:text-4xl font-extrabold text-[#182848] tracking-tight leading-tight">
+              FAQ
+            </h2>
+          </Reveal>
+
+          <div className="space-y-3">
+            {STR_FAQS.map((faq, idx) => {
+              const isOpen = openFaqIndex === idx;
+              return (
+                <div
+                  key={faq.id}
+                  className="bg-slate-50 border border-slate-200 rounded-2xl shadow-sm overflow-hidden"
+                >
+                  <button
+                    type="button"
+                    onClick={() => toggleFaq(idx)}
+                    aria-expanded={isOpen}
+                    aria-controls={`faq-panel-${faq.id}`}
+                    className="w-full min-h-[52px] text-left px-6 py-4 sm:py-5 flex items-center justify-between gap-4 font-bold text-base sm:text-lg text-[#182848] cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#DF4601]"
+                  >
+                    <span>{faq.question}</span>
+                    <span
+                      aria-hidden="true"
+                      className="text-2xl font-bold text-[#DF4601] leading-none shrink-0 w-6 text-center"
+                    >
+                      {isOpen ? "−" : "+"}
+                    </span>
+                  </button>
+
+                  <AnimatePresence initial={false}>
+                    {isOpen && (
+                      <motion.div
+                        key="content"
+                        id={`faq-panel-${faq.id}`}
+                        initial={{ opacity: 0, height: 0 }}
+                        animate={{ opacity: 1, height: "auto" }}
+                        exit={{ opacity: 0, height: 0 }}
+                        transition={{
+                          duration: 0.25,
+                          ease: [0.04, 0.62, 0.23, 0.98],
+                        }}
+                      >
+                        <div className="px-6 pb-5 pt-4 text-sm sm:text-base text-slate-700 leading-relaxed border-t border-slate-200 bg-white">
+                          {faq.answer}
+                        </div>
+                      </motion.div>
+                    )}
+                  </AnimatePresence>
+                </div>
+              );
+            })}
+          </div>
         </div>
       </section>
     </div>
