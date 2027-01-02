@@ -59,7 +59,7 @@ const JUMP_LINKS: JumpLink[] = [
     href: "#short-stay-turnovers",
   },
   { id: "jump-empty-listings", label: "Empty listings", href: "#empty-listings" },
-  { id: "jump-quick-fix-guides", label: "Quick-fix guides", href: "#quick-fix-guides" },
+  { id: "jump-quick-fix-guides", label: "How-To Guides", href: "#quick-fix-guides" },
 ];
 
 const SYSTEM_PRODUCTS: SystemProduct[] = [
@@ -67,12 +67,12 @@ const SYSTEM_PRODUCTS: SystemProduct[] = [
     id: "ai-prompts",
     name: "Real-Job AI Prompt Pack",
     imageUrl:
-      "https://storage.googleapis.com/webild/users/user_3NcMk3x4cDBM5qR3tZsgDoSC8mG/uploaded-1798847259589-e577l1cg.png",
+      "https://storage.googleapis.com/webild/users/user_3NcMk3x4cDBM5qR3tZsgDoSC8mG/uploaded-1798871353894-if0ff6sr.png",
     imageAlt: "Real-Job AI Prompt Pack cover",
     blurb:
       "57 prompts for the messages you write around real cleaning and cleanout jobs: estimates, payments, follow-ups, customer reviews, crew messages and social posts. A PDF of prompts, not software or automation.",
     priceLine:
-      "$27 founding price through Monday, January 4, 2027, then $37.",
+      "$27 founding price through Monday, January 4, 2027, 11:59pm Eastern, then $37.",
     sellPagePath: "/products/prompt-pack",
     buyButtons: [
       {
@@ -89,9 +89,9 @@ const SYSTEM_PRODUCTS: SystemProduct[] = [
       "https://storage.googleapis.com/webild/users/user_3NcMk3x4cDBM5qR3tZsgDoSC8mG/uploaded-1798847745004-g1kjpn2z.png",
     imageAlt: "Cleanout Operator Kit: Hoarding & Estate Edition cover",
     blurb:
-      "The full operating kit for cleanout work: pricing, photo quotes, the compassionate sort, scripts, crew SOPs, safety, paperwork. Work through a cleanout from the first photos to the final walkthrough.",
+      "The full operating kit for cleanout work: pricing, photo quotes, the compassionate sort, core family scripts, crew SOPs, safety, paperwork. Work through a cleanout from the first photos to the final walkthrough.",
     priceLine:
-      "Core $47 · Pro $97. Pro adds the pricing calculator spreadsheet, the full script library, and 12 cleanout AI prompts.",
+      "Core $47 · Pro $97. Pro adds the Pro Add-On book with the full script library and 12 cleanout AI prompts, plus the pricing calculator spreadsheet — three files in all: the Core book, the Pro Add-On book, and the calculator spreadsheet.",
     sellPagePath: "/products/cleanout-operator-kit",
     buyButtons: [
       {
@@ -115,7 +115,7 @@ const SYSTEM_PRODUCTS: SystemProduct[] = [
     blurb:
       "Put your cleaning standards on paper, then choose how much help you need with pricing, quotes and running the crew.",
     priceLine:
-      "Lite $27 (the cleaning side only) · Core $47 (adds pricing, quotes, crew standards, paperwork) · Pro $97 (adds the calculator spreadsheet, hiring and training, short-stay module, 12 AI prompts).",
+      "Lite $27 (the cleaning side only) · Core $47 (adds pricing, quotes, crew standards, paperwork) · Pro $97 (adds the Pro Add-On book with hiring and training, the short-stay module and 12 AI prompts, plus the calculator spreadsheet — three files in all: the Core book, the Pro Add-On book, and the calculator spreadsheet).",
     sellPagePath: "/products/sop-pricing-kit",
     buyButtons: [
       {
@@ -216,11 +216,11 @@ const GUIDE_CLUSTERS: GuideCluster[] = [
     guides: [
       {
         id: "guide-02",
-        name: "Guide 02: Google Business Profile That Actually Gets Calls",
+        name: "Google Business Profile That Actually Gets Calls",
         imageUrl:
           "https://storage.googleapis.com/webild/users/user_3NcMk3x4cDBM5qR3tZsgDoSC8mG/uploaded-1798850557992-ucbxj6xx.png",
         imageAlt:
-          "Guide 02: Google Business Profile That Actually Gets Calls cover",
+          "Google Business Profile That Actually Gets Calls cover",
         blurb:
           "Claim or create your profile, fill in the listing, add real photos and read the monthly numbers.",
         pageCount: "28 pages",
@@ -229,11 +229,11 @@ const GUIDE_CLUSTERS: GuideCluster[] = [
       },
       {
         id: "guide-04",
-        name: "Guide 04: Get ChatGPT to Recommend Your Business",
+        name: "Get ChatGPT to Recommend Your Business",
         imageUrl:
           "https://storage.googleapis.com/webild/users/user_3NcMk3x4cDBM5qR3tZsgDoSC8mG/uploaded-1798851033282-lmugnk5j.png",
         imageAlt:
-          "Guide 04: Get ChatGPT to Recommend Your Business cover",
+          "Get ChatGPT to Recommend Your Business cover",
         blurb:
           "Test what AI tools say about your business and work on the information in your website and listings.",
         pageCount: "29 pages",
@@ -248,10 +248,10 @@ const GUIDE_CLUSTERS: GuideCluster[] = [
     guides: [
       {
         id: "guide-03",
-        name: "Guide 03: Never Miss a Customer Again",
+        name: "Never Miss a Customer Again",
         imageUrl:
           "https://storage.googleapis.com/webild/users/user_3NcMk3x4cDBM5qR3tZsgDoSC8mG/uploaded-1798850805898-uab28zf2.png",
-        imageAlt: "Guide 03: Never Miss a Customer Again cover",
+        imageAlt: "Never Miss a Customer Again cover",
         blurb:
           "Count missed calls, set up text-back, write your replies and explore an after-hours answering option.",
         pageCount: "30 pages",
@@ -260,10 +260,10 @@ const GUIDE_CLUSTERS: GuideCluster[] = [
       },
       {
         id: "guide-05",
-        name: "Guide 05: Reviews on Autopilot",
+        name: "Reviews on Autopilot",
         imageUrl:
           "https://storage.googleapis.com/webild/users/user_3NcMk3x4cDBM5qR3tZsgDoSC8mG/uploaded-1798851253262-t2e0ybpr.png",
-        imageAlt: "Guide 05: Reviews on Autopilot cover",
+        imageAlt: "Reviews on Autopilot cover",
         blurb:
           "Make honest review requests, same-day texts, one reminder and replies part of your crew's routine.",
         pageCount: "29 pages",
@@ -272,10 +272,10 @@ const GUIDE_CLUSTERS: GuideCluster[] = [
       },
       {
         id: "guide-07",
-        name: "Guide 07: Your Booking Page and Price List",
+        name: "Your Booking Page and Price List",
         imageUrl:
           "https://storage.googleapis.com/webild/users/user_3NcMk3x4cDBM5qR3tZsgDoSC8mG/uploaded-1798851730673-0ulopjxn.png",
-        imageAlt: "Guide 07: Your Booking Page and Price List cover",
+        imageAlt: "Your Booking Page and Price List cover",
         blurb:
           "List your services, durations and starting prices on a booking page with booking rules and reminders.",
         pageCount: "28 pages",
@@ -290,10 +290,10 @@ const GUIDE_CLUSTERS: GuideCluster[] = [
     guides: [
       {
         id: "guide-01",
-        name: "Guide 01: Autopilot Posting Setup",
+        name: "Autopilot Posting Setup",
         imageUrl:
           "https://storage.googleapis.com/webild/users/user_3NcMk3x4cDBM5qR3tZsgDoSC8mG/uploaded-1798850282953-prg7da52.png",
-        imageAlt: "Guide 01: Autopilot Posting Setup cover",
+        imageAlt: "Autopilot Posting Setup cover",
         blurb:
           "Set up your own posting scheduler on a small rented server and connect Facebook and Instagram.",
         pageCount: "30 pages",
@@ -302,10 +302,10 @@ const GUIDE_CLUSTERS: GuideCluster[] = [
       },
       {
         id: "guide-06",
-        name: "Guide 06: Quote From Photos",
+        name: "Quote From Photos",
         imageUrl:
           "https://storage.googleapis.com/webild/users/user_3NcMk3x4cDBM5qR3tZsgDoSC8mG/uploaded-1798851486894-52kj1zmj.png",
-        imageAlt: "Guide 06: Quote From Photos cover",
+        imageAlt: "Quote From Photos cover",
         blurb:
           "Ask for the right photos, check the scope and prepare a written quote with clear assumptions.",
         pageCount: "26 pages",
@@ -314,10 +314,10 @@ const GUIDE_CLUSTERS: GuideCluster[] = [
       },
       {
         id: "guide-08",
-        name: "Guide 08: Before and After Photos That Sell the Job",
+        name: "Before and After Photos That Sell the Job",
         imageUrl:
           "https://storage.googleapis.com/webild/users/user_3NcMk3x4cDBM5qR3tZsgDoSC8mG/uploaded-1798851962505-lvpd1czt.png",
-        imageAlt: "Guide 08: Before and After Photos That Sell the Job cover",
+        imageAlt: "Before and After Photos That Sell the Job cover",
         blurb:
           "Shoot before and after photos from the same spot, follow a five-shot list and get written permission.",
         pageCount: "27 pages",
@@ -332,10 +332,10 @@ const GUIDE_CLUSTERS: GuideCluster[] = [
     guides: [
       {
         id: "guide-09",
-        name: "Guide 09: Scam-Proof Your Phone and Accounts",
+        name: "Scam-Proof Your Phone and Accounts",
         imageUrl:
           "https://storage.googleapis.com/webild/users/user_3NcMk3x4cDBM5qR3tZsgDoSC8mG/uploaded-1798852207728-i9kxzzoc.png",
-        imageAlt: "Guide 09: Scam-Proof Your Phone and Accounts cover",
+        imageAlt: "Scam-Proof Your Phone and Accounts cover",
         blurb:
           "Set up a password keeper, strengthen five important accounts and make a recovery plan.",
         pageCount: "27 pages",
@@ -344,10 +344,10 @@ const GUIDE_CLUSTERS: GuideCluster[] = [
       },
       {
         id: "guide-10",
-        name: "Guide 10: Understand Any Official Letter With AI",
+        name: "Understand Any Official Letter With AI",
         imageUrl:
           "https://storage.googleapis.com/webild/users/user_3NcMk3x4cDBM5qR3tZsgDoSC8mG/uploaded-1798852446120-7v2j4u77.png",
-        imageAlt: "Guide 10: Understand Any Official Letter With AI cover",
+        imageAlt: "Understand Any Official Letter With AI cover",
         blurb:
           "Check the letter, remove private details, get a plain-English explanation and organize the dates.",
         pageCount: "31 pages",
