@@ -11,6 +11,7 @@ export const routes: Route[] = [
   { path: '/products/prompt-pack', label: 'Real-Job AI Prompts', pageFile: 'ProductsPromptPackPage' },
   { path: '/products/property-manager-turnover-system', label: 'Property Manager Turnover System', pageFile: 'ProductsPropertyManagerTurnoverSystemPage' },
   { path: '/products/sop-pricing-kit', label: 'Cleaning Business SOP & Pricing Kit', pageFile: 'ProductsSopPricingKitPage' },
+  { path: '/products/stage-the-empty', label: 'Stage the Empty: AI Virtual Staging System', pageFile: 'ProductsStageTheEmptyPage' },
   { path: '/products/str-turnover-client-system', label: 'STR Turnover Client System', pageFile: 'ProductsStrTurnoverClientSystemPage' },
   { path: '/prompt-pack', label: 'Real-Job AI Prompts', pageFile: 'PromptPackPage' },
   { path: '/black-friday-stack', label: 'Black Friday Stack', pageFile: 'BlackFridayStackPage' },
