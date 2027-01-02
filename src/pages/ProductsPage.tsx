@@ -27,6 +27,23 @@ interface SystemProduct {
   buyButtons: BuyButton[];
 }
 
+interface GuideProduct {
+  id: string;
+  name: string;
+  imageUrl: string;
+  imageAlt: string;
+  blurb: string;
+  pageCount: string;
+  sellPagePath: string;
+  buyUrl: string;
+}
+
+interface GuideCluster {
+  id: string;
+  heading: string;
+  guides: GuideProduct[];
+}
+
 const JUMP_LINKS: JumpLink[] = [
   { id: "jump-ai-prompts", label: "AI prompts", href: "#ai-prompts" },
   { id: "jump-cleanouts", label: "Cleanouts", href: "#cleanouts" },
@@ -118,6 +135,155 @@ const SYSTEM_PRODUCTS: SystemProduct[] = [
       },
     ],
   },
+  {
+    id: "property-manager-turnovers",
+    name: "Property Manager Turnover System",
+    imageUrl:
+      "https://storage.googleapis.com/webild/users/user_3NcMk3x4cDBM5qR3tZsgDoSC8mG/uploaded-1798848668449-d3i6z6f3.png",
+    imageAlt: "Property Manager Turnover System cover",
+    blurb:
+      "Approach property managers with a pitch, work out a price per unit, plan the turn using a 48-hour order of work and document it with photos and a condition report.",
+    priceLine:
+      "Core $37 · Pro $67. Pro adds The Portfolio Pack for running several accounts at once.",
+    sellPagePath: "/products/property-manager-turnover-system",
+    buyButtons: [
+      {
+        id: "buy-pm-turnover-core",
+        label: "Buy Core: $37",
+        url: "https://square.link/u/BfM5KOhK",
+      },
+      {
+        id: "buy-pm-turnover-pro",
+        label: "Buy Pro: $67",
+        url: "https://square.link/u/zTk41lxF",
+      },
+    ],
+  },
+  {
+    id: "short-stay-turnovers",
+    name: "STR Turnover Client System",
+    imageUrl:
+      "https://storage.googleapis.com/webild/users/user_3NcMk3x4cDBM5qR3tZsgDoSC8mG/uploaded-1798849105432-uztvf1bf.png",
+    imageAlt: "STR Turnover Client System cover",
+    blurb:
+      "Give short-term rental (STR) turnovers a set process: pitch the host, price the flip, dispatch your cleaners, handle linens and restock and document the work.",
+    priceLine:
+      "Core $47 · Pro $87. Pro adds The Portfolio Host Pack for five or more hosts.",
+    sellPagePath: "/products/str-turnover-client-system",
+    buyButtons: [
+      {
+        id: "buy-str-turnover-core",
+        label: "Buy Core: $47",
+        url: "https://square.link/u/0IelcKlu",
+      },
+      {
+        id: "buy-str-turnover-pro",
+        label: "Buy Pro: $87",
+        url: "https://square.link/u/IdSsklk6",
+      },
+    ],
+  },
+  {
+    id: "empty-listings",
+    name: "Stage the Empty",
+    imageUrl:
+      "https://storage.googleapis.com/webild/users/user_3NcMk3x4cDBM5qR3tZsgDoSC8mG/uploaded-1798849555558-6fm20ahv.png",
+    imageAlt: "Stage the Empty cover",
+    blurb:
+      "Photograph an empty unit, learn how to virtually stage the rooms and pair the staged photos with the real ones and clear disclosure.",
+    priceLine:
+      "Core $37 · Pro $67. Pro adds The Staging Service Pack for selling staging to realtors and landlords.",
+    sellPagePath: "/products/stage-the-empty",
+    buyButtons: [
+      {
+        id: "buy-stage-empty-core",
+        label: "Buy Core: $37",
+        url: "https://square.link/u/Fyc6P5on",
+      },
+      {
+        id: "buy-stage-empty-pro",
+        label: "Buy Pro: $67",
+        url: "https://square.link/u/HR1Wopix",
+      },
+    ],
+  },
+];
+
+const GUIDE_CLUSTERS: GuideCluster[] = [
+  {
+    id: "cluster-get-found",
+    heading: "Get found",
+    guides: [
+      {
+        id: "guide-02",
+        name: "Guide 02: Google Business Profile That Actually Gets Calls",
+        imageUrl:
+          "https://storage.googleapis.com/webild/users/user_3NcMk3x4cDBM5qR3tZsgDoSC8mG/uploaded-1798850557992-ucbxj6xx.png",
+        imageAlt:
+          "Guide 02: Google Business Profile That Actually Gets Calls cover",
+        blurb:
+          "Claim or create your profile, fill in the listing, add real photos and read the monthly numbers.",
+        pageCount: "28 pages",
+        sellPagePath: "/products/guides/google-business-profile",
+        buyUrl: "https://square.link/u/yU31ihJz",
+      },
+      {
+        id: "guide-04",
+        name: "Guide 04: Get ChatGPT to Recommend Your Business",
+        imageUrl:
+          "https://storage.googleapis.com/webild/users/user_3NcMk3x4cDBM5qR3tZsgDoSC8mG/uploaded-1798851033282-lmugnk5j.png",
+        imageAlt:
+          "Guide 04: Get ChatGPT to Recommend Your Business cover",
+        blurb:
+          "Test what AI tools say about your business and work on the information in your website and listings.",
+        pageCount: "29 pages",
+        sellPagePath: "/products/guides/get-chatgpt-to-recommend-your-business",
+        buyUrl: "https://square.link/u/WoBfA1n0",
+      },
+    ],
+  },
+  {
+    id: "cluster-never-miss-the-customer",
+    heading: "Never miss the customer",
+    guides: [
+      {
+        id: "guide-03",
+        name: "Guide 03: Never Miss a Customer Again",
+        imageUrl:
+          "https://storage.googleapis.com/webild/users/user_3NcMk3x4cDBM5qR3tZsgDoSC8mG/uploaded-1798850805898-uab28zf2.png",
+        imageAlt: "Guide 03: Never Miss a Customer Again cover",
+        blurb:
+          "Count missed calls, set up text-back, write your replies and explore an after-hours answering option.",
+        pageCount: "30 pages",
+        sellPagePath: "/products/guides/never-miss-a-customer-again",
+        buyUrl: "https://square.link/u/oclE7nJu",
+      },
+      {
+        id: "guide-05",
+        name: "Guide 05: Reviews on Autopilot",
+        imageUrl:
+          "https://storage.googleapis.com/webild/users/user_3NcMk3x4cDBM5qR3tZsgDoSC8mG/uploaded-1798851253262-t2e0ybpr.png",
+        imageAlt: "Guide 05: Reviews on Autopilot cover",
+        blurb:
+          "Make honest review requests, same-day texts, one reminder and replies part of your crew's routine.",
+        pageCount: "29 pages",
+        sellPagePath: "/products/guides/reviews-on-autopilot",
+        buyUrl: "https://square.link/u/bBDW72wj",
+      },
+      {
+        id: "guide-07",
+        name: "Guide 07: Your Booking Page and Price List",
+        imageUrl:
+          "https://storage.googleapis.com/webild/users/user_3NcMk3x4cDBM5qR3tZsgDoSC8mG/uploaded-1798851730673-0ulopjxn.png",
+        imageAlt: "Guide 07: Your Booking Page and Price List cover",
+        blurb:
+          "List your services, durations and starting prices on a booking page with booking rules and reminders.",
+        pageCount: "28 pages",
+        sellPagePath: "/products/guides/your-booking-page-and-price-list",
+        buyUrl: "https://square.link/u/oVRk8kw0",
+      },
+    ],
+  },
 ];
 
 function SystemCard({ product }: { product: SystemProduct }) {
@@ -184,6 +350,62 @@ function SystemCard({ product }: { product: SystemProduct }) {
             </div>
           </div>
         </div>
+      </div>
+    </Reveal>
+  );
+}
+
+function GuideCard({ guide }: { guide: GuideProduct }) {
+  return (
+    <Reveal
+      as="article"
+      id={guide.id}
+      data-section={guide.id}
+      variant="up"
+      className="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-6 flex flex-col h-full"
+    >
+      <div className="flex justify-center mb-5">
+        <Link
+          to={guide.sellPagePath}
+          className="block w-full max-w-[200px] rounded-xl overflow-hidden border border-slate-200 bg-slate-50 shadow-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-[#182848] focus-visible:ring-offset-2"
+        >
+          <Media
+            src={guide.imageUrl}
+            alt={guide.imageAlt}
+            className="w-full h-auto block"
+          />
+        </Link>
+      </div>
+
+      <div className="space-y-2.5 flex-1">
+        <h4 className="text-lg font-extrabold text-[#182848] tracking-tight leading-snug">
+          {guide.name}
+        </h4>
+
+        <p className="text-sm text-slate-700 leading-relaxed">{guide.blurb}</p>
+
+        <p className="text-xs sm:text-sm font-semibold text-[#182848]">
+          {guide.pageCount}
+        </p>
+      </div>
+
+      <div className="pt-5 mt-auto space-y-2.5">
+        <a
+          href={guide.buyUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="min-h-[44px] w-full px-5 py-3 rounded-xl bg-[#DF4601] hover:bg-[#c33d01] text-white font-bold text-sm sm:text-base inline-flex items-center justify-center text-center transition-colors shadow-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-[#DF4601] focus-visible:ring-offset-2"
+        >
+          Buy: $7.99
+        </a>
+
+        <Link
+          to={guide.sellPagePath}
+          className="min-h-[44px] w-full px-4 py-2.5 rounded-xl border border-[#182848]/25 hover:border-[#182848] hover:bg-slate-50 text-[#182848] font-bold text-sm sm:text-base inline-flex items-center justify-center gap-1.5 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#182848] focus-visible:ring-offset-2"
+        >
+          <span>See what&apos;s inside</span>
+          <ArrowRight className="w-4 h-4 shrink-0" aria-hidden="true" />
+        </Link>
       </div>
     </Reveal>
   );
@@ -268,6 +490,40 @@ export default function ProductsPage() {
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
           {SYSTEM_PRODUCTS.map((product) => (
             <SystemCard key={product.id} product={product} />
+          ))}
+        </div>
+      </section>
+
+      {/* GUIDES SECTION */}
+      <section
+        id="quick-fix-guides"
+        data-section="quick-fix-guides"
+        className="scroll-mt-24 py-14 sm:py-20 bg-white border-b border-slate-200"
+      >
+        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+          <Reveal as="div" variant="up" className="max-w-3xl space-y-3">
+            <h2 className="text-2xl sm:text-4xl font-extrabold text-[#182848] tracking-tight leading-tight">
+              How-To Guides: $7.99 each
+            </h2>
+            <p className="text-base sm:text-lg text-slate-700 leading-relaxed">
+              Choose the task you need help with. Each guide contains five step-by-step how-tos and costs $7.99, one time. See the full contents on its product page.
+            </p>
+          </Reveal>
+
+          {GUIDE_CLUSTERS.map((cluster) => (
+            <div key={cluster.id} id={cluster.id} className="space-y-6">
+              <Reveal as="div" variant="up" className="border-b border-slate-200 pb-3">
+                <h3 className="text-xl sm:text-2xl font-extrabold text-[#182848] tracking-tight">
+                  {cluster.heading}
+                </h3>
+              </Reveal>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                {cluster.guides.map((guide) => (
+                  <GuideCard key={guide.id} guide={guide} />
+                ))}
+              </div>
+            </div>
           ))}
         </div>
       </section>
