@@ -392,22 +392,14 @@ export default function Layout() {
               </div>
 
               {/* Live Hours Badge (Same as Hero) */}
-              <div className="pt-2">
-                <div className="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-white/10 border border-white/15 text-xs text-slate-200 font-medium shadow-sm">
-                  <span
-                    className={`w-2.5 h-2.5 rounded-full shrink-0 ${
-                      isCoryLineOpen
-                        ? "bg-[#DF4601] shadow-[0_0_8px_#DF4601] animate-pulse"
-                        : "bg-slate-400"
-                    }`}
-                  />
-                  <span>
-                    {isCoryLineOpen
-                      ? "Cory's line is open now"
-                      : "Lines open Mon–Sat, 8am–7pm ET"}
-                  </span>
+              {isCoryLineOpen && (
+                <div className="pt-2">
+                  <div className="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-white/10 border border-white/15 text-xs text-slate-200 font-medium shadow-sm">
+                    <span className="w-2.5 h-2.5 rounded-full shrink-0 bg-[#DF4601] shadow-[0_0_8px_#DF4601] animate-pulse" />
+                    <span>Cory&apos;s line is open now</span>
+                  </div>
                 </div>
-              </div>
+              )}
 
               <div className="pt-3">
                 <Link
